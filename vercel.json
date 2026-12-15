@@ -1,5 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/", "destination": "/tema-blueprint.html" }
-  ]
-}

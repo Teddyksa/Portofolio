@@ -10,7 +10,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -145,7 +145,7 @@
   </style>
 
   <!-- TEMA BLUEPRINT / GAMBAR TEKNIK -->
-  <style id="tema-blueprint" media="not all">
+  <style id="tema-blueprint">
     html { background:#0a2745; }
     body { background-color:#0a2745; color:#c4dcf0; background-image:linear-gradient(rgba(159,214,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(159,214,255,.13) 1px,transparent 1px),linear-gradient(rgba(159,214,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(159,214,255,.055) 1px,transparent 1px); background-size:120px 120px,120px 120px,24px 24px,24px 24px; }
     body::after { content:''; position:fixed; inset:8px; border:1px solid rgba(207,233,255,.28); pointer-events:none; z-index:60; }
@@ -187,68 +187,111 @@
     .skema.draw text { opacity:1; }
     @media (min-width:768px){ .skema { display:block; } }
   </style>
-  <!-- TEMA ENERGI TERBARUKAN -->
-  <style id="tema-energi">
-    html { background:#071a2f; }
-    body { background-color:#071a2f; color:#c3ddd8; background-image:radial-gradient(90% 60% at 80% 0%, rgba(45,212,191,.16), transparent 70%), radial-gradient(80% 50% at 0% 100%, rgba(134,239,172,.12), transparent 70%); background-attachment:fixed; }
-    #bgCircuit, #bg3d, body .glow-red { display:none; }
-    #home { background:transparent !important; }
-    body .text-neutral-400 { color:#a9c9c6; }
-    body .text-neutral-500, body .text-neutral-600 { color:#7ea3a5; }
-    body .text-gold { color:#86efac; }
-    body .text-red { color:#2dd4bf; }
-    body .accent { color:#86efac !important; }
-    body li::marker { color:#2dd4bf !important; }
-    body .bg-red { background:#2dd4bf; box-shadow:0 0 16px rgba(45,212,191,.6); }
-    body .bg-red.text-white { color:#052033 !important; }
-    body .bg-red.text-white:hover { background:#fff; }
-    #welcomeBtn::before { border-color:rgba(45,212,191,.6); }
-    #welcomeBtn .bg-cream { background:#052033; }
-    .eyebrow { color:#8fbdb8; }
-    .eyebrow::before { background:#2dd4bf; }
-    .eyebrow b { color:#2dd4bf; }
-    .nav-link { color:#a9c9c6; }
-    body .glass { background:rgba(10,37,58,.82); border-color:rgba(45,212,191,.25); }
-    body [class*="border-white/"] { border-color:rgba(45,212,191,.22); }
-    .tag { border-color:rgba(134,239,172,.3); color:#d5f3e6; }
-    .tag-r { border-color:#2dd4bf; color:#2dd4bf; }
-    .pill { background:#0d2c45; color:#eafff6; box-shadow:0 0 0 1px rgba(45,212,191,.45); }
-    .pill.hot { background:#86efac; color:#052033; box-shadow:0 0 22px rgba(134,239,172,.4); }
-    .outline-text { -webkit-text-stroke:1px rgba(45,212,191,.28); }
-    .wave path { stroke:#2dd4bf; }
-    .tl::before { background:linear-gradient(#2dd4bf, rgba(45,212,191,.18)); }
-    ::selection { background:#2dd4bf; color:#052033; }
-    .pulse-dot { animation:none; box-shadow:0 0 8px #86efac; }
-    #intro { background:rgba(7,26,47,.9); }
-    #introCurtain { background:radial-gradient(circle at 50% 50%, #86efac 0%, #12806f 45%, #071a2f 80%); }
-
-    .energi { position:fixed; left:0; bottom:0; width:100%; height:min(46vh,340px); z-index:0; pointer-events:none; opacity:.55; }
-    .energi .rotor { animation:putar 7s linear infinite; }
-    .energi .aliran { fill:none; stroke:#86efac; stroke-width:3; stroke-linecap:round; stroke-dasharray:4 22; animation:alir 1.2s linear infinite; }
-    @keyframes putar { to { transform:rotate(360deg); } }
-    @keyframes alir { to { stroke-dashoffset:-26; } }
-    @media (prefers-reduced-motion:reduce){ .energi * { animation:none !important; } }
+  <!-- HERO: foto di tengah, tulisan di kiri dan kanan (layar lebar) -->
+  <style id="hero-tengah">
+    /* Kotak menu atas: efek kaca */
+    body header nav.glass, body header .lang.glass, body header #mobileMenu.glass { border-radius:0; background:rgba(9,38,68,.25); backdrop-filter:blur(7px) saturate(150%); -webkit-backdrop-filter:blur(7px) saturate(150%); border:1px solid rgba(207,233,255,.38); box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 8px 24px rgba(3,18,34,.28); }
+    @media (min-width:1024px){
+      #home { height:100vh; min-height:640px; padding:0; }
+      #home .hero-teks { position:static; }
+      #home .hero-kiri, #home .hero-kanan { position:absolute; z-index:10; top:52%; transform:translateY(-50%); text-shadow:0 2px 14px rgba(6,28,50,.95); }
+      #home .hero-kiri { left:3.5vw; width:25vw; }
+      #home .hero-kanan { right:3.5vw; width:22vw; }
+      #home .hero-kiri h1 { font-size:clamp(2.2rem, 3.8vw, 4.4rem); }
+      #home .hero-kanan > p { margin-top:0; }
+      #home .hero-kanan .wave { width:100%; max-width:16rem; }
+      #portraitWrap { left:50%; }
+      #portraitWrap #portrait { --h:min(100vh, calc(72vw / var(--ar, .8))); }
+      #portraitWrap::before { content:''; position:absolute; z-index:-1; left:50%; top:46%; width:min(46vw,88vh); aspect-ratio:1; translate:-50% -50%; border-radius:50%; border:1px dashed rgba(207,233,255,.45); background:radial-gradient(closest-side, rgba(95,212,255,.34), rgba(95,212,255,.08) 62%, transparent); pointer-events:none; }
+    }
+  </style>
+  <!-- LANGIT DAN AWAN di belakang blueprint tembus pandang -->
+  <style id="langit">
+    /* Jika ada images/langit.jpg, foto itu dipakai. Jika tidak, tampil langit buatan di bawahnya. */
+    body::before { content:''; position:fixed; inset:0; z-index:-1; pointer-events:none; background:url('images/langit.jpg') center / cover no-repeat, url('https://commons.wikimedia.org/wiki/Special:FilePath/Cumulus_clouds_in_Russia._img_065.jpg?width=1920') center / cover no-repeat, url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%232f7fca'/><stop offset='1' stop-color='%23a9d6f7'/></linearGradient><linearGradient id='w' gradientUnits='userSpaceOnUse' x1='0' y1='-95' x2='0' y2='50'><stop offset='0' stop-color='white'/><stop offset='.6' stop-color='%23f2f8ff'/><stop offset='1' stop-color='%23b7d2ee'/></linearGradient><filter id='f' x='-30%25' y='-30%25' width='160%25' height='160%25'><feTurbulence type='fractalNoise' baseFrequency='.022' numOctaves='4' seed='5'/><feDisplacementMap in='SourceGraphic' scale='34' xChannelSelector='R' yChannelSelector='G'/><feGaussianBlur stdDeviation='1.6'/></filter><g id='a' fill='url(%23w)'><circle cx='-70' cy='8' r='36'/><circle cx='-22' cy='-16' r='52'/><circle cx='45' cy='-36' r='66'/><circle cx='116' cy='-12' r='54'/><circle cx='172' cy='10' r='34'/><ellipse cx='50' cy='18' rx='150' ry='30'/></g></defs><rect width='1600' height='900' fill='url(%23s)'/><g transform='translate(190 190) scale(1.15)'><use href='%23a' filter='url(%23f)'/></g><g transform='translate(660 100) scale(.7)'><use href='%23a' filter='url(%23f)'/></g><g transform='translate(1270 210) scale(1.3)'><use href='%23a' filter='url(%23f)'/></g><g transform='translate(330 540) scale(.85)'><use href='%23a' filter='url(%23f)'/></g><g transform='translate(1040 560) scale(.95)'><use href='%23a' filter='url(%23f)'/></g><g transform='translate(1470 730) scale(.75)'><use href='%23a' filter='url(%23f)'/></g><g transform='translate(130 790) scale(.8)'><use href='%23a' filter='url(%23f)'/></g></svg>") center / cover no-repeat; }
+    /* Lapisan blueprint: makin kecil angka .90, makin jelas langitnya */
+    body { background-color:rgba(10,39,69,.90); }
+    body .glass { background:rgba(9,38,68,.76); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+    #intro { background:rgba(10,39,69,.68); }
+  </style>
+  <!-- Bagian bawah foto menembus ke slide Introduction (di belakang tulisan) -->
+  <style id="foto-tembus">
+    @media (min-width:1024px){
+      #home { overflow:visible; }
+      #portraitWrap { bottom:-30vh; }
+      #portraitWrap #portrait { height:calc(var(--h) + 30vh); -webkit-mask-image:linear-gradient(#000 calc(100% - 32vh), transparent); mask-image:linear-gradient(#000 calc(100% - 32vh), transparent); }
+      #portraitWrap > div:last-child { bottom:calc(30vh + 1rem); }
+      #portraitWrap::before { top:46vh; }
+      #statement { z-index:6; text-shadow:0 2px 14px rgba(6,28,50,.95); }
+    }
+  </style>
+  <!-- SKILL BERBENTUK PUZZLE -->
+  <style id="puzzle">
+    #pills { position:relative; }
+    #pills .pill { position:relative; height:48px; padding:0 1.5rem; line-height:48px; white-space:nowrap; background:transparent; box-shadow:none; border-radius:0; z-index:1; transform:translate(var(--x,0px), var(--y,0px)) rotate(var(--rot,0deg)) !important; transition:transform .25s ease; touch-action:none; user-select:none; -webkit-user-select:none; }
+    #pills .pill svg { position:absolute; left:0; top:0; width:100%; height:100%; overflow:visible; z-index:-1; }
+    #pills .pill path { fill:#0d3257; stroke:rgba(207,233,255,.75); stroke-width:1.5; }
+    #pills .pill.hot path { fill:#5fd4ff; }
+    #pills .pill:hover path { stroke:#fff; stroke-width:2.2; }
+    #pills .pill.drag { transition:none; z-index:30; }
+    #pills .pill.drag path { filter:drop-shadow(0 8px 10px rgba(0,0,0,.45)); }
+  </style>
+  <!-- PILIHAN BAHASA IDN / ENG / JPN (pojok kiri atas) -->
+  <style id="bahasa">
+    .lang { display:flex; align-items:center; gap:2px; padding:3px; height:36px; flex:none; }
+    .lang button { height:100%; padding:0 .6rem; border-radius:0; font:500 .62rem/1 'JetBrains Mono',monospace; letter-spacing:.1em; color:#b4cfe6; transition:background .25s, color .25s, box-shadow .25s; }
+    .lang button:hover { color:#fff; }
+    .lang button[aria-pressed="true"] { background:#5fd4ff; color:#06203a; box-shadow:0 0 14px rgba(95,212,255,.45); }
+    @media (max-width:420px){ .lang button { padding:0 .45rem; } }
+    /* Menu atas versi kecil */
+    body header nav.glass { height:36px; padding:0 .9rem; gap:1.4rem; }
+    body header nav .font-serif { font-size:1.2rem; }
+    body header nav ul { gap:1rem; font-size:.75rem; }
+    body header nav a[href="#contact"] { padding:.25rem .8rem; font-size:.75rem; }
+    body header nav #menuBtn svg { width:1.4rem; height:1.4rem; }
+    body header #mobileMenu.glass { width:11rem; padding:.9rem; gap:.6rem; font-size:.75rem; }
+    /* Huruf Jepang */
+    html[lang="ja"] body, html[lang="ja"] .font-display { font-family:'Bricolage Grotesque','Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif; }
+    html[lang="ja"] .eyebrow, html[lang="ja"] .font-mono { font-family:'JetBrains Mono','Noto Sans JP','Hiragino Sans','Yu Gothic',monospace; }
+    html[lang="ja"] .accent { font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif; font-style:normal; font-weight:700; }
+    html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3 { line-height:1.2 !important; }
+    html[lang="ja"] { line-break:strict; }
+  </style>
+  <!-- POHON 3D sebagai navigasi (slide 03) -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+  <style id="pohon">
+    /* Satu slide penuh: model memenuhi layar, judul dan petunjuk melayang di atasnya */
+    #tree { position:relative; height:100vh; min-height:620px; overflow:hidden; }
+    #pohon { position:absolute; inset:0; display:block; width:100%; height:100%; background:transparent; --poster-color:transparent; --progress-bar-color:#5fd4ff; outline:none; }
+    /* Titik navigasi di model: titik berdenyut + label kaca di sebelah kanan */
+    .pin { position:relative; display:block; width:14px; height:14px; border-radius:50%; background:#5fd4ff; border:2px solid #fff; text-decoration:none; animation:pinPulse 2s infinite; }
+    .pin span { position:absolute; left:22px; top:50%; translate:0 -50%; display:block; padding:6px 12px 6px 30px; font:500 .7rem/1 'JetBrains Mono',monospace; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; color:#eaf6ff; background:rgba(9,38,68,.45); backdrop-filter:blur(7px) saturate(150%); -webkit-backdrop-filter:blur(7px) saturate(150%); border:1px solid rgba(207,233,255,.5); box-shadow:0 8px 24px rgba(3,18,34,.35); transition:background .25s, color .25s; }
+    .pin span::before { content:attr(data-n); position:absolute; left:0; top:0; bottom:0; width:22px; display:grid; place-items:center; background:#5fd4ff; color:#06203a; font-size:.6rem; }
+    .pin:hover span, .pin:focus-visible span { background:#5fd4ff; color:#06203a; }
+    .pin:hover span::before, .pin:focus-visible span::before { background:#06203a; color:#5fd4ff; }
+    .pin:hover { background:#fff; }
+    /* Titik selalu tampil; yang sedang terhalang bagian model dibuat lebih redup */
+    .pin { opacity:.45 !important; pointer-events:auto !important; }
+    .pin[data-visible] { opacity:1 !important; }
+    @keyframes pinPulse { 0%{ box-shadow:0 0 0 0 rgba(95,212,255,.75); } 70%{ box-shadow:0 0 0 12px rgba(95,212,255,0); } 100%{ box-shadow:0 0 0 0 rgba(95,212,255,0); } }
+    #treeKepala { position:absolute; z-index:2; top:5.5rem; left:0; right:0; pointer-events:none; }
+    #treeBawah { position:absolute; z-index:2; bottom:1.5rem; left:0; right:0; pointer-events:none; }
+    #treeBawah a { pointer-events:auto; }
+    #atur { position:fixed; z-index:200; left:12px; bottom:12px; width:300px; padding:12px; background:rgba(6,32,58,.92); border:1px solid #5fd4ff; color:#eaf6ff; font:12px/1.4 'JetBrains Mono',monospace; }
+    #atur button { display:block; width:100%; margin:4px 0; padding:6px; text-align:left; border:1px solid rgba(207,233,255,.4); }
+    #atur button[aria-pressed="true"] { background:#5fd4ff; color:#06203a; }
+    #atur textarea { width:100%; height:90px; margin-top:6px; background:#021426; color:#9fe3ff; font-size:11px; }
+    /* Label hotspot: kotak kaca bersudut tajam, sama seperti menu atas */
+    .hs { display:block; position:relative; padding:6px 12px 6px 30px; font:500 .7rem/1 'JetBrains Mono',monospace; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; color:#eaf6ff; text-decoration:none; background:rgba(9,38,68,.45); backdrop-filter:blur(7px) saturate(150%); -webkit-backdrop-filter:blur(7px) saturate(150%); border:1px solid rgba(207,233,255,.5); border-radius:0; box-shadow:0 8px 24px rgba(3,18,34,.35); transition:background .25s, color .25s, box-shadow .25s; }
+    .hs::before { content:attr(data-n); position:absolute; left:0; top:0; bottom:0; width:22px; display:grid; place-items:center; background:#5fd4ff; color:#06203a; font-size:.6rem; }
+    .hs:hover, .hs:focus-visible { background:#5fd4ff; color:#06203a; box-shadow:0 0 18px rgba(95,212,255,.55); outline:none; }
+    .hs:hover::before, .hs:focus-visible::before { background:#06203a; color:#5fd4ff; }
+    .tree-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; margin-top:1.25rem; }
+    @media (max-width:640px){ .hs { font-size:.62rem; padding:5px 9px 5px 26px; } .hs::before { width:19px; } .pin span { font-size:.6rem; padding:5px 8px 5px 25px; } .pin span::before { width:18px; } }
   </style>
 </head>
 
 <body class="antialiased intro-locked">
-  <!-- Latar tema energi: panel surya, turbin angin, aliran daya -->
-  <svg class="energi" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <path id="bilah" d="M-4 0C-9-30-5-70 0-96C5-70 7-30 4 0Z" fill="#cffaf0"/>
-      <g id="panel"><path d="M20 0H150L130 70H0Z" fill="#0e3b57" stroke="#2dd4bf" stroke-width="2"/><path d="M13 23H143M7 47H137M63 0L43 70M107 0L87 70" stroke="#2dd4bf" stroke-width="1" fill="none"/><path d="M75 70V92M55 92H95" stroke="#8fbdb8" stroke-width="3" fill="none"/></g>
-    </defs>
-    <path d="M0 310Q360 270 720 305T1440 295V340H0Z" fill="#0b2b40"/>
-    <g stroke="#8fbdb8" stroke-width="5"><path d="M130 300V130M1210 300V110M1340 300V170"/></g>
-    <g transform="translate(130 130)"><g class="rotor"><use href="#bilah"/><use href="#bilah" transform="rotate(120)"/><use href="#bilah" transform="rotate(240)"/></g><circle r="7" fill="#2dd4bf"/></g>
-    <g transform="translate(1210 110)"><g class="rotor" style="animation-duration:9s"><use href="#bilah"/><use href="#bilah" transform="rotate(120)"/><use href="#bilah" transform="rotate(240)"/></g><circle r="7" fill="#2dd4bf"/></g>
-    <g transform="translate(1340 170) scale(.7)"><g class="rotor" style="animation-duration:5s"><use href="#bilah"/><use href="#bilah" transform="rotate(120)"/><use href="#bilah" transform="rotate(240)"/></g><circle r="7" fill="#2dd4bf"/></g>
-    <use href="#panel" x="330" y="215"/>
-    <use href="#panel" x="500" y="215"/>
-    <path class="aliran" d="M130 300C200 330 320 325 405 307H575C700 320 800 325 900 310"/>
-    <path class="aliran" d="M1340 300C1300 325 1250 322 1210 300C1120 330 980 325 900 310"/>
-    <circle cx="900" cy="310" r="9" fill="#86efac"/>
-  </svg>
   <canvas id="bgCircuit" class="fixed inset-0 z-0 pointer-events-none" aria-hidden="true"></canvas>
   <canvas id="bg3d" class="fixed inset-0 z-0 pointer-events-none" aria-hidden="true"></canvas>
   <div id="cursor" aria-hidden="true">
@@ -321,8 +364,16 @@
   <div id="introCurtain" aria-hidden="true"></div>
 
   <!-- NAV -->
-  <header class="fixed top-4 inset-x-0 z-50 px-4">
-    <nav class="glass mx-auto max-w-5xl rounded-full px-5 py-2.5 flex items-center justify-between bg-black/40">
+  <header class="fixed top-4 inset-x-0 z-50 px-4 flex items-start justify-between gap-3 pointer-events-none">
+    <!-- Pilihan bahasa (pojok kiri atas) -->
+    <div class="lang glass rounded-full pointer-events-auto bg-black/40" role="group" aria-label="Language">
+      <button type="button" data-lang="id" aria-pressed="false" title="Bahasa Indonesia">IDN</button>
+      <button type="button" data-lang="en" aria-pressed="true" title="English">ENG</button>
+      <button type="button" data-lang="ja" aria-pressed="false" title="日本語">JPN</button>
+    </div>
+    <!-- Menu atas: mentok ke kanan -->
+    <div class="flex flex-col items-end min-w-0">
+    <nav class="glass rounded-full px-5 py-2.5 flex items-center gap-8 bg-black/40 pointer-events-auto">
       <a href="#home" class="font-serif italic text-2xl text-cream leading-none">Teddy<span class="text-red">.</span></a>
       <ul class="hidden lg:flex items-center gap-6 text-sm">
         <li><a class="nav-link" href="#about">About</a></li>
@@ -339,7 +390,7 @@
         </button>
       </div>
     </nav>
-    <ul id="mobileMenu" class="hidden glass mx-auto max-w-5xl mt-2 rounded-3xl p-5 flex-col gap-3 text-sm bg-black/70 lg:hidden">
+    <ul id="mobileMenu" class="hidden glass mt-2 w-56 rounded-3xl p-5 flex-col gap-3 text-sm bg-black/70 lg:hidden pointer-events-auto">
       <li><a href="#about">About</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#organization">Organization</a></li>
@@ -348,6 +399,7 @@
       <li><a href="#others">Others</a></li>
       <li><a href="#contact" class="text-red font-semibold">Contact</a></li>
     </ul>
+    </div>
   </header>
 
   <main class="relative z-10">
@@ -355,11 +407,14 @@
     <section id="home" class="relative min-h-screen overflow-hidden flex items-center pt-28 pb-16">
 
       <div class="relative lg:static max-w-6xl mx-auto px-5 w-full grid lg:grid-cols-2 gap-10 items-center">
-        <div class="order-2 lg:order-1 relative z-10">
+        <div class="order-2 lg:order-1 relative z-10 hero-teks">
+          <div class="hero-kiri">
           <p class="hero-anim d1 eyebrow !text-cream/80"><span class="w-2 h-2 rounded-full bg-cream pulse-dot"></span> Electrical Engineer · Fresh Graduate</p>
           <h1 class="hero-anim d2 font-display font-extrabold text-cream text-5xl sm:text-6xl xl:text-7xl leading-[.98] tracking-tight mt-6">
             Engineering <span class="accent">systems</span> that power what's next.
           </h1>
+          </div>
+          <div class="hero-kanan">
           <p class="hero-anim d3 mt-6 max-w-md text-cream/85 leading-relaxed">
             I'm <b class="text-white">Teddy Khairunnas Saputra</b> — Electrical Engineering graduate from UMY (GPA 3.87/4.00) working across electrical power, industrial automation, robotics, and IoT-based systems.
           </p>
@@ -368,6 +423,7 @@
             <a href="#contact" class="px-6 py-3 rounded-full border border-cream/60 text-cream font-semibold hover:bg-cream hover:text-black transition">Get in touch</a>
           </div>
           <svg class="hero-anim d4 wave mt-10 w-64 h-10 opacity-80" viewBox="0 0 300 40" fill="none"><path d="M0 20h60l10-16 20 32 20-32 20 32 10-16h160" stroke="#f4ead7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
         </div>
 
         <!-- Portrait -->
@@ -403,6 +459,10 @@
           <h2 class="font-display font-extrabold text-4xl sm:text-6xl text-white leading-[1] tracking-tight mt-6">
             Functional, <span class="accent">reliable</span> engineering that adds value.
           </h2>
+          <figure class="mt-8 w-48 sm:w-56 glass rounded-xl p-2">
+            <img src="images/Pas%20Photo.jpg" alt="Pas foto Teddy Khairunnas Saputra" class="w-full aspect-[3/4] object-cover rounded-lg" loading="lazy" />
+            <figcaption class="font-mono text-[11px] tracking-widest uppercase text-neutral-400 text-center pt-2 pb-1">Teddy K. Saputra</figcaption>
+          </figure>
         </div>
         <div class="reveal space-y-5 leading-relaxed">
           <p>I'm a fresh graduate in Electrical Engineering from <b class="text-white">Universitas Muhammadiyah Yogyakarta</b>, with a strong academic foundation in electrical power systems, electrical installations, industrial automation, control systems, and electrical machinery.</p>
@@ -464,6 +524,45 @@
             <p class="font-mono text-[11px] tracking-widest text-neutral-500">GPA / 4.00</p>
           </div>
         </div>
+        <div class="reveal glass rounded-3xl p-7 sm:p-10 mt-6 grid sm:grid-cols-[1fr_auto] gap-6 items-center">
+          <div>
+          <p class="font-mono text-xs text-red">2019 — 2022 · Senior High School</p>
+          <h3 class="font-display font-semibold text-2xl sm:text-3xl text-white mt-2">Natural Sciences (IPA) — Robotics Program</h3>
+          <p class="text-gold mt-1">MAN 1 Pekanbaru · Pekanbaru</p>
+          <p class="mt-4 text-sm text-neutral-400 max-w-xl">Focus: mathematics, physics, basic electronics, introductory programming, and robot design and assembly.</p>
+          </div>
+          <div class="text-center sm:text-right">
+            <p class="font-display font-extrabold text-6xl text-white">93.90</p>
+            <p class="font-mono text-[11px] tracking-widest text-neutral-500">FINAL SCORE</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POHON NAVIGASI (slide 03) -->
+    <section id="tree">
+      <model-viewer id="pohon" src="Models/tree.glb" alt="3D tree used as navigation"
+        loading="lazy" reveal="auto" autoplay camera-controls touch-action="pan-y" disable-zoom disable-pan
+        auto-rotate auto-rotate-delay="1500" rotation-per-second="9deg" interaction-prompt="none"
+        camera-orbit="25deg 78deg 100%" min-camera-orbit="auto 50deg auto" max-camera-orbit="auto 100deg auto"
+        field-of-view="30deg" environment-image="neutral" exposure="1.1" shadow-intensity="0">
+        <a class="pin" slot="hotspot-org"  href="organization.html" data-position="0m 0m 0m" data-normal="0m 1m 0m"><span data-n="03">Organization</span></a>
+        <a class="pin" slot="hotspot-exp"  href="experience.html"   data-position="0m 0m 0m" data-normal="0m 1m 0m"><span data-n="04">Experience</span></a>
+        <a class="pin" slot="hotspot-proj" href="#projects"     data-position="0m 0m 0m" data-normal="0m 1m 0m"><span data-n="05">Projects</span></a>
+        <a class="pin" slot="hotspot-oth"  href="#others"       data-position="0m 0m 0m" data-normal="0m 1m 0m"><span data-n="06">Others</span></a>
+      </model-viewer>
+      <div id="treeKepala" class="reveal text-left px-[3.5vw]">
+        <p class="eyebrow"><b>//</b> Navigate</p>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight mt-4">Explore <span class="accent">my path</span></h2>
+      </div>
+      <div id="treeBawah" class="text-center px-5">
+        <p class="font-mono text-[11px] tracking-widest uppercase text-neutral-400">Drag to rotate · click a label to jump</p>
+        <div class="tree-links lg:hidden">
+          <a class="hs" href="#organization" data-n="03">Organization</a>
+          <a class="hs" href="#experience" data-n="04">Experience</a>
+          <a class="hs" href="#projects" data-n="05">Projects</a>
+          <a class="hs" href="#others" data-n="06">Others</a>
+        </div>
       </div>
     </section>
 
@@ -477,7 +576,7 @@
         </div>
         <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           <article class="reveal glass rounded-2xl p-6">
-            <span class="font-mono text-red text-xs">01 · 2023 — 2024</span>
+            <span class="font-mono text-red text-xs">01 · 2024 — 2025</span>
             <h3 class="font-display font-semibold text-lg text-white mt-3">Student Executive Board of UMY (BEM KM UMY)</h3>
             <p class="text-gold text-sm">Strategic Studies &amp; Advocacy Division (Kastrad)</p>
             <ul class="mt-3 space-y-1.5 text-sm text-neutral-400 list-disc list-inside marker:text-red">
@@ -683,7 +782,7 @@
         <a href="mailto:teddykhairunnas17@gmail.com" class="inline-block mt-9 px-8 py-4 rounded-full bg-red text-white font-semibold hover:bg-white hover:text-black transition shadow-[0_0_40px_rgba(255,31,15,.5)]">teddykhairunnas17@gmail.com</a>
         <p class="mt-5 font-mono text-xs text-neutral-500">Kab. Kampar, Riau, Indonesia</p>
       </div>
-      <p class="relative text-center font-mono text-[11px] text-neutral-600 mt-44">&copy; <span id="year"></span> Teddy Khairunnas Saputra. All rights reserved.</p>
+      <p class="relative text-center font-mono text-[11px] text-neutral-600 mt-44">&copy; <span id="year"></span> Teddy Khairunnas Saputra. <span>All rights reserved.</span><br /><span>Sky photo:</span> <a href="https://commons.wikimedia.org/wiki/File:Cumulus_clouds_in_Russia._img_065.jpg" class="underline">Dmitry Makeev, Wikimedia Commons (CC BY-SA)</a><br /><span>3D model:</span> <a href="https://sketchfab.com/3d-models/this-tree-is-growing-60a1b5a73e184c8db7aa6007cd9d3462" class="underline">“This tree is growing” — Conrad Justin, Sketchfab</a></p>
     </section>
   </main>
 
@@ -739,8 +838,16 @@
 
     // Word-by-word scroll highlight
     const st = document.getElementById('scrollText');
-    st.innerHTML = st.textContent.trim().split(/\s+/).map(w => `<span class="word">${w}</span>`).join(' ');
-    const words = st.querySelectorAll('.word');
+    let words;
+    function setScrollText(text, ja) {
+      const parts = ja && window.Intl && Intl.Segmenter
+        ? [...new Intl.Segmenter('ja', { granularity: 'word' }).segment(text.trim())].map(s => s.segment)
+        : text.trim().split(/\s+/);
+      st.innerHTML = parts.map(w => `<span class="word">${w}</span>`).join(ja ? '' : ' ');
+      words = st.querySelectorAll('.word');
+      if (typeof lightWords === 'function') lightWords();
+    }
+    setScrollText(st.textContent, false);
     function lightWords() {
       const r = st.getBoundingClientRect(), vh = innerHeight;
       const p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
@@ -796,14 +903,16 @@
         // Jika ukuran file sama, back memakai acuan Base agar wajah tetap sejajar
         // Ukuran orang tetap besar: atas kabel selalu utuh, bagian bawah dipotong (sampai sekitar lutut)
         const b = img.box, p = img.person;
-        const s = Math.min(H * fit(img), W / b.w) * a.scale;
-        const top = Math.max(H * .01 - b.y * s, H - (b.y + b.h) * s);
-        c.drawImage(img, W / 2 - (b.x + b.w / 2) * s + a.x * W, top + a.y * H, img.width * s, img.height * s);
+        const H0 = H - (innerWidth >= 1024 ? innerHeight * .3 : 0); // tinggi tanpa bagian yang menembus ke bawah
+        const s = Math.min(H0 * fit(img), W / b.w) * a.scale;
+        const NAIK = innerWidth >= 1024 ? .08 : 0; // makin besar, foto makin naik
+        const top = Math.max(H0 * .01 - b.y * s, H0 - (b.y + b.h) * s) - H0 * NAIK;
+        c.drawImage(img, W / 2 - (b.x + b.w / 2) * s + a.x * W, top + a.y * H0, img.width * s, img.height * s);
       }
       // Skala per 1px tinggi bingkai. KNEE = posisi lutut (0 = kepala, 1 = kaki)
       function fit(img) {
-        const KNEE = .62, p = img.person;
-        return Math.min(1.02 / p.h, .98 / (p.y - img.box.y + p.h * KNEE));
+        const lebar = innerWidth >= 1024, KNEE = lebar ? .5 : .62, p = img.person;
+        return Math.min((lebar ? 1.2 : 1.02) / p.h, .98 / (p.y - img.box.y + p.h * KNEE));
       }
       const prep = c => { const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.imageSmoothingQuality = 'high'; x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H); return x; };
       const stamp = (x, c) => { x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(c, 0, 0); x.restore(); };
@@ -865,7 +974,7 @@
         l.globalCompositeOperation = 'destination-in'; stamp(l, mask);
         stamp(c, layer);
         if (full < 1) {
-          const e = prep(edge); fill(e, s, 4, '#86efac');
+          const e = prep(edge); fill(e, s, 4, '#5fd4ff');
           e.globalCompositeOperation = 'destination-out'; stamp(e, mask);
           e.globalCompositeOperation = 'destination-in'; stamp(e, sil);
           stamp(c, edge);
@@ -1240,7 +1349,6 @@
   <script>
     // Simbol skematik yang tergambar saat di-scroll (tema blueprint)
     (function initSkema() {
-      return; // simbol skematik hanya untuk tema blueprint
       const list = [
         ['statement', 'R1', 'M0 35H60l8-14 14 28 14-28 14 28 14-28 14 28 8-14H240'],
         ['about', 'C1', 'M0 35H108M108 12V58M132 12V58M132 35H240'],
@@ -1260,5 +1368,889 @@
       });
     })();
   </script>
+  <script>
+    // Skill puzzle: geser, sambungkan antar keping, klik dua kali untuk melepas
+    (function initPuzzle() {
+      const wrap = document.getElementById('pills');
+      if (!wrap) return;
+      const sec = wrap.closest('section');
+      sec.style.overflow = 'visible'; sec.style.zIndex = '7';
+      const NS = 'http://www.w3.org/2000/svg';
+      const items = [...wrap.querySelectorAll('.pill')].map(el => {
+        const m = (el.style.transform || '').match(/rotate\(([-\d.]+)deg\)/);
+        const svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+        svg.setAttribute('aria-hidden', 'true'); svg.appendChild(path); el.appendChild(svg);
+        const it = { el, path, rot: m ? +m[1] : 0, x: 0, y: 0 };
+        it.group = new Set([it]);
+        return it;
+      });
+
+      function shape(it) {
+        const w = it.el.offsetWidth, h = it.el.offsetHeight, a = w / 2, b = h / 2;
+        it.path.setAttribute('d', `M0 0H${a-7}C${a-4} 3 ${a-11} 13 ${a} 13C${a+11} 13 ${a+4} 3 ${a+7} 0H${w}V${b-7}C${w+3} ${b-4} ${w+13} ${b-11} ${w+13} ${b}C${w+13} ${b+11} ${w+3} ${b+4} ${w} ${b+7}V${h}H${a+7}C${a+4} ${h+3} ${a+11} ${h+13} ${a} ${h+13}C${a-11} ${h+13} ${a-4} ${h+3} ${a-7} ${h}H0V${b+7}C3 ${b+4} 13 ${b+11} 13 ${b}C13 ${b-11} 3 ${b-4} 0 ${b-7}Z`);
+      }
+      function apply(it) {
+        it.el.style.setProperty('--x', it.x + 'px');
+        it.el.style.setProperty('--y', it.y + 'px');
+        it.el.style.setProperty('--rot', (it.group.size > 1 || it.el.classList.contains('drag') ? 0 : it.rot) + 'deg');
+      }
+      const box = it => ({ x: it.el.offsetLeft + it.x, y: it.el.offsetTop + it.y, w: it.el.offsetWidth, h: it.el.offsetHeight });
+
+      function snap(piece) {
+        let best = null;
+        piece.group.forEach(m => items.forEach(o => {
+          if (piece.group.has(o)) return;
+          const A = box(m), B = box(o), mid = B.x + (B.w - A.w) / 2;
+          [[B.x + B.w, B.y], [B.x - A.w, B.y], [mid, B.y + B.h], [mid, B.y - A.h]].forEach(([tx, ty]) => {
+            const d = Math.hypot(tx - A.x, ty - A.y);
+            if (d < 30 && (!best || d < best.d)) best = { d, dx: tx - A.x, dy: ty - A.y, o };
+          });
+        }));
+        if (!best) return;
+        piece.group.forEach(i => { i.x += best.dx; i.y += best.dy; });
+        const all = new Set([...piece.group, ...best.o.group]);
+        all.forEach(i => { i.group = all; });
+        all.forEach(apply);
+      }
+
+      items.forEach(it => {
+        let start = null;
+        it.el.addEventListener('pointerdown', e => {
+          e.preventDefault();
+          it.el.setPointerCapture(e.pointerId);
+          start = { px: e.clientX, py: e.clientY, list: [...it.group].map(i => ({ i, x: i.x, y: i.y })) };
+          it.group.forEach(i => { i.el.classList.add('drag'); apply(i); });
+        });
+        it.el.addEventListener('pointermove', e => {
+          if (!start) return;
+          start.list.forEach(s => { s.i.x = s.x + e.clientX - start.px; s.i.y = s.y + e.clientY - start.py; apply(s.i); });
+        });
+        const end = () => {
+          if (!start) return;
+          start = null;
+          it.group.forEach(i => i.el.classList.remove('drag'));
+          snap(it);
+          it.group.forEach(apply);
+        };
+        it.el.addEventListener('pointerup', end);
+        it.el.addEventListener('pointercancel', end);
+        it.el.addEventListener('dblclick', () => {
+          if (it.group.size < 2) return;
+          const rest = it.group;
+          rest.delete(it); it.group = new Set([it]);
+          it.x += 24; it.y += 24;
+          apply(it); rest.forEach(apply);
+        });
+        new ResizeObserver(() => shape(it)).observe(it.el);
+        apply(it);
+      });
+
+      function reset() { items.forEach(i => { i.group = new Set([i]); i.x = i.y = 0; apply(i); }); }
+      wrap.insertAdjacentHTML('afterend', '<p class="text-center mt-10 font-mono text-[11px] tracking-widest uppercase text-neutral-400"><span>Drag the pieces to connect · double-click to detach</span> <button type="button" id="puzzleReset" class="ml-3 underline">Reset</button></p>');
+      document.getElementById('puzzleReset').addEventListener('click', reset);
+      let lebar = innerWidth;
+      addEventListener('resize', () => { if (innerWidth !== lebar) { lebar = innerWidth; reset(); } });
+    })();
+  </script>
+  <script>
+    // Pilihan bahasa IDN / ENG / JPN. Teks asli di halaman = Inggris; kamus terjemahan ada di bawah: t(Inggris, Indonesia, Jepang). null = sama dengan Inggris.
+    (function initBahasa() {
+      const D = {};
+      const t = (en, id, ja) => { D[en] = [id, ja]; };
+
+      // Layar pembuka & menu
+      t(`Portfolio // 2026`, `Portofolio // <span class="text-red">2026</span>`, `ポートフォリオ // <span class="text-red">2026</span>`);
+      t(`Welcome`, `Selamat Datang`, `ようこそ`);
+      t(`Electrical Engineer`, `Insinyur Elektro`, `電気技術者`);
+      t(`Click Welcome to Explore`, `Klik Selamat Datang untuk Menjelajah`, `「ようこそ」をクリックして探索`);
+      t(`About`, `Tentang`, `概要`);
+      t(`Education`, `Pendidikan`, `学歴`);
+      t(`Organization`, `Organisasi`, `組織活動`);
+      t(`Experience`, `Pengalaman`, `経験`);
+      t(`Work Experience`, `Pengalaman Kerja`, `職務経歴`);
+      t(`Projects`, `Proyek`, `プロジェクト`);
+      t(`Others`, `Lainnya`, `その他`);
+      t(`Contact`, `Kontak`, `お問い合わせ`);
+
+      // Hero
+      t(`Electrical Engineer · Fresh Graduate`, `<span class="w-2 h-2 rounded-full bg-cream pulse-dot"></span> Insinyur Elektro · Lulusan Baru`, `<span class="w-2 h-2 rounded-full bg-cream pulse-dot"></span> 電気技術者 · 新卒`);
+      t(`Engineering systems that power what's next.`, `Merekayasa <span class="accent">sistem</span> yang menggerakkan masa depan.`, `次の時代を動かす<span class="accent">システム</span>を設計する。`);
+      t(`I'm Teddy Khairunnas Saputra — Electrical Engineering graduate from UMY (GPA 3.87/4.00) working across electrical power, industrial automation, robotics, and IoT-based systems.`, `Saya <b class="text-white">Teddy Khairunnas Saputra</b> — lulusan Teknik Elektro UMY (IPK 3,87/4,00) yang berkarya di bidang tenaga listrik, otomasi industri, robotika, dan sistem berbasis IoT.`, `<b class="text-white">Teddy Khairunnas Saputra</b>です。UMY（ムハマディヤ・ジョグジャカルタ大学）電気工学科の卒業生（GPA 3.87/4.00）で、電力、産業オートメーション、ロボティクス、IoTシステムを横断して取り組んでいます。`);
+      t(`View work`, `Lihat karya`, `作品を見る`);
+      t(`Get in touch`, `Hubungi saya`, `連絡する`);
+      t(`Switch look`, `Ganti tampilan`, `表示を切り替え`);
+
+      // Introduction
+      t(`00 Introduction`, `<b>00</b> Pengantar`, `<b>00</b> はじめに`);
+      t(`From classroom to field, I build and troubleshoot electrical systems — from panel wiring and power measurement to BLDC motor control and IoT-based monitoring, driven by precision, safety, and clear documentation.`, `Dari ruang kelas hingga lapangan, saya membangun dan menelusuri gangguan sistem kelistrikan — mulai dari pengawatan panel dan pengukuran daya hingga kontrol motor BLDC dan pemantauan berbasis IoT, dengan mengutamakan ketelitian, keselamatan, dan dokumentasi yang jelas.`, `教室から現場まで、盤配線や電力計測からBLDCモーター制御、IoTベースのモニタリングに至るまで、電気システムの構築とトラブルシューティングに取り組んでいます。大切にしているのは、正確さ、安全性、そして明確なドキュメントです。`);
+
+      // About
+      t(`01 About`, `<b>01</b> Tentang`, `<b>01</b> 概要`);
+      t(`Functional, reliable engineering that adds value.`, `Rekayasa yang fungsional, <span class="accent">andal</span>, dan bernilai tambah.`, `機能的で<span class="accent">信頼</span>できる、価値を生み出すエンジニアリング。`);
+      t(`I'm a fresh graduate in Electrical Engineering from Universitas Muhammadiyah Yogyakarta, with a strong academic foundation in electrical power systems, electrical installations, industrial automation, control systems, and electrical machinery.`, `Saya lulusan baru Teknik Elektro dari <b class="text-white">Universitas Muhammadiyah Yogyakarta</b> dengan dasar akademik yang kuat dalam sistem tenaga listrik, instalasi listrik, otomasi industri, sistem kontrol, dan mesin-mesin listrik.`, `<b class="text-white">ムハマディヤ・ジョグジャカルタ大学</b>電気工学科を卒業したばかりで、電力システム、電気設備、産業オートメーション、制御システム、電気機械について確かな学術的基礎を持っています。`);
+      t(`I supported technical engineering activities through a 4-month internship at PT Telkom Indonesia — equipment inspection, maintenance support, panel wiring, and installation of power measurement devices — and built project experience in IoT-based electrical systems, BLDC motor control, mobile robotics, and automated navigation.`, `Saya mendukung kegiatan teknis keteknikan melalui magang 4 bulan di <b class="text-white">PT Telkom Indonesia</b> — inspeksi peralatan, dukungan pemeliharaan, pengawatan panel, dan pemasangan alat ukur daya — serta membangun pengalaman proyek pada sistem kelistrikan berbasis IoT, kontrol motor BLDC, robot bergerak, dan navigasi otomatis.`, `<b class="text-white">PT Telkom Indonesia</b>での4か月のインターンシップで、機器点検、保守支援、盤配線、電力測定機器の設置といった技術業務を支援しました。また、IoTベースの電気システム、BLDCモーター制御、移動ロボット、自動ナビゲーションのプロジェクト経験を積みました。`);
+      t(`I'm analytical and detail-oriented, and I'm seeking to contribute as a Junior Electrical Engineer / Electrical Engineer in the energy, power, or industrial sector.`, `Saya analitis dan teliti, dan ingin berkontribusi sebagai <b class="text-white">Junior Electrical Engineer / Electrical Engineer</b> di sektor energi, tenaga listrik, atau industri.`, `分析力と細部への注意力に自信があり、エネルギー、電力、産業分野で<b class="text-white">ジュニア電気エンジニア / 電気エンジニア</b>として貢献したいと考えています。`);
+      t(`Problem Solving`, `Pemecahan Masalah`, `問題解決`);
+      t(`Teamwork`, `Kerja Sama Tim`, `チームワーク`);
+      t(`Technical Communication`, `Komunikasi Teknis`, `技術コミュニケーション`);
+      t(`Attention to Detail`, `Ketelitian`, `細部への注意`);
+      t(`GPA / 4.00`, `IPK / 4,00`, null);
+      t(`Month internship`, `Bulan magang`, `ヶ月のインターンシップ`);
+      t(`Organizations`, `Organisasi`, `組織`);
+
+      // Skills
+      t(`// Technical Skills`, `<b>//</b> Keahlian Teknis`, `<b>//</b> 技術スキル`);
+      t(`Electrical Installation`, `Instalasi Listrik`, `電気設備`);
+      t(`Electrical Power Systems`, `Sistem Tenaga Listrik`, `電力システム`);
+      t(`Electrical Panel & Wiring`, `Panel & Pengawatan Listrik`, `配電盤・配線`);
+      t(`Industrial Automation`, `Otomasi Industri`, `産業オートメーション`);
+      t(`BLDC Motor Control`, `Kontrol Motor BLDC`, `BLDCモーター制御`);
+      t(`Electrical Control Systems`, `Sistem Kontrol Listrik`, `電気制御システム`);
+      t(`Electrical Machinery`, `Mesin Listrik`, `電気機械`);
+      t(`Power Electronics`, `Elektronika Daya`, `パワーエレクトロニクス`);
+      t(`IoT-Based Electrical Systems`, `Sistem Listrik Berbasis IoT`, `IoTベースの電気システム`);
+      t(`Robotics & Embedded Systems`, `Robotika & Sistem Tertanam`, `ロボティクス・組込みシステム`);
+      t(`Sensor Integration`, `Integrasi Sensor`, `センサー統合`);
+      t(`Electrical Troubleshooting`, `Pelacakan Gangguan Listrik`, `電気トラブルシューティング`);
+      t(`Hardware Integration`, `Integrasi Perangkat Keras`, `ハードウェア統合`);
+      t(`Energy Efficiency`, `Efisiensi Energi`, `エネルギー効率`);
+      t(`Basic Circuit Analysis`, `Analisis Rangkaian Dasar`, `基本回路解析`);
+      t(`Drag the pieces to connect · double-click to detach`, `Geser kepingan untuk menyambungkan · klik dua kali untuk melepas`, `ピースをドラッグして連結 · ダブルクリックで切り離し`);
+      t(`Reset`, `Atur ulang`, `リセット`);
+
+      // Education
+      t(`02 Education`, `<b>02</b> Pendidikan`, `<b>02</b> 学歴`);
+      t(`Where I studied`, `Tempat saya <span class="accent">belajar</span>`, `私が<span class="accent">学んだ</span>場所`);
+      t(`Bachelor of Engineering (S.T.) — Electrical Engineering`, `Sarjana Teknik (S.T.) — Teknik Elektro`, `工学士 (S.T.) — 電気工学`);
+      t(`Universitas Muhammadiyah Yogyakarta (UMY) · Yogyakarta`, null, `ムハマディヤ・ジョグジャカルタ大学 (UMY) · ジョグジャカルタ`);
+      t(`Focus: electrical power systems, electrical installations, industrial automation, control systems, and electrical machinery.`, `Fokus: sistem tenaga listrik, instalasi listrik, otomasi industri, sistem kontrol, dan mesin-mesin listrik.`, `専攻分野：電力システム、電気設備、産業オートメーション、制御システム、電気機械。`);
+      t(`2019 — 2022 · Senior High School`, `2019 — 2022 · Sekolah Menengah Atas`, `2019 — 2022 · 高等学校`);
+      t(`Natural Sciences (IPA) — Robotics Program`, `Ilmu Pengetahuan Alam (IPA) — Program Robotik`, `自然科学 (IPA) — ロボティクスプログラム`);
+      t(`MAN 1 Pekanbaru · Pekanbaru`, null, `MAN 1 ペカンバル · ペカンバル`);
+      t(`Focus: mathematics, physics, basic electronics, introductory programming, and robot design and assembly.`, `Fokus: matematika, fisika, elektronika dasar, pemrograman dasar, serta perancangan dan perakitan robot.`, `専攻分野：数学、物理、基礎電子工学、プログラミング入門、ロボットの設計と組み立て。`);
+      t(`FINAL SCORE`, `NILAI AKHIR`, `最終スコア`);
+
+      // Organization
+      t(`03 Organization`, `<b>03</b> Organisasi`, `<b>03</b> 組織活動`);
+      t(`Beyond the lab`, `Di luar <span class="accent">laboratorium</span>`, `ラボの<span class="accent">外</span>でも`);
+      t(`Student Executive Board of UMY (BEM KM UMY)`, `Badan Eksekutif Mahasiswa UMY (BEM KM UMY)`, `UMY学生執行部 (BEM KM UMY)`);
+      t(`Strategic Studies & Advocacy Division (Kastrad)`, `Divisi Kajian Strategis & Advokasi (Kastrad)`, `戦略研究・アドボカシー部門 (Kastrad)`);
+      t(`Participated in 10+ focus group discussions on current national and international topics.`, `Mengikuti lebih dari 10 diskusi kelompok terfokus tentang isu terkini nasional dan internasional.`, `国内外の時事テーマに関する10回以上のフォーカスグループディスカッションに参加。`);
+      t(`Developed research, critical-thinking, communication, and teamwork capabilities.`, `Mengembangkan kemampuan riset, berpikir kritis, komunikasi, dan kerja sama tim.`, `リサーチ力、批判的思考力、コミュニケーション力、チームワークを養った。`);
+      t(`Darel Hikmah Islamic Boarding School Alumni Association (IKAPDH)`, `Ikatan Alumni Pondok Pesantren Darel Hikmah (IKAPDH)`, `ダレル・ヒクマ・イスラム寄宿学校同窓会 (IKAPDH)`);
+      t(`Human Resource Development Committee`, `Divisi Pengembangan Sumber Daya Manusia`, `人材開発委員会`);
+      t(`Assisted in organizing 5+ committee activities and internal coordination sessions.`, `Membantu penyelenggaraan lebih dari 5 kegiatan kepanitiaan dan rapat koordinasi internal.`, `5件以上の委員会活動と内部調整会議の運営を補佐。`);
+      t(`Strengthened leadership, teamwork, interpersonal communication, and organizational management.`, `Memperkuat kepemimpinan, kerja sama tim, komunikasi interpersonal, dan manajemen organisasi.`, `リーダーシップ、チームワーク、対人コミュニケーション、組織運営の力を強化。`);
+      t(`Entrepreneurship Committee`, `Divisi Kewirausahaan`, `起業支援委員会`);
+      t(`Assisted in coordinating 5+ activities from preparation through implementation.`, `Membantu mengoordinasikan lebih dari 5 kegiatan, mulai dari persiapan hingga pelaksanaan.`, `準備から実施まで、5件以上の活動の調整を補佐。`);
+      t(`Collaborated with committee members to organize requirements and communicate task assignments.`, `Berkolaborasi dengan anggota panitia untuk menyusun kebutuhan dan menyampaikan pembagian tugas.`, `委員会メンバーと協力して必要事項を整理し、タスクの割り当てを共有。`);
+      t(`Student Executive Board of Faculty of Engineering (BEM KMFT)`, `Badan Eksekutif Mahasiswa Fakultas Teknik (BEM KMFT)`, `工学部学生執行部 (BEM KMFT)`);
+      t(`Department of Religious Affairs`, `Departemen Keagamaan`, `宗教部門`);
+      t(`Supported planning and execution of 1 annual university-level event.`, `Mendukung perencanaan dan pelaksanaan 1 acara tahunan tingkat universitas.`, `大学レベルの年次イベント1件の企画と運営を支援。`);
+      t(`Participated in community charity activities coordinating 20+ participants.`, `Mengikuti kegiatan sosial masyarakat dengan mengoordinasikan lebih dari 20 peserta.`, `20名以上の参加者を取りまとめる地域の慈善活動に参加。`);
+      t(`G-Smart School Magazine`, `Majalah Sekolah G-Smart`, `学校雑誌 G-Smart`);
+      t(`Photographer / Journalist`, `Fotografer / Jurnalis`, `フォトグラファー / ジャーナリスト`);
+      t(`Supported magazine production about 4 times per year through photography and documentation.`, `Mendukung produksi majalah sekitar 4 kali per tahun melalui fotografi dan dokumentasi.`, `撮影と記録を通じて、年4回ほどの雑誌制作を支援。`);
+      t(`Assisted in poster distribution and promotion reaching 100+ students.`, `Membantu distribusi dan promosi poster yang menjangkau lebih dari 100 siswa.`, `100人以上の生徒に届くポスターの配布と宣伝を補佐。`);
+
+      // Work experience
+      t(`04 Work Experience`, `<b>04</b> Pengalaman Kerja`, `<b>04</b> 職務経歴`);
+      t(`Where I've worked`, `Tempat saya <span class="accent">bekerja</span>`, `私が<span class="accent">働いた</span>場所`);
+      t(`Research Assistant & Lead Hardware`, `Asisten Peneliti & Lead Hardware`, `研究アシスタント兼ハードウェアリード`);
+      t(`BLDC Motor Control System for 4WD Mobile Robot (ROS 2)`, `Sistem Kontrol Motor BLDC untuk Robot Mobile 4WD (ROS 2)`, `4WD移動ロボット用BLDCモーター制御システム (ROS 2)`);
+      t(`Led hardware development of a 4WD mobile robot, integrating BLDC motor control with a ROS 2-based architecture; designed about 4 motor-drive channels.`, `Memimpin pengembangan perangkat keras robot mobile 4WD dengan mengintegrasikan kontrol motor BLDC ke arsitektur berbasis ROS 2; merancang sekitar 4 kanal penggerak motor.`, `4WD移動ロボットのハードウェア開発をリードし、BLDCモーター制御をROS 2ベースのアーキテクチャに統合。約4系統のモータードライブチャネルを設計。`);
+      t(`Engineering Intern — Energy Efficiency & IoT`, `Intern Teknik — Efisiensi Energi & IoT`, `エンジニアリングインターン — エネルギー効率とIoT`);
+      t(`PT Telkom Indonesia · Jakarta · Sep — Dec 2024`, `PT Telkom Indonesia · Jakarta · Sep — Des 2024`, `PT Telkom Indonesia · ジャカルタ · 2024年9月〜12月`);
+      t(`Supported inspection and maintenance of 10+ network and electrical equipment units, keeping equipment condition aligned with technical and operational requirements.`, `Mendukung inspeksi dan pemeliharaan lebih dari 10 unit peralatan jaringan dan kelistrikan agar kondisi peralatan sesuai dengan persyaratan teknis dan operasional.`, `10台以上のネットワーク機器および電気機器の点検・保守を支援し、機器の状態を技術・運用要件に適合させた。`);
+      t(`Assisted in installation and wiring of a power measurement device inside an electrical panel box at Gedung Merah Putih, Jakarta, including approximately 15+ wiring connection points.`, `Membantu pemasangan dan pengawatan alat ukur daya di dalam panel listrik di Gedung Merah Putih, Jakarta, termasuk sekitar 15+ titik sambungan kabel.`, `ジャカルタのGedung Merah Putihにある配電盤内で、電力測定機器の設置と配線（約15か所以上の接続点を含む）を補佐。`);
+      t(`Performed basic verification of electrical connections, device installation, and panel wiring to support safe and reliable operation.`, `Melakukan verifikasi dasar atas sambungan listrik, pemasangan perangkat, dan pengawatan panel untuk mendukung operasi yang aman dan andal.`, `電気接続、機器設置、盤配線の基本的な確認を行い、安全で信頼性の高い運用を支援。`);
+      t(`Coordinated with technical engineering personnel during installation and troubleshooting, gaining 4 months of field-based exposure to electrical infrastructure and maintenance.`, `Berkoordinasi dengan tenaga teknis selama pemasangan dan penelusuran gangguan, memperoleh 4 bulan pengalaman lapangan pada infrastruktur dan pemeliharaan kelistrikan.`, `設置およびトラブルシューティングの際に技術担当者と連携し、4か月間にわたり電気インフラと保守の現場経験を積んだ。`);
+
+      // Projects
+      t(`05 Selected Work`, `<b>05</b> Karya Pilihan`, `<b>05</b> 主な作品`);
+      t(`My Work`, `Karya <span class="accent">Saya</span>`, `私の<span class="accent">作品</span>`);
+      t(`BLDC Motor Control System for 4WD Mobile Robot Based on ROS 2`, `Sistem Kontrol Motor BLDC untuk Robot Mobile 4WD Berbasis ROS 2`, `ROS 2ベースの4WD移動ロボット用BLDCモーター制御システム`);
+      t(`Robotics`, `Robotika`, `ロボティクス`);
+      t(`Hardware`, `Perangkat Keras`, `ハードウェア`);
+      t(`Led hardware development, integrating BLDC motor control with the ROS 2-based robotic control architecture.`, `Memimpin pengembangan perangkat keras dengan mengintegrasikan kontrol motor BLDC ke arsitektur kontrol robot berbasis ROS 2.`, `ハードウェア開発をリードし、BLDCモーター制御をROS 2ベースのロボット制御アーキテクチャに統合。`);
+      t(`Designed and implemented about 4 motor-drive channels for independent control of the four-wheel drive.`, `Merancang dan mengimplementasikan sekitar 4 kanal penggerak motor untuk kontrol independen penggerak empat roda.`, `四輪駆動を独立して制御するため、約4系統のモータードライブチャネルを設計・実装。`);
+      t(`Ran hardware testing and troubleshooting on motor response, control stability, and system integration.`, `Menjalankan pengujian dan penelusuran gangguan perangkat keras pada respons motor, stabilitas kontrol, dan integrasi sistem.`, `モーター応答、制御安定性、システム統合についてハードウェア試験とトラブルシューティングを実施。`);
+      t(`Documented results and findings to support iterative improvements.`, `Mendokumentasikan hasil dan temuan untuk mendukung perbaikan berkelanjutan.`, `結果と知見を文書化し、継続的な改善を支援。`);
+      t(`Automatic Navigation System for Photodiode-Based Line Follower Robot`, `Sistem Navigasi Otomatis untuk Robot Line Follower Berbasis Fotodioda`, `フォトダイオード式ライントレースロボットの自動ナビゲーションシステム`);
+      t(`Robotics & Electronics Developer`, `Pengembang Robotika & Elektronika`, `ロボティクス・電子工学デベロッパー`);
+      t(`Photodiode`, `Fotodioda`, `フォトダイオード`);
+      t(`Sensors`, `Sensor`, `センサー`);
+      t(`Microprocessor`, `Mikroprosesor`, `マイクロプロセッサ`);
+      t(`Control`, `Kontrol`, `制御`);
+      t(`Developed automatic navigation using photodiode-based sensors to detect line paths and generate directional control signals.`, `Mengembangkan navigasi otomatis menggunakan sensor berbasis fotodioda untuk mendeteksi jalur garis dan menghasilkan sinyal kontrol arah.`, `フォトダイオード式センサーでライン経路を検出し、方向制御信号を生成する自動ナビゲーションを開発。`);
+      t(`Integrated approximately 4–6 sensor inputs with the control system for real-time line detection and movement decisions.`, `Mengintegrasikan sekitar 4–6 masukan sensor dengan sistem kontrol untuk deteksi garis dan pengambilan keputusan gerak secara real-time.`, `約4〜6系統のセンサー入力を制御システムに統合し、リアルタイムのライン検出と動作判断を実現。`);
+      t(`Performed functional tests on sensor response, navigation accuracy, and motor control.`, `Melakukan pengujian fungsional pada respons sensor, akurasi navigasi, dan kontrol motor.`, `センサー応答、ナビゲーション精度、モーター制御について機能試験を実施。`);
+      t(`Applied fundamentals of electronics, control systems, microprocessors, and programming.`, `Menerapkan dasar-dasar elektronika, sistem kontrol, mikroprosesor, dan pemrograman.`, `電子工学、制御システム、マイクロプロセッサ、プログラミングの基礎を応用。`);
+      t(`Energy Efficiency & IoT — PT Telkom Indonesia`, `Efisiensi Energi & IoT — PT Telkom Indonesia`, `エネルギー効率とIoT — PT Telkom Indonesia`);
+      t(`Research & Innovation Management Analyst Intern`, `Intern Analis Manajemen Riset & Inovasi`, `研究・イノベーション管理アナリスト インターン`);
+      t(`Monitoring`, `Pemantauan`, `モニタリング`);
+      t(`Analysis`, `Analisis`, `分析`);
+      t(`Supported research and analysis on electrical energy efficiency and IoT-based monitoring during a 4-month internship.`, `Mendukung riset dan analisis efisiensi energi listrik dan pemantauan berbasis IoT selama magang 4 bulan.`, `4か月のインターンシップで、電気エネルギー効率とIoTベースのモニタリングに関する調査・分析を支援。`);
+      t(`Collected and organized technical information from 10+ equipment and system observations.`, `Mengumpulkan dan menyusun informasi teknis dari lebih dari 10 observasi peralatan dan sistem.`, `10件以上の機器・システムの観察から技術情報を収集・整理。`);
+      t(`Contributed to an IoT-oriented monitoring concept connecting electrical measurement hardware with digital monitoring workflows.`, `Berkontribusi pada konsep pemantauan berorientasi IoT yang menghubungkan perangkat keras pengukuran listrik dengan alur kerja pemantauan digital.`, `電気計測ハードウェアとデジタルのモニタリング業務を結ぶ、IoT指向のモニタリング構想に貢献。`);
+      t(`Applied analytical thinking and project management principles to bridge electrical engineering needs with IoT implementation.`, `Menerapkan pemikiran analitis dan prinsip manajemen proyek untuk menjembatani kebutuhan teknik elektro dengan implementasi IoT.`, `分析的思考とプロジェクトマネジメントの原則を用い、電気工学のニーズとIoT実装の橋渡しを行った。`);
+      t(`Smart Socket Dual Channels IoT`, `Stopkontak Pintar IoT Dua Kanal`, `IoT対応デュアルチャネル・スマートソケット`);
+      t(`IoT & Hardware Developer — Individual Project`, `Pengembang IoT & Perangkat Keras — Proyek Individu`, `IoT・ハードウェアデベロッパー — 個人プロジェクト`);
+      t(`Smart Socket`, `Stopkontak Pintar`, `スマートソケット`);
+      t(`Switching`, `Pensaklaran`, `スイッチング`);
+      t(`Designed and developed a dual-channel smart socket prototype integrating electrical switching with IoT-based control.`, `Merancang dan mengembangkan prototipe stopkontak pintar dua kanal yang memadukan pensaklaran listrik dengan kontrol berbasis IoT.`, `電気的なスイッチングとIoT制御を統合したデュアルチャネルのスマートソケット試作機を設計・開発。`);
+      t(`Implemented 2 independent output channels for separate control of connected loads.`, `Mengimplementasikan 2 kanal keluaran independen untuk kontrol terpisah pada beban yang terhubung.`, `接続された負荷を個別に制御するため、2系統の独立した出力チャネルを実装。`);
+      t(`Developed and tested hardware and software functions, including switching, connectivity, and basic monitoring.`, `Mengembangkan dan menguji fungsi perangkat keras dan perangkat lunak, termasuk pensaklaran, konektivitas, dan pemantauan dasar.`, `スイッチング、接続性、基本的なモニタリングを含むハード・ソフト機能を開発・試験。`);
+      t(`Applied electrical circuits, basic programming, microprocessor systems, and IoT technologies.`, `Menerapkan rangkaian listrik, pemrograman dasar, sistem mikroprosesor, dan teknologi IoT.`, `電気回路、基礎的なプログラミング、マイクロプロセッサシステム、IoT技術を応用。`);
+
+      // Others
+      t(`06 Others`, `<b>06</b> Lainnya`, `<b>06</b> その他`);
+      t(`More about me`, `Lebih lanjut <span class="accent">tentang saya</span>`, `私について<span class="accent">もう少し</span>`);
+      t(`Aug 2023`, `Agu 2023`, `2023年8月`);
+      t(`International Summer School — Indonesia–Malaysia`, `Summer School Internasional — Indonesia–Malaysia`, `国際サマースクール — インドネシア・マレーシア`);
+      t(`Participated in an international academic program with cross-cultural learning and collaboration between Indonesian and Malaysian participants. Developed cross-cultural communication, teamwork, adaptability, and international networking skills.`, `Mengikuti program akademik internasional dengan pembelajaran lintas budaya dan kolaborasi antara peserta Indonesia dan Malaysia. Mengembangkan kemampuan komunikasi lintas budaya, kerja sama tim, adaptabilitas, dan jejaring internasional.`, `インドネシアとマレーシアの参加者が異文化学習と協働を行う国際的な学術プログラムに参加。異文化コミュニケーション、チームワーク、適応力、国際的なネットワーキング力を培った。`);
+      t(`// Software`, `// Perangkat Lunak`, `// ソフトウェア`);
+      t(`// Interpersonal`, null, `// 対人スキル`);
+      t(`Basic Programming`, `Pemrograman Dasar`, `基礎プログラミング`);
+      t(`Microprocessor Systems`, `Sistem Mikroprosesor`, `マイクロプロセッサシステム`);
+      t(`IoT Development Tools`, `Perangkat Pengembangan IoT`, `IoT開発ツール`);
+      t(`Technical Documentation`, `Dokumentasi Teknis`, `技術文書作成`);
+      t(`Basic Electrical/Control System Simulation`, `Simulasi Dasar Sistem Kelistrikan/Kontrol`, `電気・制御システムの基礎シミュレーション`);
+      t(`Analytical Thinking`, `Berpikir Analitis`, `分析的思考`);
+      t(`Project Coordination`, `Koordinasi Proyek`, `プロジェクト調整`);
+      t(`Leadership`, `Kepemimpinan`, `リーダーシップ`);
+      t(`Adaptability`, `Adaptabilitas`, `適応力`);
+      t(`Research & Data Analysis`, `Riset & Analisis Data`, `調査・データ分析`);
+      t(`Time Management`, `Manajemen Waktu`, `時間管理`);
+
+      // Pohon navigasi
+      t(`// Navigate`, `<b>//</b> Navigasi`, `<b>//</b> ナビゲーション`);
+      t(`Explore my path`, `Jelajahi <span class="accent">perjalanan</span> saya`, `私の<span class="accent">歩み</span>をたどる`);
+      t(`Drag to rotate · click a label to jump`, `Geser untuk memutar · klik label untuk menuju bagian`, `ドラッグで回転 · ラベルをクリックで移動`);
+      t(`3D model:`, `Model 3D:`, `3Dモデル：`);
+
+      // Contact & footer
+      t(`07 Contact`, `<b>07</b> Kontak`, `<b>07</b> お問い合わせ`);
+      t(`Let's talk.`, `Mari <span class="accent">bicara</span>.`, `<span class="accent">お話し</span>しましょう。`);
+      t(`Open to opportunities as a Junior Electrical Engineer / Electrical Engineer in the energy, power, or industrial sector.`, `Terbuka untuk peluang sebagai Junior Electrical Engineer / Electrical Engineer di sektor energi, tenaga listrik, atau industri.`, `エネルギー、電力、産業分野におけるジュニア電気エンジニア / 電気エンジニアとしての機会を探しています。`);
+      t(`Kab. Kampar, Riau, Indonesia`, null, `インドネシア、リアウ州、カンパル県`);
+      t(`All rights reserved.`, `Hak cipta dilindungi.`, `無断転載を禁じます。`);
+      t(`Sky photo:`, `Foto langit:`, `空の写真：`);
+
+      // Cari elemen yang punya terjemahan (paling dalam lebih dulu)
+      const norm = s => s.replace(/\s+/g, ' ').trim();
+      const reg = [];
+      function scan(el) {
+        if (/^(script|style|svg|canvas|noscript)$/i.test(el.tagName)) return false;
+        let hit = false;
+        for (const c of el.children) if (scan(c)) hit = true;
+        if (hit) return true;
+        const key = norm(el.textContent);
+        if (!D[key]) return false;
+        if (el.classList.contains('pill')) {
+          const n = [...el.childNodes].find(x => x.nodeType === 3 && x.nodeValue.trim());
+          if (!n) return false;
+          reg.push({ node: n, key, txt: n.nodeValue });
+          return true;
+        }
+        if (el.querySelector('svg,img,canvas,button')) return false;
+        reg.push({ el, key, html: el.innerHTML });
+        return true;
+      }
+      scan(document.body);
+
+      let current = 'en';
+      function apply(lang) {
+        const k = lang === 'id' ? 0 : lang === 'ja' ? 1 : -1;
+        reg.forEach(r => {
+          const tr = k < 0 ? null : D[r.key][k];
+          if (r.node) r.node.nodeValue = tr == null ? r.txt : tr;
+          else if (r.el.id === 'scrollText') setScrollText(tr == null ? r.key : tr, k === 1 && tr != null);
+          else r.el.innerHTML = tr == null ? r.html : tr;
+        });
+        current = lang;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+        const rs = document.getElementById('puzzleReset');
+        if (rs) rs.click();
+      }
+
+      document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { if (b.dataset.lang !== current) apply(b.dataset.lang); }));
+      let saved = 'en';
+      try { saved = localStorage.getItem('lang') || 'en'; } catch (e) {}
+      if (saved === 'id' || saved === 'ja') apply(saved);
+    })();
+  </script>
+  <script type="text/plain">
+    // Pohon 3D: titik navigasi. Posisi diambil dari POSISI; mode atur (?atur) untuk memilih titik dengan klik langsung di model.
+    (function initPohon() {
+      const mv = document.getElementById('pohon');
+      if (!mv) return;
+      // [posisi, arah permukaan] per titik. Nilai awal ini perkiraan; pakai mode atur untuk hasil tepat.
+      const POSISI = {
+        'hotspot-org':  ['-0.10m 1.70m -0.10m', '0m 1m 0m'],   // daun hijau
+        'hotspot-exp':  ['0.15m -0.10m 0.60m', '0m 0m 1m'],   // bunga merah di tengah
+        'hotspot-proj': ['-1.55m 1.05m 0.45m', '0m 0m 1m'],  // tangan patung
+        'hotspot-oth':  ['-0.90m -2.40m 0.20m', '0m 1m 0m']   // batu kosong
+      };
+      const NAMA = { 'hotspot-org': '03 Organization — daun hijau', 'hotspot-exp': '04 Experience — bunga merah tengah', 'hotspot-proj': '05 Projects — tangan patung', 'hotspot-oth': '06 Others — batu kosong' };
+      // Posisi hasil mode atur disimpan di browser ini (localStorage) dan menimpa nilai awal di atas
+      const KUNCI = 'pohonPosisi';
+      try { Object.assign(POSISI, JSON.parse(localStorage.getItem(KUNCI) || '{}')); } catch (e) {}
+      const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify(POSISI)); } catch (e) {} };
+      // Titik dipasang ulang (dilepas lalu dipasang lagi dengan atribut baru): cara ini yang dipakai model-viewer
+      // untuk membaca posisi hotspot, jadi tiap titik pasti pindah ke posisinya sendiri.
+      const pasang = () => Object.entries(POSISI).forEach(([name, [position, normal]]) => {
+        const el = mv.querySelector(`[slot="${name}"]`) || document.querySelector(`[data-slot-asal="${name}"]`);
+        if (!el) return;
+        el.dataset.slotAsal = name;
+        el.dataset.position = position;
+        el.dataset.normal = normal;
+        // Pindahkan lewat API resmi model-viewer agar tiap titik tidak menumpuk di tengah
+        if (mv.updateHotspot) mv.updateHotspot({ name, position, normal });
+      });
+      customElements.whenDefined('model-viewer').then(pasang);
+      mv.addEventListener('load', pasang);
+      if (mv.loaded) pasang();
+
+      if (new URLSearchParams(location.search).has('atur')) {
+        // MODE ATUR: pilih titik di panel, lalu klik bagian model yang diinginkan
+        const diam = () => {
+          mv.removeAttribute('auto-rotate'); mv.removeAttribute('autoplay');
+          mv.autoRotate = false; mv.autoplay = false;
+          if (mv.pause) mv.pause();
+        };
+        diam();
+        customElements.whenDefined('model-viewer').then(diam);
+        mv.addEventListener('load', diam);
+        const p = document.createElement('div');
+        p.id = 'atur';
+        p.innerHTML = '<b>MODE ATUR</b><br>1) pilih titik, 2) klik bagian model. Putar dengan drag. Tersimpan otomatis di browser ini.' + Object.keys(NAMA).map(k => `<button type="button" data-k="${k}" aria-pressed="false">${NAMA[k]}</button>`).join('') + '<button type="button" id="aturReset">Hapus simpanan &amp; muat ulang</button><div id="aturInfo" style="margin-top:6px;color:#9fe3ff">Pilih titik di atas, lalu klik model.</div><textarea readonly id="aturHasil"></textarea>';
+        document.body.appendChild(p);
+        const hasil = p.querySelector('#aturHasil');
+        let aktif = null, down = null;
+        const tulis = () => { hasil.value = 'const POSISI = ' + JSON.stringify(POSISI) + ';'; console.log(hasil.value); };
+        tulis();
+        p.querySelector('#aturReset').addEventListener('click', () => { try { localStorage.removeItem(KUNCI); } catch (e) {} location.reload(); });
+        p.querySelectorAll('button[data-k]').forEach(b => b.addEventListener('click', () => {
+          aktif = b.dataset.k;
+          // Kunci putaran selama memilih posisi, kursor jadi tanda bidik
+          mv.removeAttribute('camera-controls');
+          diam();
+          mv.style.cursor = 'crosshair';
+          info('Klik bagian model untuk titik ini.');
+          p.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        }));
+        const info = t => { p.querySelector('#aturInfo').textContent = t; };
+        // Pakai pointerdown/pointerup (fase capture) karena event klik biasa tidak sampai saat kontrol kamera model aktif
+        // Ditangkap di window agar tidak bisa dihalangi kontrol model atau lapisan lain
+        const diModel = e => { const k = mv.getBoundingClientRect(); return !p.contains(e.target) && e.clientX >= k.left && e.clientX <= k.right && e.clientY >= k.top && e.clientY <= k.bottom; };
+        addEventListener('pointerdown', e => { down = diModel(e) ? [e.clientX, e.clientY] : null; }, true);
+        addEventListener('pointerup', e => {
+          if (!down) return;
+          const geser = Math.hypot(e.clientX - down[0], e.clientY - down[1]);
+          down = null;
+          if (geser > 5) return; // ini drag untuk memutar, bukan klik
+          if (!aktif) { info('Pilih dulu salah satu titik di panel.'); return; }
+          const r = mv.positionAndNormalFromPoint(e.clientX, e.clientY);
+          if (!r) { info('Klik tidak mengenai model. Coba bagian lain.'); return; }
+          const b_k = aktif;
+          POSISI[aktif] = [r.position.toString(), r.normal.toString()];
+          simpan(); pasang(); tulis();
+          // Selesai menempatkan: putaran aktif lagi
+          mv.setAttribute('camera-controls', '');
+          mv.style.cursor = '';
+          aktif = null;
+          p.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+          info('Tersimpan: ' + NAMA[b_k] + ' → ' + POSISI[b_k][0] + '. Putar model, lalu pilih titik berikutnya.');
+        }, true);
+        // Di mode atur, klik pada titik tidak berpindah halaman
+        mv.addEventListener('click', e => { if (e.target.closest && e.target.closest('.pin')) e.preventDefault(); }, true);
+        return;
+      }
+      // Putaran berhenti saat kursor/jari di atas model, supaya titik mudah diklik
+      mv.addEventListener('pointerenter', () => { mv.autoRotate = false; });
+      mv.addEventListener('pointerleave', () => { mv.autoRotate = true; });
+    })();
+  </script>
+<style id="pohon-nav" media="not all">
+  #pohon { position:relative; height:min(80vh,680px); margin:1.5rem 0 3rem; touch-action:pan-y; }
+  #pohon canvas { display:block; width:100%; height:100%; }
+  #pohon .titik { position:absolute; left:0; top:0; display:flex; align-items:center; gap:.5rem; transform:translate(-9px,-50%); background:none; border:0; padding:0; white-space:nowrap; }
+  #pohon .titik i { width:18px; height:18px; border-radius:50%; background:#22d3ee; border:3px solid #fff; box-shadow:0 0 14px #22d3ee; }
+  #pohon .titik span { background:rgba(9,38,68,.85); color:#fff; border:1px solid #22d3ee; padding:.25rem .65rem; font-size:.8rem; font-weight:600; }
+  #pohon .titik:hover i, #pohon .titik:focus-visible i { transform:scale(1.35); }
+  #pohon .info { position:absolute; left:0; bottom:0; font-size:.7rem; opacity:.75; }
+</style>
+<script type="text/plain">
+  const URL_MODEL = 'Models/tree.glb';
+  // x: -0.5 (kiri) .. 0.5 (kanan), y: 0 (bawah) .. 1 (atas). Ubah untuk memindahkan titik.
+  const TITIK = [
+    { id: 'organization', x: -.28, y: .52 },
+    { id: 'experience',   x:  .28, y: .62 },
+    { id: 'projects',     x: -.18, y: .80 },
+    { id: 'others',       x:  .14, y: .90 }
+  ];
+  const section = document.getElementById('organization');
+  if (section) {
+    const box = document.createElement('div');
+    box.id = 'pohon';
+    box.innerHTML = '<div class="info">Memuat model…</div>';
+    const wrap = section.firstElementChild || section;
+    const judul = [...wrap.children].find(el => el.matches('h2') || el.querySelector('h2'));
+    judul ? judul.after(box) : wrap.prepend(box);
+    const info = box.querySelector('.info');
+    new IntersectionObserver((e, ob) => {
+      if (!e[0].isIntersecting) return;
+      ob.disconnect();
+      mulai(box, info).catch(err => { console.error(err); info.textContent = 'Model gagal dimuat. Buka lewat Live Server dan cek Models/tree.glb.'; });
+    }, { rootMargin: '600px' }).observe(box);
+  }
+
+  async function mulai(box, info) {
+    const cdn = 'https://cdn.jsdelivr.net/npm/three@0.160.0';
+    const THREE = await import(cdn + '/+esm');
+    const { GLTFLoader } = await import(cdn + '/examples/jsm/loaders/GLTFLoader.js/+esm');
+    const { DRACOLoader } = await import(cdn + '/examples/jsm/loaders/DRACOLoader.js/+esm');
+    const draco = new DRACOLoader().setDecoderPath(cdn + '/examples/jsm/libs/draco/');
+    const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync(URL_MODEL);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, .1, 100);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 2.2));
+    const sun = new THREE.DirectionalLight(0xffffff, 1.8); sun.position.set(3, 6, 5); scene.add(sun);
+
+    // Animasi tumbuh diputar sekali; ukuran dihitung dari pose akhir
+    const mixer = new THREE.AnimationMixer(gltf.scene);
+    let akhir = 0;
+    gltf.animations.forEach(clip => {
+      const a = mixer.clipAction(clip); a.setLoop(THREE.LoopOnce); a.clampWhenFinished = true; a.play();
+      akhir = Math.max(akhir, clip.duration);
+    });
+    mixer.setTime(akhir);
+    gltf.scene.updateMatrixWorld(true);
+    const bb = new THREE.Box3().setFromObject(gltf.scene, true);
+    const size = bb.getSize(new THREE.Vector3()), mid = bb.getCenter(new THREE.Vector3());
+    const skala = 4 / size.y;
+    const pohon = new THREE.Group();
+    gltf.scene.scale.multiplyScalar(skala);
+    gltf.scene.position.sub(new THREE.Vector3(mid.x, bb.min.y, mid.z).multiplyScalar(skala));
+    pohon.add(gltf.scene); scene.add(pohon); pohon.updateMatrixWorld(true);
+    const lebar = size.x * skala;
+
+    // Tempelkan tiap titik ke permukaan depan pohon
+    const ray = new THREE.Raycaster();
+    const titik = TITIK.map(t => {
+      const tujuan = new THREE.Vector3(t.x * lebar, t.y * 4, 0);
+      let pos = tujuan;
+      for (const [dx, dy] of [[0,0],[.1,0],[-.1,0],[0,.15],[0,-.15],[.22,0],[-.22,0]]) {
+        ray.set(new THREE.Vector3(tujuan.x + dx, tujuan.y + dy, 20), new THREE.Vector3(0, 0, -1));
+        const kena = ray.intersectObject(pohon, true)[0];
+        if (kena) { pos = kena.point; break; }
+      }
+      const el = document.createElement('button');
+      el.type = 'button'; el.className = 'titik';
+      el.innerHTML = '<i></i><span></span>';
+      el.onclick = () => document.getElementById(t.id)?.scrollIntoView({ behavior: 'smooth' });
+      box.append(el);
+      return { id: t.id, pos: pos.clone(), el };
+    });
+    box.prepend(renderer.domElement);
+    info.textContent = 'Geser untuk memutar · Model: "This tree is growing" oleh Conrad Justin (Sketchfab)';
+
+    function ukur() {
+      const w = box.clientWidth, h = box.clientHeight;
+      renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+      const t = Math.tan(THREE.MathUtils.degToRad(17.5));
+      const jarak = Math.max(2.4 / t, (lebar / 2 + .4) / (t * cam.aspect));
+      cam.position.set(0, 2.2, jarak); cam.lookAt(0, 2, 0);
+    }
+    new ResizeObserver(ukur).observe(box); ukur();
+
+    let putar = 0, x0 = null;
+    renderer.domElement.addEventListener('pointerdown', e => { x0 = e.clientX; renderer.domElement.setPointerCapture(e.pointerId); });
+    renderer.domElement.addEventListener('pointermove', e => { if (x0 !== null) { putar += (e.clientX - x0) * .008; x0 = e.clientX; } });
+    ['pointerup', 'pointercancel'].forEach(n => renderer.domElement.addEventListener(n, () => x0 = null));
+
+    let terlihat = false, tumbuh = false, lalu = performance.now();
+    new IntersectionObserver(e => { terlihat = e[0].isIntersecting; }, { threshold: .15 }).observe(box);
+    mixer.stopAllAction(); gltf.animations.forEach(c => mixer.clipAction(c).reset().play()); mixer.setTime(0);
+    const v = new THREE.Vector3();
+    renderer.setAnimationLoop(now => {
+      const dt = Math.min(.05, (now - lalu) / 1000); lalu = now;
+      if (!terlihat && tumbuh) return;
+      if (terlihat) tumbuh = true;
+      if (tumbuh) mixer.update(dt);
+      pohon.rotation.y = putar;
+      renderer.render(scene, cam);
+      titik.forEach(t => {
+        v.copy(t.pos).applyMatrix4(pohon.matrixWorld).project(cam);
+        t.el.style.left = (v.x + 1) / 2 * box.clientWidth + 'px';
+        t.el.style.top = (1 - v.y) / 2 * box.clientHeight + 'px';
+        // Label mengikuti bahasa menu atas
+        const teks = document.querySelector('a[href="#' + t.id + '"]')?.textContent.trim() || t.id;
+        const span = t.el.lastElementChild;
+        if (span.textContent !== teks) span.textContent = teks;
+      });
+    });
+  }
+</script>
+<script>
+  // Titik navigasi pohon 3D. Posisi = pecahan ukuran model dari titik tengahnya: [x kiri/kanan, y bawah/atas, z belakang/depan]
+  (function titikPohon() {
+    const mv = document.querySelector('model-viewer#pohon');
+    if (!mv) return;
+    const POSISI = {
+      'hotspot-org':  [ 0.40,  0.46,  0.10],
+      'hotspot-exp':  [-0.11,  0.40, -0.08],
+      'hotspot-proj': [-0.30,  0.31,  0.09],
+      'hotspot-oth':  [ 0.19,  0.06, -0.36]
+    };
+    const NAMA = { 'hotspot-org': '03 Organization', 'hotspot-exp': '04 Experience', 'hotspot-proj': '05 Projects', 'hotspot-oth': '06 Others' };
+    const atur = new URLSearchParams(location.search).has('atur');
+    if (atur) try { Object.assign(POSISI, JSON.parse(localStorage.getItem('pohonFraksi2') || '{}')); } catch (e) {}
+
+    function pasang() {
+      if (!mv.loaded || !mv.getDimensions) return;
+      const d = mv.getDimensions(), c = mv.getBoundingBoxCenter();
+      Object.entries(POSISI).forEach(([name, f]) => {
+        const position = `${c.x + f[0] * d.x}m ${c.y + f[1] * d.y}m ${c.z + f[2] * d.z}m`;
+        const el = mv.querySelector(`[slot="${name}"]`);
+        if (el) el.dataset.position = position;
+        mv.updateHotspot({ name, position });
+      });
+    }
+    mv.addEventListener('load', pasang);
+    customElements.whenDefined('model-viewer').then(pasang);
+
+    if (!atur) {
+      // Berhenti berputar hanya saat kursor di atas titik, supaya mudah diklik
+      mv.querySelectorAll('.pin').forEach(a => {
+        a.addEventListener('pointerenter', () => { mv.autoRotate = false; });
+        a.addEventListener('pointerleave', () => { mv.autoRotate = true; });
+      });
+      return;
+    }
+    mv.removeAttribute('auto-rotate'); mv.removeAttribute('autoplay');
+    const p = document.createElement('div');
+    p.id = 'atur';
+    p.innerHTML = '<b>MODE ATUR</b><br>Pilih titik, lalu geser slider.'
+      + Object.keys(NAMA).map(k => `<button type="button" data-k="${k}">${NAMA[k]}</button>`).join('')
+      + ['Kiri / kanan', 'Bawah / atas', 'Belakang / depan'].map((n, i) => `<label style="display:block;margin-top:6px">${n}<input type="range" data-i="${i}" min="-0.6" max="0.6" step="0.01" style="width:100%"></label>`).join('')
+      + '<textarea readonly></textarea>';
+    document.body.appendChild(p);
+    const geser = [...p.querySelectorAll('input')], hasil = p.querySelector('textarea');
+    let aktif;
+    const tulis = () => { hasil.value = 'const POSISI = ' + JSON.stringify(POSISI) + ';'; };
+    const pilih = k => {
+      aktif = k;
+      geser.forEach((g, i) => { g.value = POSISI[k][i]; });
+      p.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k)));
+    };
+    p.querySelectorAll('button').forEach(b => b.addEventListener('click', () => pilih(b.dataset.k)));
+    geser.forEach(g => g.addEventListener('input', () => {
+      POSISI[aktif][+g.dataset.i] = +g.value;
+      pasang(); tulis();
+      try { localStorage.setItem('pohonFraksi2', JSON.stringify(POSISI)); } catch (e) {}
+    }));
+    mv.addEventListener('click', e => { if (e.target.closest('.pin')) e.preventDefault(); }, true);
+    pilih('hotspot-org'); tulis();
+  })();
+</script>
+  <!-- SLIDE MODEL: blueprint 20 persen, memudar ke slide lain -->
+  <style id="fade-model">
+    body.fade-model { background-color:transparent !important; background-image:linear-gradient(rgba(159,214,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(159,214,255,.13) 1px,transparent 1px),linear-gradient(rgba(159,214,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(159,214,255,.055) 1px,transparent 1px),linear-gradient(to bottom, rgba(10,39,69,var(--luar)) var(--t1), rgba(10,39,69,.2) var(--t2), rgba(10,39,69,.2) var(--t3), rgba(10,39,69,var(--luar)) var(--t4)) !important; background-size:120px 120px,120px 120px,24px 24px,24px 24px,100% 100% !important; background-repeat:repeat,repeat,repeat,repeat,no-repeat !important; }
+    body section.slide-model, body section.slide-model model-viewer { background-color:transparent; }
+    body section.slide-model .glass { background:rgba(9,38,68,.2); }
+    /* Titik navigasi di model: dibuat pekat agar mudah terlihat */
+    body .pin { width:18px; height:18px; opacity:.9 !important; box-shadow:0 0 14px #5fd4ff; }
+    body .pin span { left:26px; font-size:.78rem; font-weight:700; color:#fff; background:rgba(6,28,52,.94); border:1.5px solid #5fd4ff; box-shadow:0 8px 24px rgba(3,18,34,.55); }
+    body .pin:hover span, body .pin:focus-visible span { background:#5fd4ff; color:#06203a; }
+    /* Tanpa angka pada label navigasi */
+    body .pin span { padding:7px 12px; }
+    body .pin span::before { display:none; }
+  </style>
+  <script>
+    (function fadeModel() {
+      const model = document.querySelector('model-viewer#pohon');
+      const sec = model && model.closest('section');
+      if (!sec) return;
+      const body = document.body;
+      // Opasitas slide lain mengikuti nilai blueprint yang sedang dipakai
+      const c = getComputedStyle(body).backgroundColor.match(/[\d.]+/g) || [];
+      body.style.setProperty('--luar', c.length === 4 ? c[3] : '.9');
+      sec.classList.add('slide-model');
+      function ukur() {
+        const r = sec.getBoundingClientRect(), atas = r.top + scrollY, bawah = atas + r.height;
+        const f = innerHeight * .4; // panjang peralihan
+        [atas - f / 2, atas + f / 2, bawah - f / 2, bawah + f / 2].forEach((v, i) => body.style.setProperty('--t' + (i + 1), v + 'px'));
+      }
+      ukur();
+      body.classList.add('fade-model');
+      new ResizeObserver(ukur).observe(body);
+      addEventListener('resize', ukur);
+      addEventListener('load', ukur);
+    })();
+  </script>
+  <!-- ZOOM ke titik Projects lalu pindah ke projects.html -->
+  <style id="zoom-projek">
+    #tirai { position:fixed; inset:0; z-index:300; background:#0a2745; opacity:0; pointer-events:none; transition:opacity .5s ease; }
+    #tirai.on { opacity:1; }
+    #sorot { position:fixed; inset:0; z-index:250; pointer-events:none; opacity:0; transition:opacity 1.2s ease; background:radial-gradient(circle at 50% 50%, transparent 0, transparent 17vmin, rgba(3,14,28,.55) 34vmin, rgba(3,14,28,.88) 75vmin); }
+    #sorot.on { opacity:1; }
+  </style>
+  <script>
+    (function zoomProjek() {
+      const mv = document.querySelector('model-viewer#pohon');
+      const pin = mv && mv.querySelector('[slot="hotspot-proj"]');
+      const pinOrg = mv && mv.querySelector('[slot="hotspot-org"]');
+      if (!pin || new URLSearchParams(location.search).has('atur')) return;
+      const tirai = document.createElement('div');
+      tirai.id = 'tirai';
+      document.body.appendChild(tirai);
+      const TUJUAN = 'projects.html';
+      let jalan = false;
+      const sorot = document.createElement('div');
+      sorot.id = 'sorot';
+      document.body.appendChild(sorot);
+
+      // Titik wajah patung: x/y/z = pecahan ukuran model dari tengahnya, sudut = putar kamera (derajat), jarak = makin kecil makin dekat
+      const WAJAH = { x: -0.6, y: 0.33, z: -0.55, sudut: -23, jarak: 0.16 };
+      try { Object.assign(WAJAH, JSON.parse(localStorage.getItem('wajahPatung') || '{}')); } catch (e) {}
+
+      const halus = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const campur = (a, b, t) => a + (b - a) * t;
+      function keadaan() {
+        const o = mv.getCameraOrbit(), g = mv.getCameraTarget();
+        return { th: o.theta, ph: o.phi, r: o.radius, x: g.x, y: g.y, z: g.z, fov: mv.getFieldOfView() };
+      }
+      function pasang(k) {
+        mv.cameraTarget = `${k.x}m ${k.y}m ${k.z}m`;
+        mv.cameraOrbit = `${k.th}rad ${k.ph}rad ${k.r}m`;
+        mv.fieldOfView = `${k.fov}deg`;
+        mv.jumpCameraToGoal();
+      }
+      function akhir(a) {
+        const d = mv.getDimensions(), c = mv.getBoundingBoxCenter();
+        const x = c.x + WAJAH.x * d.x, y = c.y + WAJAH.y * d.y, z = c.z + WAJAH.z * d.z;
+        let th = Math.atan2(x - c.x, z - c.z) + mv.turntableRotation + WAJAH.sudut * Math.PI / 180;
+        th = a.th + Math.atan2(Math.sin(th - a.th), Math.cos(th - a.th)); // putaran terpendek
+        return { th, ph: Math.PI * .47, r: a.r * WAJAH.jarak, x, y, z, fov: 18 };
+      }
+      function gerak(a, b, lama, saat, balik) {
+        return new Promise(selesai => {
+          const mulai = performance.now();
+          (function bingkai(kini) {
+            const laju = Math.min(1, Math.max(0, (kini - mulai) / lama)), t = balik ? 1 - laju : laju, e = halus(t);
+            const arah = halus(Math.min(1, t * 1.35)); // wajah lebih dulu ke tengah, baru makin dekat
+            pasang({ th: campur(a.th, b.th, arah), ph: campur(a.ph, b.ph, arah), x: campur(a.x, b.x, arah), y: campur(a.y, b.y, arah), z: campur(a.z, b.z, arah), r: a.r * Math.pow(b.r / a.r, e), fov: campur(a.fov, b.fov, e) });
+            if (saat) saat(t);
+            laju < 1 ? requestAnimationFrame(bingkai) : selesai();
+          })(mulai);
+        });
+      }
+      function bebaskan(r) {
+        mv.autoRotate = false;
+        mv.removeAttribute('camera-controls');
+        mv.minCameraOrbit = 'auto auto 0m';
+        mv.maxCameraOrbit = `auto auto ${r * 2}m`;
+        mv.minFieldOfView = '5deg';
+      }
+
+      // Titik tujuan zoom Organization: posisi titiknya di model. sudut = putar kamera (derajat), jarak = makin kecil makin dekat, naik = geser titik fokus ke atas (meter)
+      const ORG = { sudut: 0, jarak: 0.18, naik: 0 };
+      function akhirOrg(a) {
+        const c = mv.getBoundingBoxCenter();
+        const p = (pinOrg.dataset.position || '0m 0m 0m').split(/\s+/).map(parseFloat);
+        const x = p[0], y = p[1] + ORG.naik, z = p[2];
+        let th = Math.atan2(x - c.x, z - c.z) + mv.turntableRotation + ORG.sudut * Math.PI / 180;
+        th = a.th + Math.atan2(Math.sin(th - a.th), Math.cos(th - a.th)); // putaran terpendek
+        return { th, ph: Math.PI * .47, r: a.r * ORG.jarak, x, y, z, fov: 18 };
+      }
+
+      // Titik tujuan zoom Experience (bunga merah tengah), caranya sama dengan Organization
+      const pinExp = mv && mv.querySelector('[slot="hotspot-exp"]');
+      const EXP = { sudut: 0, jarak: 0.18, naik: 0 };
+      function akhirExp(a) {
+        const c = mv.getBoundingBoxCenter();
+        const p = (pinExp.dataset.position || '0m 0m 0m').split(/\s+/).map(parseFloat);
+        const x = p[0], y = p[1] + EXP.naik, z = p[2];
+        let th = Math.atan2(x - c.x, z - c.z) + mv.turntableRotation + EXP.sudut * Math.PI / 180;
+        th = a.th + Math.atan2(Math.sin(th - a.th), Math.cos(th - a.th)); // putaran terpendek
+        return { th, ph: Math.PI * .47, r: a.r * EXP.jarak, x, y, z, fov: 18 };
+      }
+
+      async function zoomKe(e, TUJUAN, titikAkhir) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        if (jalan) return;
+        jalan = true;
+        if (!mv.loaded || matchMedia('(prefers-reduced-motion:reduce)').matches) { location.href = TUJUAN; return; }
+        mv.closest('section').scrollIntoView({ behavior: 'smooth' });
+        const a = keadaan();
+        bebaskan(a.r);
+        try { sessionStorage.setItem('zoomBalik', JSON.stringify({ a, rot: mv.turntableRotation })); } catch (e) {}
+        mv.querySelectorAll('.pin').forEach(el => { el.style.visibility = 'hidden'; });
+        // 1) mundur dulu agar terlihat dari jauh, 2) mendekat pelan ke wajah patung
+        const jauh = { ...a, r: a.r * 1.45, ph: Math.PI * .47 };
+        await gerak(a, jauh, 900);
+        await gerak(jauh, titikAkhir(a), 2600, t => {
+          if (t > .3) sorot.classList.add('on');
+          if (t > .86) tirai.classList.add('on');
+        });
+        setTimeout(() => { location.href = TUJUAN; }, 350);
+      }
+      pin.addEventListener('click', e => zoomKe(e, TUJUAN, akhir), true);
+      if (pinOrg) pinOrg.addEventListener('click', e => zoomKe(e, 'organization.html', akhirOrg), true);
+      if (pinExp) pinExp.addEventListener('click', e => zoomKe(e, 'experience.html', akhirExp), true);
+
+      // Kembali lewat tombol Back browser: muat ulang tampilan model
+      addEventListener('pageshow', e => { if (e.persisted && jalan) location.replace(location.pathname + '?kembali#tree'); });
+
+      // Mode atur wajah: buka index.html?wajah
+      if (new URLSearchParams(location.search).has('wajah')) {
+        const siap = () => {
+          document.getElementById('welcomeBtn')?.click();
+          setTimeout(() => {
+            mv.closest('section').scrollIntoView();
+            const a = keadaan();
+            bebaskan(a.r);
+            mv.querySelectorAll('.pin').forEach(el => { el.style.visibility = 'hidden'; });
+            const p = document.createElement('div');
+            p.id = 'atur';
+            const SL = [['x', 'Kiri / kanan', -.6, .6], ['y', 'Bawah / atas', -.6, .6], ['z', 'Belakang / depan', -.6, .6], ['sudut', 'Sudut pandang', -180, 180], ['jarak', 'Jarak (kecil = dekat)', .15, 1]];
+            p.innerHTML = '<b>ATUR WAJAH PATUNG</b><br>Geser sampai wajah ada di tengah.' + SL.map(([k, n, mn, mx]) => `<label style="display:block;margin-top:6px">${n}<input type="range" data-k="${k}" min="${mn}" max="${mx}" step="${k === 'sudut' ? 1 : .01}" value="${WAJAH[k]}" style="width:100%"></label>`).join('') + '<textarea readonly></textarea>';
+            document.body.appendChild(p);
+            const hasil = p.querySelector('textarea');
+            const tampil = () => { pasang(akhir(a)); hasil.value = 'WAJAH = ' + JSON.stringify(WAJAH); };
+            p.querySelectorAll('input').forEach(i => i.addEventListener('input', () => {
+              WAJAH[i.dataset.k] = +i.value;
+              try { localStorage.setItem('wajahPatung', JSON.stringify(WAJAH)); } catch (e) {}
+              tampil();
+            }));
+            tampil();
+          }, 1400);
+        };
+        mv.loaded ? siap() : mv.addEventListener('load', siap, { once: true });
+      }
+
+      // Kembali dari projects.html: lewati layar Welcome dan langsung ke slide model
+      // Saat kembali, animasi tadi diputar terbalik: dari wajah patung mundur ke tampilan semula
+      const batas = { min: mv.minCameraOrbit, max: mv.maxCameraOrbit, minFov: mv.minFieldOfView };
+      let simpanan = null;
+      try { simpanan = JSON.parse(sessionStorage.getItem('zoomBalik')); } catch (e) {}
+      if (simpanan || new URLSearchParams(location.search).has('kembali')) {
+        jalan = true;
+        tirai.style.transition = 'none';
+        tirai.classList.add('on'); // tutup layar selama halaman disiapkan
+        const balik = () => {
+          document.getElementById('welcomeBtn')?.click();
+          setTimeout(async () => {
+            try { sessionStorage.removeItem('zoomBalik'); } catch (e) {}
+            mv.closest('section').scrollIntoView({ behavior: 'instant' });
+            // Kembali tanpa animasi terbalik: langsung tampilkan slide model
+            tirai.style.transition = ''; tirai.classList.remove('on'); jalan = false;
+            return;
+            mv.autoRotate = false;
+            if (simpanan) mv.resetTurntableRotation(simpanan.rot);
+            const a = simpanan ? simpanan.a : keadaan();
+            bebaskan(a.r);
+            mv.querySelectorAll('.pin').forEach(el => { el.style.visibility = 'hidden'; });
+            const jauh = { ...a, r: a.r * 1.45, ph: Math.PI * .47 };
+            const wajah = akhir(a);
+            sorot.style.transition = 'none';
+            sorot.classList.add('on');
+            pasang(wajah);
+            await new Promise(r => setTimeout(r, 250));
+            tirai.style.transition = '';
+            sorot.style.transition = '';
+            await gerak(jauh, wajah, 2600, t => {
+              if (t < .86) tirai.classList.remove('on');
+              if (t < .3) sorot.classList.remove('on');
+            }, true);
+            await gerak(a, jauh, 900, null, true);
+            mv.minCameraOrbit = batas.min;
+            mv.maxCameraOrbit = batas.max;
+            mv.minFieldOfView = batas.minFov;
+            mv.setAttribute('camera-controls', '');
+            mv.querySelectorAll('.pin').forEach(el => { el.style.visibility = ''; });
+            mv.autoRotate = true;
+            jalan = false;
+          }, 1500);
+        };
+        mv.loaded ? balik() : mv.addEventListener('load', balik, { once: true });
+        // Jika model gagal dimuat, layar tetap dibuka
+        setTimeout(() => { if (!mv.loaded) { document.getElementById('welcomeBtn')?.click(); tirai.style.transition = ''; tirai.classList.remove('on'); jalan = false; } }, 8000);
+      }
+    })();
+  </script>
+  <!-- RED PRINT (nonaktif): hapus atribut media="not all" di bawah ini untuk mengaktifkan tema merah. -->
+  <style id="red-print" media="not all">
+    html { background:#2b0707; }
+    body { background-color:rgba(46,7,7,.90); color:#f3d4cf; background-image:linear-gradient(rgba(255,170,160,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,170,160,.13) 1px,transparent 1px),linear-gradient(rgba(255,170,160,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,170,160,.055) 1px,transparent 1px); }
+    body::after { border-color:rgba(255,205,198,.28); }
+    body .text-neutral-400 { color:#e8b9b2; }
+    body .text-neutral-500, body .text-neutral-600 { color:#c08b85; }
+    body .text-gold { color:#ffc58f; }
+    body .text-red, body [class*="hover:text"].text-red { color:#ff5a47; }
+    body .accent { color:#ff5a47 !important; }
+    body li::marker { color:#ff5a47 !important; }
+    body .bg-red { background:#ff3b2a; box-shadow:0 0 16px rgba(255,59,42,.6); }
+    body .bg-red.text-white { color:#fff !important; }
+    body .bg-red.text-white:hover { background:#fff; color:#2b0707 !important; }
+    #welcomeBtn::before { border-color:rgba(255,90,71,.6); }
+    #welcomeBtn .bg-cream { background:#2b0707; }
+    .eyebrow { color:#e0aaa4; }
+    .eyebrow::before { background:linear-gradient(#ff5a47,#ff5a47) center / 100% 1px no-repeat; border-left:1px solid #ff5a47; border-right:1px solid #ff5a47; }
+    .eyebrow b { color:#ff5a47; }
+    .nav-link { color:#e8b9b2; }
+    body .glass { background:rgba(46,7,7,.76); border-color:rgba(255,170,160,.34); }
+    body [class*="border-white/"] { border-color:rgba(255,170,160,.28); }
+    .tag { border-color:rgba(255,170,160,.35); color:#f7dcd7; }
+    .tag-r { border-color:#ff5a47; color:#ff5a47; }
+    .pill { background:#4a0f0d; color:#fff1ef; box-shadow:0 0 0 1px rgba(255,217,211,.5); }
+    .pill.hot { background:#ff3b2a; color:#fff; box-shadow:0 0 22px rgba(255,90,71,.45); }
+    .outline-text { -webkit-text-stroke:1px rgba(255,170,160,.3); }
+    .wave path { stroke:#ff5a47; }
+    .tl::before { background:linear-gradient(#ff5a47, rgba(255,170,160,.18)); }
+    ::selection { background:#ff5a47; color:#fff; }
+    .pulse-dot { box-shadow:0 0 8px #ff5a47; }
+    #intro { background:rgba(46,7,7,.68); }
+    #introCurtain { background:radial-gradient(circle at 50% 50%, #ff5a47 0%, #8a1d14 45%, #2b0707 80%); }
+    .skema path { stroke:#ffd9d3; }
+    .skema text { fill:#ff5a47; }
+    /* Menu atas dan pilihan bahasa */
+    body header nav.glass, body header .lang.glass, body header #mobileMenu.glass { background:rgba(46,7,7,.25); border:1px solid rgba(255,217,211,.38); box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 8px 24px rgba(30,3,3,.28); }
+    .lang button { color:#e8b9b2; }
+    .lang button[aria-pressed="true"] { background:#ff3b2a; color:#fff; box-shadow:0 0 14px rgba(255,59,42,.45); }
+    @media (min-width:1024px){
+      #portraitWrap::before { border:1px dashed rgba(255,217,211,.45); background:radial-gradient(closest-side, rgba(255,90,71,.34), rgba(255,90,71,.08) 62%, transparent); }
+      #home .hero-kiri, #home .hero-kanan, #statement { text-shadow:0 2px 14px rgba(40,5,5,.95); }
+    }
+    /* Skill puzzle */
+    #pills .pill path { fill:#4a0f0d; stroke:rgba(255,217,211,.75); }
+    #pills .pill.hot path { fill:#ff3b2a; }
+    /* Pohon 3D dan titik navigasi */
+    #pohon { --progress-bar-color:#ff5a47; }
+    .pin { background:#ff5a47; }
+    .pin span { color:#fff1ef; background:rgba(46,7,7,.45); border-color:rgba(255,217,211,.5); box-shadow:0 8px 24px rgba(30,3,3,.35); }
+    .pin span::before { background:#ff5a47; color:#fff; }
+    .pin:hover span, .pin:focus-visible span { background:#ff5a47; color:#fff; }
+    .pin:hover span::before, .pin:focus-visible span::before { background:#2b0707; color:#ff5a47; }
+    @keyframes pinPulse { 0%{ box-shadow:0 0 0 0 rgba(255,90,71,.75); } 70%{ box-shadow:0 0 0 12px rgba(255,90,71,0); } 100%{ box-shadow:0 0 0 0 rgba(255,90,71,0); } }
+    .hs { color:#fff1ef; background:rgba(46,7,7,.45); border-color:rgba(255,217,211,.5); box-shadow:0 8px 24px rgba(30,3,3,.35); }
+    .hs::before { background:#ff5a47; color:#fff; }
+    .hs:hover, .hs:focus-visible { background:#ff5a47; color:#fff; box-shadow:0 0 18px rgba(255,90,71,.55); }
+    .hs:hover::before, .hs:focus-visible::before { background:#2b0707; color:#ff5a47; }
+    body.fade-model { background-image:linear-gradient(rgba(255,170,160,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,170,160,.13) 1px,transparent 1px),linear-gradient(rgba(255,170,160,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,170,160,.055) 1px,transparent 1px),linear-gradient(to bottom, rgba(46,7,7,var(--luar)) var(--t1), rgba(46,7,7,.2) var(--t2), rgba(46,7,7,.2) var(--t3), rgba(46,7,7,var(--luar)) var(--t4)) !important; }
+    body section.slide-model .glass { background:rgba(46,7,7,.2); }
+    body .pin { box-shadow:0 0 14px #ff5a47; }
+    body .pin span { color:#fff; background:rgba(40,6,6,.94); border:1.5px solid #ff5a47; box-shadow:0 8px 24px rgba(30,3,3,.55); }
+    body .pin:hover span, body .pin:focus-visible span { background:#ff5a47; color:#fff; }
+    /* Layar zoom saat pindah halaman */
+    #tirai { background:#2b0707; }
+    #sorot { background:radial-gradient(circle at 50% 50%, transparent 0, transparent 17vmin, rgba(20,2,2,.55) 34vmin, rgba(20,2,2,.88) 75vmin); }
+  </style>
 </body>
 </html>
