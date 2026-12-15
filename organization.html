@@ -109,6 +109,8 @@
       .keterangan { top:calc(7rem + var(--H) + 84px); }
     }
     @media (prefers-reduced-motion:reduce) { .tahun i, .baris > * { transition:none; } }
+      /* Video tanpa suara: tombol volume disembunyikan */
+    video::-webkit-media-controls-mute-button, video::-webkit-media-controls-volume-slider, video::-webkit-media-controls-volume-control-container { display:none !important; }
   </style>
   <style id="latar-dashboard" media="not all">
     :root { --kertas:#0a2745; --tinta:#eaf4ff; --kobalt:#5fd4ff; }
@@ -441,6 +443,13 @@
         </ul>
       </section>
       <section>
+        <h4>Moments: Takjil Sharing</h4>
+        <img src="images/Takjil2.jpeg" alt="Sharing takjil in Wirogunan" style="object-position:50% 80%">
+        <p class="foto">Sharing takjil with people in Wirogunan.</p>
+        <video src="images/Takjil3.jpeg.mp4#t=0.1" controls muted playsinline preload="metadata"></video>
+        <p class="foto">A moment from the takjil distribution.</p>
+      </section>
+      <section>
         <h4>Condolence Visit</h4>
         <p class="masa">Community care</p>
         <p>Religious Affairs is also about being present in hard moments. When a friend was in mourning, we visited their boarding house or home, brought a gift package (bingkisan), and held a yasinan prayer together to offer comfort.</p>
@@ -508,6 +517,12 @@
           <li>Interactive group games.</li>
           <li>Distribution of donations to close the day.</li>
         </ul>
+      </section>
+      <section>
+        <h4>Moments: PYI Wirobrajan Visit</h4>
+        <img src="images/wiro3.jpeg" alt="Visit to PYI Wirobrajan Orphanage">
+        <img src="images/wiro4.jpeg" alt="Visit to PYI Wirobrajan Orphanage">
+        <p class="foto">With the children of PYI Wirobrajan.</p>
       </section>
       <section>
         <h4>Isra Mikraj &amp; New Committee Inauguration</h4>
@@ -843,8 +858,60 @@
       // Buka buku: buku yang ditekan membesar, sampulnya terbuka, yang lain disembunyikan
       let dibaca = null;
       const buat = (tag, cls, teks) => { const e = document.createElement(tag); if (cls) e.className = cls; if (teks) e.textContent = teks; return e; };
+      // Efek suara buatan (Web Audio, tanpa berkas): buku ditarik dari rak, lalu sampul terbuka
+      const sfx = (() => {
+        let ac = null, noise = null;
+        const ctx = () => {
+          try {
+            if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); const n = ac.sampleRate; noise = ac.createBuffer(1, n, n); const dt = noise.getChannelData(0); for (let i = 0; i < n; i++) dt[i] = Math.random() * 2 - 1; }
+            if (ac.state === 'suspended') ac.resume();
+            return ac;
+          } catch (e) { return null; }
+        };
+        // Desis kertas/kain: derau yang disaring, naik-turun pada frekuensi
+        const desis = (c, t0, dur, f0, f1, vol, q = 1.2) => {
+          const s = c.createBufferSource(); s.buffer = noise; s.loop = true;
+          const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = q;
+          f.frequency.setValueAtTime(f0, t0); f.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+          const g = c.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + dur * .25); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+          s.connect(f); f.connect(g); g.connect(c.destination); s.start(t0, Math.random() * .5); s.stop(t0 + dur + .02);
+        };
+        // Ketukan kayu rendah
+        const tuk = (c, t0, f, vol, dur = .16) => {
+          const o = c.createOscillator(), g = c.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(f, t0); o.frequency.exponentialRampToValueAtTime(f * .55, t0 + dur);
+          g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+          o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + .02);
+        };
+        // Konteks audio baru boleh menyala setelah ada gerakan dari pengguna (sentuh, klik, gulir, tombol)
+        // Gulir (wheel) bukan gerakan yang diakui peramban, jadi yang dipakai klik, sentuh, dan tombol; dicoba terus sampai audio benar-benar menyala
+        ['pointerdown', 'pointerup', 'click', 'touchend', 'keydown'].forEach(n => addEventListener(n, () => ctx(), { passive: true, capture: true }));
+        // Derau tersaring dengan selubung cepat: terdengar seperti benda nyata (kertas, kain, kulit), bukan nada
+        const bunyi = (c, t0, dur, frek, vol, jenis, serangan = .004, naik = false) => {
+          const s = c.createBufferSource(); s.buffer = noise; s.loop = true;
+          const f = c.createBiquadFilter(); f.type = jenis; f.Q.value = .8;
+          f.frequency.setValueAtTime(naik ? frek * .5 : frek, t0); if (naik) f.frequency.exponentialRampToValueAtTime(frek * 1.6, t0 + dur);
+          const g = c.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + Math.min(serangan, dur / 2)); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+          s.connect(f); f.connect(g); g.connect(c.destination); s.start(t0, Math.random() * .5); s.stop(t0 + dur + .02);
+        };
+        let tikTerakhir = 0;
+        return {
+          // Bunyi halus tiap kali sebuah buku melewati tengah rak saat digulir
+          buka() { const c = ctx(); if (!c) return; const t = c.currentTime;
+            bunyi(c, t, .35, 600, .45, 'lowpass', .2, true);             // buku ditarik pelan dari rak
+            bunyi(c, t + .32, .12, 420, .9, 'lowpass');                   // buku di tangan, bunyi tumpul
+            bunyi(c, t + .5, .3, 1500, .16, 'lowpass', .12, true);     // sampul terangkat: desir kertas lembut dan rendah, tanpa bunyi tinggi
+          },
+          tutup() { const c = ctx(); if (!c) return; const t = c.currentTime;
+            bunyi(c, t, .16, 1300, .12, 'lowpass', .06);                 // desir lembut sebelum sampul menutup
+            bunyi(c, t + .2, .14, 380, 1, 'lowpass');                     // sampul menutup, tumpul
+          }
+        };
+      })();
+
       function bukaBuku(v) {
         if (dibaca) return;
+        sfx.buka();
         const j = ((v % K) + K) % K, d = data[mod(v)], asal = kaset[j].el;
         // Lembar penuh = belakang | punggung | depan dengan lebar 7 : 2 : 7, jadi sampul depan = 7/16 lebar gambar (muka = lebar sampul / tinggi)
         const m = kaset[j].muka || .68;
@@ -862,9 +929,11 @@
         // Isi buku: halaman judul, satu halaman per butir, lalu halaman penutup. Setiap lembar punya depan (kanan) dan belakang (kiri).
         const sebagian = (cls, ...anak) => { const e = buat('div', 'isi ' + cls); e.append(...anak); return e; };
         const faces = [() => sebagian('', buat('p', 'masa', d.tahun), buat('h2', '', d.nama), buat('p', 'jabatan', d.peran), buat('p', 'orn', '\u25C6'))];
-        if (d.bagian.length) d.bagian.forEach(b => faces.push(() => { const e = sebagian('isi-teks'); if (b.judul) e.append(buat('h4', '', b.judul)); b.isi.forEach(n => e.append(n.classList && n.classList.contains('poster-set') ? buatPoster(n) : n.cloneNode(true))); if (b.isi.filter(n => /^(IMG|VIDEO)$/.test(n.tagName)).length > 2) e.classList.add('isi-galeri'); else if (b.isi.filter(n => /^(IMG|VIDEO)$/.test(n.tagName)).length > 1) e.classList.add('isi-foto'); return e; }));
+        const adaSertif = b => b.isi.some(n => n.matches && (n.matches('.sertif') || n.querySelector('.sertif')));
+        // Sertifikat selalu di halaman paling belakang buku
+        if (d.bagian.length) [...d.bagian.filter(b => !adaSertif(b)), ...d.bagian.filter(adaSertif)].forEach(b => faces.push(() => { const e = sebagian('isi-teks'); if (b.judul) e.append(buat('h4', '', b.judul)); b.isi.forEach(n => e.append(n.classList && n.classList.contains('poster-set') ? buatPoster(n) : n.cloneNode(true))); if (b.isi.filter(n => /^(IMG|VIDEO)$/.test(n.tagName)).length > 2) e.classList.add('isi-galeri'); else if (b.isi.filter(n => /^(IMG|VIDEO)$/.test(n.tagName)).length > 1) e.classList.add('isi-foto'); return e; }));
         else d.butir.forEach((t, i) => faces.push(() => sebagian('tengah', buat('p', 'masa', 'No. ' + String(i + 1).padStart(2, '0')), buat('p', 'kutip', t))));
-        if (faces.length % 2) faces.push(() => { if (d.tanpaLogo !== undefined) return sebagian('tengah', buat('p', 'orn', '\u25C6')); if (d.tanpaLogoSaja !== undefined) return sebagian('tengah', buat('h3', '', d.singkat.split(' \u00b7 ')[0]), buat('p', 'masa', d.tahun)); const lg = buatLogo(d); lg.classList.add('logo-baca'); return sebagian('tengah', lg, buat('h3', '', d.singkat), buat('p', 'masa', d.tahun)); });
+        if (faces.length % 2) faces.push(() => sebagian('tengah')); // halaman penutup dibiarkan kosong (tanpa logo dan tulisan)
         const S = faces.length / 2, T = S + 1; // T = jumlah lembar termasuk sampul
         let nomorHal = 0;
         const hal = (isi, kiri) => { const m = buat('div', 'muka halaman ' + (kiri ? 'kiri' : 'depan')); m.append(isi, buat('span', 'no', String(++nomorHal))); return m; };
@@ -983,6 +1052,7 @@
 
       function tutupBuku() {
         if (!dibaca) return;
+        sfx.tutup();
         const { layar, buku, awal } = dibaca;
         dibaca.tutupLembar(); layar.classList.remove('buka'); buku.style.transform = awal;
         setTimeout(() => { layar.remove(); document.body.classList.remove('membaca'); dibaca = null; }, 800);
@@ -1057,6 +1127,11 @@
         } catch (e) { console.warn('Sertifikat tidak dapat digambar:', e); }
       });
     })();
+  </script>
+  <script>
+    // Semua video selalu tanpa suara, meski ada yang mencoba menyalakan lewat kontrol bawaan peramban
+    document.addEventListener('volumechange', e => { const v = e.target; if (v.tagName === 'VIDEO' && (!v.muted || v.volume)) { v.muted = true; v.volume = 0; } }, true);
+    document.addEventListener('play', e => { if (e.target.tagName === 'VIDEO') { e.target.muted = true; e.target.volume = 0; } }, true);
   </script>
 </body>
 </html>
