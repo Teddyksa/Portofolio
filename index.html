@@ -2105,6 +2105,45 @@
       if (pinOrg) pinOrg.addEventListener('click', e => zoomKe(e, 'organization.html', akhirOrg), true);
       if (pinExp) pinExp.addEventListener('click', e => zoomKe(e, 'experience.html', akhirExp), true);
 
+      // Titik tujuan zoom Others (batu): caranya sama dengan Organization dan Experience
+      const pinOth = mv && mv.querySelector('[slot="hotspot-oth"]');
+      const OTH = { sudut: 0, jarak: 0.18, naik: 0 };
+      function akhirOth(a) {
+        const c = mv.getBoundingBoxCenter();
+        const p = (pinOth.dataset.position || '0m 0m 0m').split(/\s+/).map(parseFloat);
+        const x = p[0], y = p[1] + OTH.naik, z = p[2];
+        let th = Math.atan2(x - c.x, z - c.z) + mv.turntableRotation + OTH.sudut * Math.PI / 180;
+        th = a.th + Math.atan2(Math.sin(th - a.th), Math.cos(th - a.th)); // putaran terpendek
+        return { th, ph: Math.PI * .47, r: a.r * OTH.jarak, x, y, z, fov: 18 };
+      }
+      if (pinOth) pinOth.addEventListener('click', e => zoomKe(e, 'galeri.html', akhirOth), true);
+
+      // Menu paling atas (desktop dan mobile) memakai animasi zoom pohon yang sama dengan titik-titik di pohon
+      const JALUR = {
+        '#organization': ['organization.html', akhirOrg, pinOrg],
+        '#experience': ['experience.html', akhirExp, pinExp],
+        '#projects': [TUJUAN, akhir, pin],
+        '#others': ['galeri.html', akhirOth, pinOth]
+      };
+      document.addEventListener('click', e => {
+        const a = e.target.closest && e.target.closest('header a[href^="#"]');
+        const j = a && JALUR[a.getAttribute('href')];
+        if (!j || !j[2]) return;
+        const menu = document.getElementById('mobileMenu'); if (menu) menu.classList.add('hidden');
+        if (mv.loaded) { zoomKe(e, j[0], j[1]); return; }
+        // Model pohon belum dimuat (dimuat saat terlihat): gulir ke pohon, tunggu siap, lalu zoom seperti biasa
+        e.preventDefault(); e.stopImmediatePropagation();
+        if (jalan) return;
+        mv.closest('section').scrollIntoView({ behavior: 'smooth' });
+        mv.loading = 'eager';
+        const palsu = { preventDefault() {}, stopImmediatePropagation() {} };
+        let selesai = false;
+        const mulai = () => { if (selesai) return; selesai = true; clearTimeout(batas); setTimeout(() => zoomKe(palsu, j[0], j[1]), 700); };
+        const batas = setTimeout(() => { if (!selesai) { selesai = true; location.href = j[0]; } }, 9000);
+        mv.addEventListener('load', mulai, { once: true });
+        if (mv.loaded) mulai();
+      }, true);
+
       // Kembali lewat tombol Back browser: muat ulang tampilan model
       addEventListener('pageshow', e => { if (e.persisted && jalan) location.replace(location.pathname + '?kembali#tree'); });
 

@@ -142,7 +142,7 @@
     .buku { position:relative; flex:none; left:0; transform-style:preserve-3d; transition:transform .8s cubic-bezier(.6,0,.2,1), left .8s cubic-bezier(.6,0,.2,1); }
     .baca.buka .buku { left:calc(var(--D) / 2); }
     .halaman { background:linear-gradient(90deg,#e2d2ad,#f8efd9 12%,#f6ecd3); color:#2a1d10; text-shadow:none; padding:8% 9%; overflow-y:auto; }
-    .kanan { position:absolute; inset:0; border-radius:0 8px 8px 0; box-shadow:6px 8px 0 -2px var(--w), 0 30px 60px rgba(0,0,0,.65); font-size:calc(var(--D) * .037); line-height:1.5; }
+    .kanan { position:absolute; inset:0; border-radius:0 8px 8px 0; box-shadow:6px 8px 0 -2px var(--w), -4px 8px 0 -2px var(--w), 0 30px 60px rgba(0,0,0,.65); font-size:calc(var(--D) * .037); line-height:1.5; }
     .kanan h2 { font:400 calc(var(--D) * .08)/1.15 'Newsreader',serif; margin:.4em 0; }
     .kanan .jabatan { font:italic 400 calc(var(--D) * .05) 'Newsreader',serif; border-bottom:1px solid #b89a64; padding-bottom:.7em; }
     .kanan ul { margin-top:1em; padding-left:1.1em; } .kanan li { margin-bottom:.7em; }
@@ -245,9 +245,73 @@
   <!-- DATA ORGANISASI (urut dari yang paling lama).
        SALIN blok <article> untuk menambah. Foto sampul (opsional): data-foto="images/nama-file.jpg" -->
   <div id="sumber" hidden>
-    <article data-sampul="images/B%20Gsmart.jpeg" data-belakang="images/back%20gsmart.jpeg" data-foto="images/Gsmart.png" data-asli data-singkat="G-Smart Magazine" data-huruf="GS" data-warna="#d9a441" data-aksen="#8c3b22" data-teks="#1c1a17">
+    <article data-sampul="images/B%20Gsmart.jpeg" data-belakang="images/back%20gsmart.jpeg" data-foto="images/Gsmart.png" data-asli data-tanpa-logo-saja data-singkat="G-Smart Magazine" data-huruf="GS" data-warna="#d9a441" data-aksen="#8c3b22" data-teks="#1c1a17">
       <small>2019 — 2022</small><h2>G-Smart School Magazine</h2><h3>Photographer / Journalist</h3>
       <ul><li>Supported magazine production about 4 times per year through photography and documentation.</li><li>Assisted in poster distribution and promotion reaching 100+ students.</li></ul>
+      <!-- Halaman buku G-Smart. Foto: tambahkan <img src="images/nama.jpg" alt=""><p class="foto">Keterangan</p> di dalam <section> yang sesuai. -->
+      <section>
+        <h4>G-Smart School Magazine</h4>
+        <p class="masa">Photographer / Journalist · 2019 – 2022</p>
+        <p>G-Smart is the school's own magazine, where everything that happens at school is gathered, told properly, and kept. I worked as both photographer and journalist: out in the field with a camera and a notebook, then back at the desk turning what we saw and heard into stories.</p>
+        <ul>
+          <li>Photography and documentation of school activities.</li>
+          <li>Reporting, interviewing, and writing.</li>
+          <li>Helping distribute and promote each edition.</li>
+        </ul>
+      </section>
+      <section>
+        <h4>Documenting School Life</h4>
+        <p class="masa">Events · Photography · Coverage</p>
+        <p>Every activity inside the school is a story worth keeping, so we documented events as they happened.</p>
+        <ul>
+          <li><b>Celebration days:</b> ceremonies and the traditions that mark the school year.</li>
+          <li><b>Competitions:</b> from the opening to the moment winners are announced.</li>
+          <li><b>Distinguished guests:</b> visits by officials such as the governor or the mayor.</li>
+          <li><b>Alumni milestones:</b> graduates starting at well-known universities, inspiring those who follow.</li>
+        </ul>
+      </section>
+      <section>
+        <h4>Interviews &amp; Voices</h4>
+        <p class="masa">Speakers · Audience · Participants</p>
+        <p>Photos show what happened; interviews explain why it mattered. For each event we spoke with the people behind it, so the story is told in their own words.</p>
+        <ul>
+          <li><b>Speakers:</b> the message, the purpose of the visit, and what they hoped students would take away.</li>
+          <li><b>Audience:</b> teachers, students, and guests, for honest impressions and the atmosphere.</li>
+          <li><b>Participants and winners:</b> the preparation, the nerves, and what the result taught them.</li>
+        </ul>
+      </section>
+      <section>
+        <h4>From Events to a Magazine</h4>
+        <p class="masa">Editing · Layout · Context</p>
+        <p>Once the events were covered, the team compiled everything into a single magazine. Photos, interviews, and reports were selected and arranged edition by edition.</p>
+        <ul>
+          <li>Each activity is given its own context: what the event was, when and where it happened, who was involved, and why it mattered.</li>
+          <li>Captions and short explanations let a reader who was not there still understand the story.</li>
+          <li>Several editions each year, about four, turn one school year into a series of keepsakes.</li>
+        </ul>
+        <p>The printed magazine is distributed and promoted to the student body, reaching more than 100 students, with posters used to announce each new edition.</p>
+      </section>
+      <section>
+        <h4>Beyond the Print Edition</h4>
+        <p class="masa">Social media · Real-time updates</p>
+        <p>A magazine arrives once per period, but school news does not wait. To keep readers informed while events were still fresh, G-Smart also shared updates on social media.</p>
+        <ul>
+          <li><b>Print magazine:</b> the complete, in-depth recap, published on a regular schedule.</li>
+          <li><b>Social media:</b> short, quick posts with photos and highlights shared as the news happens.</li>
+        </ul>
+        <p>Together the two channels complement each other: social media keeps the news real-time and visible, and the magazine keeps the full story in a lasting form.</p>
+      </section>
+      <section>
+        <h4>What I Learned</h4>
+        <p class="masa">Skills · Experience</p>
+        <p>Three years with G-Smart taught me how to observe closely, ask good questions, and turn raw moments into something that people want to read.</p>
+        <ul>
+          <li>Photography and documentation skills, especially under real event conditions.</li>
+          <li>Interviewing and storytelling with a clear sense of context.</li>
+          <li>Working with deadlines and a team to publish edition after edition.</li>
+          <li>Communicating news through both a lasting print format and a fast digital channel.</li>
+        </ul>
+      </section>
     </article>
     <article data-sampul="images/B%20KMFT.jpeg" data-belakang="images/back%20kmft.jpeg" data-foto="images/BEM%20KMFT.png" data-putih data-singkat="BEM KMFT" data-huruf="FT" data-warna="#b7462f" data-aksen="#1f46c7" data-teks="#fbf3e6">
       <small>2022 — 2023</small><h2>Student Executive Board of Faculty of Engineering (BEM KMFT)</h2><h3>Department of Religious Affairs</h3>
@@ -392,7 +456,7 @@
         <p class="foto">Tap the certificate to open the full PDF.</p>
       </section>
     </article>
-    <article data-sampul="images/B%20IKAPDH.jpeg" data-belakang="images/back%20ika.jpeg" data-foto="images/IKAPDH.png" data-singkat="IKAPDH · HRD" data-huruf="HR" data-warna="#2a2723" data-aksen="#4f8a8b" data-teks="#f1e9d8">
+    <article data-sampul="images/B%20IKAPDH.jpeg" data-belakang="images/back%20ika.jpeg" data-foto="images/IKAPDH.png" data-bulat="104% 104%" data-tanpa-logo-saja data-singkat="IKAPDH · HRD" data-huruf="HR" data-warna="#2a2723" data-aksen="#4f8a8b" data-teks="#f1e9d8">
       <small>2023 — 2024</small><h2>Darel Hikmah Islamic Boarding School Alumni Association (IKAPDH)</h2><h3>Human Resource Development Committee</h3>
       <ul><li>Assisted in organizing 5+ committee activities and internal coordination sessions.</li><li>Strengthened leadership, teamwork, interpersonal communication, and organizational management.</li></ul>
       <!-- Halaman buku IKAPDH. Foto: tambahkan <img src="images/nama.jpg" alt=""><p class="foto">Keterangan</p> di dalam <section> yang sesuai. -->
@@ -602,10 +666,10 @@
       let pos = 0, tuju = 0, tampil = null, W = 0, S = 70, D = 250, mx = 0;
       const kaset = [];
       // Ambil warna dasar (paling banyak) dan warna aksen (paling cerah) dari gambar cover
-      function warnaCover(img) {
+      function warnaCover(img, depan) {
         try {
           const c = document.createElement('canvas'); c.width = 48; c.height = 64;
-          const x = c.getContext('2d'); x.drawImage(img, 0, 0, 48, 64);
+          const x = c.getContext('2d'); if (depan) x.drawImage(img, img.naturalWidth * 9 / 16, 0, img.naturalWidth * 7 / 16, img.naturalHeight, 0, 0, 48, 64); else x.drawImage(img, 0, 0, 48, 64); // jaket: ambil sisi depan (kanan)
           const d = x.getImageData(0, 0, 48, 64).data, m = new Map();
           for (let i = 0; i < d.length; i += 4) {
             const k = (d[i] >> 5) + ',' + (d[i + 1] >> 5) + ',' + (d[i + 2] >> 5);
@@ -656,7 +720,7 @@
         if (!g) return null;
         const r = g.naturalWidth / g.naturalHeight, jaket = r > 1.15;
         d.sampul = sampul; // dipakai juga oleh halaman buku saat dibuka
-        return { sampul, belakang, jaket, muka: jaket ? Math.min(r * 7 / 16, .95) : r, warna: jaket ? null : warnaCover(g) };
+        return { sampul, belakang, jaket, muka: jaket ? Math.min(r * 7 / 16, .95) : r, warna: warnaCover(g, jaket) };
       })());
       for (let j = 0; j < K; j++) {
         const d = data[mod(j)];
@@ -786,7 +850,7 @@
         const faces = [() => sebagian('', buat('p', 'masa', d.tahun), buat('h2', '', d.nama), buat('p', 'jabatan', d.peran), buat('p', 'orn', '\u25C6'))];
         if (d.bagian.length) d.bagian.forEach(b => faces.push(() => { const e = sebagian('isi-teks'); if (b.judul) e.append(buat('h4', '', b.judul)); b.isi.forEach(n => e.append(n.classList && n.classList.contains('poster-set') ? buatPoster(n) : n.cloneNode(true))); if (b.isi.filter(n => /^(IMG|VIDEO)$/.test(n.tagName)).length > 2) e.classList.add('isi-galeri'); else if (b.isi.filter(n => /^(IMG|VIDEO)$/.test(n.tagName)).length > 1) e.classList.add('isi-foto'); return e; }));
         else d.butir.forEach((t, i) => faces.push(() => sebagian('tengah', buat('p', 'masa', 'No. ' + String(i + 1).padStart(2, '0')), buat('p', 'kutip', t))));
-        if (faces.length % 2) faces.push(() => { if (d.tanpaLogo !== undefined) return sebagian('tengah', buat('p', 'orn', '\u25C6')); const lg = buatLogo(d); lg.classList.add('logo-baca'); return sebagian('tengah', lg, buat('h3', '', d.singkat), buat('p', 'masa', d.tahun)); });
+        if (faces.length % 2) faces.push(() => { if (d.tanpaLogo !== undefined) return sebagian('tengah', buat('p', 'orn', '\u25C6')); if (d.tanpaLogoSaja !== undefined) return sebagian('tengah', buat('h3', '', d.singkat.split(' \u00b7 ')[0]), buat('p', 'masa', d.tahun)); const lg = buatLogo(d); lg.classList.add('logo-baca'); return sebagian('tengah', lg, buat('h3', '', d.singkat), buat('p', 'masa', d.tahun)); });
         const S = faces.length / 2, T = S + 1; // T = jumlah lembar termasuk sampul
         let nomorHal = 0;
         const hal = (isi, kiri) => { const m = buat('div', 'muka halaman ' + (kiri ? 'kiri' : 'depan')); m.append(isi, buat('span', 'no', String(++nomorHal))); return m; };
