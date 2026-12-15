@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Organization | Teddy Khairunnas Saputra</title>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="images/B%20Gsmart.jpeg" />
+  <link rel="preload" as="image" href="images/back%20gsmart.jpeg" />
+  <link rel="preload" as="image" href="images/B%20KMFT.jpeg" />
+  <link rel="preload" as="image" href="images/back%20kmft.jpeg" />
+  <link rel="preload" as="image" href="images/B%20IKAPDH.jpeg" />
+  <link rel="preload" as="image" href="images/back%20ika.jpeg" />
+  <link rel="preload" as="image" href="images/B%20KM%20UMY.jpeg" />
+  <link rel="preload" as="image" href="images/back%20km.jpeg" />
   <style>
     * { box-sizing:border-box; margin:0; padding:0; }
     :root { --kertas:#f2ede2; --tinta:#1c1a17; --kobalt:#1f46c7; --H:400px; --D:250px; --S:70px; }
@@ -53,6 +61,10 @@
     .sampul .peran { margin-top:.4rem; font-size:calc(var(--D) * .042); font-weight:600; opacity:.85; }
 
     /* Desain buku dari folder images dipakai sebagai sampul */
+    /* Selama sampul asli dimuat: dasar buku = gambar sampul (bukan warna polos) */
+    .kaset.memuat .sisi { background:var(--gbr) center / cover no-repeat, #141414; }
+    .kaset.memuat .sisi > * { opacity:0; }
+    .kaset.memuat .sisi::before { display:none; }
     .sampul.penuh { padding:0; background:var(--gbr) center / cover no-repeat; }
     .sampul.penuh > *:not(.tanda) { display:none; }
     /* Logo dan tulisan di atas desain buku */
@@ -726,7 +738,8 @@
         const d = data[mod(j)];
         const el = document.createElement('div');
         el.className = 'kaset';
-        el.style.cssText = `--w:${d.warna};--a:${d.aksen};--t:${d.teks}`;
+        el.style.cssText = `--w:#141414;--a:${d.aksen};--t:${d.teks}`;
+        if (d.sampul) { el.style.setProperty('--gbr', `url("${d.sampul}")`); el.classList.add('memuat'); }
         el.innerHTML = '<div class="sisi punggung"><span></span><b></b><small></small></div><div class="sisi sampul"><div class="kepala"><span>VHS</span><span class="th"></span></div><div class="gambar"><em></em></div><div><strong></strong><p class="peran"></p></div></div><div class="sisi belakang"></div><div class="sisi atas-kaset"></div>';
         el.querySelector('b').textContent = d.singkat;
         el.querySelector('small').textContent = awalTahun(d);
@@ -738,7 +751,8 @@
         $('rak').appendChild(el);
         kaset.push({ el, v: 0, angkat: 0, hover: false, muka: 0 });
         infoCover(d).then(c => {
-          if (!c) return;
+          el.classList.remove('memuat');
+          if (!c) { el.style.setProperty('--w', d.warna); return; }
           kaset[j].muka = c.muka;
           if (c.warna) { el.style.setProperty('--w', c.warna.dasar); el.style.setProperty('--a', c.warna.aksen); el.style.setProperty('--t', '#f7f1e1'); }
           el.style.setProperty('--gbr', `url("${c.sampul}")`);
