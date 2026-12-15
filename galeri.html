@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gallery | Teddy Khairunnas Saputra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    :root { --bg:#0a0a0c; --teks:#efe9df; --muted:#a79f92; --emas:#d9b45f; --e:cubic-bezier(.2,.8,.2,1); }
+    html, body { height:100%; }
+    body { overflow:hidden; background:var(--bg); color:var(--teks); font-family:'Bricolage Grotesque',sans-serif; user-select:none; -webkit-user-select:none; }
+    a, button { color:inherit; font:inherit; background:none; border:0; cursor:pointer; text-decoration:none; }
+    a:focus-visible, button:focus-visible { outline:2px solid var(--emas); outline-offset:3px; }
+
+    .tirai { position:fixed; inset:0; z-index:100; background:#0a2745; pointer-events:none; animation:tirai 1s .1s ease forwards; }
+    @keyframes tirai { to { opacity:0; visibility:hidden; } }
+
+    /* Latar: dinding gelap dan lantai abu-abu di bawah, seperti ruang pamer */
+    .latar { position:fixed; inset:0; background:
+      radial-gradient(ellipse 70% 38% at 50% 108%, #55555a 0%, #2c2c30 45%, transparent 72%),
+      radial-gradient(ellipse 80% 60% at 50% 40%, #1a1a1d 0%, #0a0a0c 70%); }
+    .latar::after { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 90% 80% at 50% 45%, transparent 45%, rgba(0,0,0,.65) 100%); }
+
+    body::after { content:''; position:fixed; inset:auto 0 0 0; height:50%; z-index:15; pointer-events:none; background:linear-gradient(0deg, rgba(5,5,6,.82) 0%, rgba(5,5,6,.5) 45%, transparent 100%); }
+    header { position:fixed; z-index:50; inset:0 0 auto 0; display:flex; justify-content:space-between; align-items:center; padding:1.1rem 1.6rem; pointer-events:none; }
+    header > * { pointer-events:auto; }
+    .kembali { width:46px; height:46px; display:grid; place-items:center; border-radius:50%; background:rgba(40,40,44,.85); border:1px solid rgba(255,255,255,.12); font-size:1.2rem; transition:background .25s; }
+    .kembali:hover { background:#d9b45f; color:#111; }
+    .merek { margin-left:.9rem; font:italic 400 1.5rem 'Instrument Serif',serif; }
+    .kiri { display:flex; align-items:center; }
+    .indeks-judul { font:500 .7rem 'JetBrains Mono',monospace; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+
+    /* Panggung 3D: kamera berada di dalam cincin foto */
+    .panggung { position:fixed; inset:0; perspective:900px; perspective-origin:50% 46%; cursor:grab; touch-action:none; }
+    .panggung.seret { cursor:grabbing; }
+    .cincin { position:absolute; left:50%; top:44%; width:0; height:0; transform-style:preserve-3d; will-change:transform; }
+    .kartu { position:absolute; left:0; top:0; backface-visibility:hidden; }
+    .kartu .bob { width:100%; height:100%; animation:bob 6s ease-in-out infinite; animation-delay:var(--d,0s); }
+    @keyframes bob { 50% { transform:translateY(-10px); } }
+    .kartu img { display:block; width:100%; height:100%; object-fit:cover; border-radius:3px; box-shadow:0 18px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); transition:filter .35s, box-shadow .35s; pointer-events:none; -webkit-user-drag:none; }
+    .kartu.depan img { box-shadow:0 22px 50px rgba(0,0,0,.6), 0 0 0 1px rgba(217,180,95,.7); }
+    .kartu.redup img { filter:brightness(.55); }
+    @media (hover:hover) { .kartu:hover img { filter:brightness(1.12); } }
+    .kartu.kosong { visibility:hidden; }
+
+    /* Daftar indeks (kanan atas) */
+    .indeks { position:fixed; z-index:20; right:1.6rem; top:4.6rem; width:11.5rem; font:400 .92rem 'Bricolage Grotesque',sans-serif; }
+    .indeks ul { list-style:none; margin-top:.8rem; max-height:calc(100vh - 21rem); overflow:hidden; display:grid; gap:.5rem; justify-items:end; }
+    .indeks li button { display:inline-flex; align-items:center; gap:.7rem; color:rgba(239,233,223,.55); transition:color .25s, transform .25s; }
+    .indeks li button::before { content:''; width:0; height:1px; background:var(--emas); transition:width .3s var(--e); }
+    .indeks li.on button { color:var(--teks); }
+    .indeks li.on button::before { width:30px; }
+    .indeks li button:hover { color:var(--teks); }
+
+    /* Keterangan foto di depan (kanan bawah) */
+    .info { position:fixed; z-index:20; right:2rem; bottom:2.2rem; width:min(30rem, 86vw); text-align:right; pointer-events:none; transition:opacity .4s; }
+    .info.ganti > * { animation:muncul .6s var(--e) both; }
+    @keyframes muncul { from { opacity:0; transform:translateY(12px); } }
+    .info .no { display:flex; align-items:center; justify-content:flex-end; gap:1rem; font:400 .8rem 'JetBrains Mono',monospace; letter-spacing:.14em; color:var(--muted); }
+    .info .no::after { content:''; width:4.5rem; height:1px; background:rgba(255,255,255,.3); }
+    .info h1 { margin-top:.7rem; font:400 clamp(2.4rem, 5vw, 4.4rem)/1 'Instrument Serif',serif; letter-spacing:-.01em; }
+    .info .kat { margin-top:.9rem; font-size:1.05rem; }
+    .info .kat b { font-weight:600; }
+    .info .petik { margin-top:.5rem; font:italic 400 1.2rem/1.4 'Instrument Serif',serif; color:#d8d0c2; }
+    .info .aksi { margin-top:1.6rem; display:flex; justify-content:flex-end; gap:1.8rem; pointer-events:auto; }
+    .info .aksi button { padding-bottom:.35rem; border-bottom:1px solid rgba(255,255,255,.7); font-size:.95rem; transition:color .25s, border-color .25s; }
+    .info .aksi button:hover { color:var(--emas); border-color:var(--emas); }
+    .petunjuk { position:fixed; z-index:20; left:50%; bottom:1.4rem; transform:translateX(-50%); font:500 .66rem 'JetBrains Mono',monospace; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); pointer-events:none; transition:opacity .4s; white-space:nowrap; }
+
+    /* Foto membesar dengan penjelasannya */
+    .detail { position:fixed; inset:0; z-index:60; background:rgba(6,6,8,0); transition:background .6s ease; pointer-events:none; }
+    .detail.buka { background:rgba(6,6,8,.88); pointer-events:auto; }
+    .dfoto { position:fixed; margin:0; overflow:hidden; border-radius:4px; box-shadow:0 30px 80px rgba(0,0,0,.65); transform-origin:0 0; transition:transform .85s var(--e), clip-path .85s var(--e); will-change:transform; }
+    .dfoto img { display:block; width:100%; height:100%; object-fit:cover; }
+    .dteks { position:fixed; color:var(--teks); opacity:0; transform:translateX(24px); transition:opacity .5s .35s ease, transform .7s .35s var(--e); overflow:auto; padding-right:.5rem; scrollbar-width:thin; scrollbar-color:rgba(217,180,95,.5) transparent; }
+    .detail.buka .dteks { opacity:1; transform:none; }
+    .dteks .kode { font:500 .72rem 'JetBrains Mono',monospace; letter-spacing:.2em; text-transform:uppercase; color:var(--emas); }
+    .dteks h2 { margin-top:.8rem; font:400 clamp(2.2rem, 4.2vw, 3.8rem)/1.02 'Instrument Serif',serif; letter-spacing:-.01em; }
+    .dteks .garis { width:3.2rem; height:1px; margin:1.3rem 0; background:var(--emas); }
+    .dteks .lede { font:italic 400 1.3rem/1.45 'Instrument Serif',serif; color:#dcd4c6; }
+    .dteks p.isi { margin-top:1rem; font-size:.98rem; line-height:1.7; color:#c9c1b4; }
+    .dteks dl { margin-top:1.4rem; display:grid; grid-template-columns:auto 1fr; gap:.55rem 1.4rem; font-size:.88rem; }
+    .dteks dt { font:400 .64rem 'JetBrains Mono',monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); padding-top:.2rem; }
+    .dteks dd { color:#e4dccf; line-height:1.5; }
+    .dteks.ganti > * { animation:muncul .5s var(--e) both; }
+    .dnav { position:fixed; z-index:62; display:flex; align-items:center; gap:.6rem; opacity:0; transition:opacity .5s .5s; }
+    .detail.buka .dnav { opacity:1; }
+    .dnav button { width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.25); display:grid; place-items:center; font-size:1.1rem; background:rgba(30,30,34,.7); transition:background .25s, color .25s; }
+    .dnav button:hover { background:var(--emas); color:#111; border-color:var(--emas); }
+    .dnav span { font:400 .72rem 'JetBrains Mono',monospace; letter-spacing:.14em; color:var(--muted); min-width:4.5rem; text-align:center; }
+    .dtutup { position:fixed; z-index:62; top:1.2rem; right:1.6rem; padding:.55rem 1rem; border:1px solid rgba(255,255,255,.25); border-radius:99px; font:500 .72rem 'JetBrains Mono',monospace; letter-spacing:.16em; text-transform:uppercase; background:rgba(30,30,34,.7); opacity:0; transition:opacity .5s .4s, background .25s, color .25s; }
+    .detail.buka .dtutup { opacity:1; }
+    .dtutup:hover { background:var(--emas); color:#111; }
+    body.membaca .info, body.membaca .indeks, body.membaca .petunjuk { opacity:0; pointer-events:none; }
+    body.membaca .panggung { cursor:default; }
+
+    @media (max-width:820px) {
+      .indeks { display:none; }
+      .info { right:1.1rem; bottom:3.4rem; }
+      .info .petik { font-size:1.05rem; }
+      header { padding:.8rem 1rem; }
+      .petunjuk { bottom:1rem; font-size:.58rem; }
+    }
+    @media (prefers-reduced-motion:reduce) { .kartu .bob { animation:none; } }
+  </style>
+</head>
+<body>
+  <div class="tirai"></div>
+  <div class="latar" aria-hidden="true"></div>
+
+  <header>
+    <div class="kiri">
+      <a class="kembali" href="tema-blueprint.html?kembali#tree" aria-label="Back to tree">&larr;</a>
+      <span class="merek">Moments</span>
+    </div>
+    <span class="indeks-judul" id="jumlahJudul"></span>
+  </header>
+
+  <div class="panggung" id="panggung" aria-label="Photo gallery. Drag to rotate, press a photo to open it.">
+    <div class="cincin" id="cincin"></div>
+  </div>
+
+  <nav class="indeks" id="indeks" aria-label="Index"><span class="indeks-judul">Index</span><ul id="daftar"></ul></nav>
+
+  <section class="info" id="info" aria-live="polite">
+    <div class="no" id="iNo"></div>
+    <h1 id="iJudul"></h1>
+    <p class="kat" id="iKat"></p>
+    <p class="petik" id="iPetik"></p>
+    <div class="aksi"><button type="button" id="iBuka">Open photo &rarr;</button></div>
+  </section>
+  <p class="petunjuk" id="petunjuk">Drag or scroll to rotate &middot; press a photo to enlarge</p>
+
+  <script>
+    (function () {
+      // ===== Data foto (contoh; nanti bisa diganti dengan foto pilihan sendiri) =====
+      const I = 'images/';
+      const FOTO = [
+        { f: 'Kunjungan.jpeg', judul: 'Community Visit', kat: 'Organization', petik: 'Meeting people where they are.', ket: 'A field visit organised with the organization team, built around spending real time with the community we serve.', rinci: [['Type', 'Community outreach'], ['Role', 'Committee member'], ['Focus', 'Listening and togetherness']] },
+        { f: 'Panti1.jpeg', judul: 'Orphanage Visit', kat: 'IKAPDH · Social', petik: 'Small time, shared warmly.', ket: 'The visit to the PYI Wirobrajan orphanage: sharing time, conversation and small gifts with the children there.', rinci: [['Place', 'PYI Wirobrajan, Yogyakarta'], ['Type', 'Social activity'], ['Organization', 'IKAPDH Yogyakarta Chapter']] },
+        { f: 'Takjil1.jpeg', judul: 'Takjil Sharing', kat: 'Ramadan', petik: 'Sweet things to break the fast.', ket: 'Preparing and handing out takjil, the light snacks and drinks used to break the fast during Ramadan.', rinci: [['Type', 'Community service'], ['Season', 'Ramadan'], ['Team', 'Volunteers and committee']] },
+        { f: 'Tablight1.jpeg', judul: 'Tabligh Gathering', kat: 'Religious & Social', petik: 'Learning together, side by side.', ket: 'A tabligh-style gathering that brought members and guests together for a talk and discussion.', rinci: [['Type', 'Study gathering'], ['Format', 'Talk and discussion'], ['Role', 'Committee']] },
+        { f: 'kamis1.jpeg', judul: 'Thursday Meeting', kat: 'Weekly Routine', petik: 'Showing up every week.', ket: 'The weekly silaturahmi: a regular meeting for sharing, catching up and eating together.', rinci: [['Rhythm', 'Weekly'], ['Type', 'Silaturahmi'], ['Focus', 'Sharing and communal meals']] },
+        { f: 'demo.jpeg', judul: 'Demonstration', kat: 'Student Movement', petik: 'Voicing it in the open.', ket: 'Moments from a student demonstration, part of the work of the strategic-studies ministry at the student executive body.', rinci: [['Type', 'Student action'], ['Body', 'BEM KM UMY'], ['Ministry', 'Kastrad']] },
+        { f: 'intro1.jpeg', judul: 'Introduction Session', kat: 'Organization', petik: 'Every team starts with a hello.', ket: 'An introduction session where new members and committees meet, get briefed, and set the tone for the term.', rinci: [['Type', 'Orientation'], ['Format', 'Briefing and introductions'], ['Focus', 'Onboarding']] },
+        { f: 'interministry.jpeg', judul: 'Inter-ministry Forum', kat: 'BEM KM UMY', petik: 'Many departments, one direction.', ket: 'A coordination forum across ministries to align programs and share progress.', rinci: [['Type', 'Coordination meeting'], ['Body', 'BEM KM UMY'], ['Focus', 'Alignment']] },
+        { f: 'Takjil2.jpeg', judul: 'Takjil Handover', kat: 'Ramadan', petik: 'A small gesture that goes a long way.', ket: 'Handing the prepared takjil to people on the road and at the neighborhood as the fast-breaking time approaches.', rinci: [['Type', 'Community service'], ['Season', 'Ramadan'], ['Focus', 'Sharing']] },
+        { f: 'Other1.jpeg', judul: 'Team Moment', kat: 'Organization', petik: 'The people behind the programs.', ket: 'A group moment with the team after finishing an agenda together.', rinci: [['Type', 'Team photo'], ['Mood', 'Relieved and proud'], ['Focus', 'Togetherness']] },
+        { f: 'lainn1.jpeg', judul: 'Behind the Scenes', kat: 'Preparation', petik: 'Most of the work is quiet.', ket: 'Preparation before an event: arranging materials, checking the details and getting the room ready.', rinci: [['Type', 'Preparation'], ['Phase', 'Before the event'], ['Focus', 'Detail']] },
+        { f: 'Tablight2.jpeg', judul: 'Open Discussion', kat: 'Religious & Social', petik: 'Questions are welcome here.', ket: 'The discussion session after the talk, where participants ask questions and share their views.', rinci: [['Type', 'Q&A'], ['Format', 'Open floor'], ['Role', 'Committee']] },
+        { f: 'kamis2.jpeg', judul: 'Shared Meal', kat: 'Weekly Routine', petik: 'Food makes people stay longer.', ket: 'Eating together at the end of the weekly meeting, the part everyone remembers.', rinci: [['Rhythm', 'Weekly'], ['Type', 'Communal meal'], ['Focus', 'Closeness']] },
+        { f: 'demo1.jpeg', judul: 'On the Ground', kat: 'Student Movement', petik: 'Preparation meets the street.', ket: 'The crowd gathering during the demonstration, after weeks of coordination behind the scenes.', rinci: [['Type', 'Student action'], ['Body', 'BEM KM UMY'], ['Focus', 'Coordination']] },
+        { f: 'Other2.jpeg', judul: 'Program Day', kat: 'Organization', petik: 'Everything in motion at once.', ket: 'A busy program day with several parts running in parallel.', rinci: [['Type', 'Event day'], ['Role', 'Committee'], ['Focus', 'Execution']] },
+        { f: 'intro2.jpeg', judul: 'Getting to Know You', kat: 'Organization', petik: 'Names first, then stories.', ket: 'Members introducing themselves and their interests in a relaxed setting.', rinci: [['Type', 'Orientation'], ['Format', 'Round-table'], ['Focus', 'Familiarity']] },
+        { f: 'lainn2.jpeg', judul: 'Small Details', kat: 'Preparation', petik: 'The little things that hold it together.', ket: 'Final checks on supplies and schedules before the participants arrive.', rinci: [['Type', 'Preparation'], ['Phase', 'Final check'], ['Focus', 'Reliability']] },
+        { f: 'Other3.jpeg', judul: 'Group Session', kat: 'Organization', petik: 'Ideas get better in a circle.', ket: 'A group working session to plan the next steps and divide the tasks.', rinci: [['Type', 'Planning'], ['Format', 'Group discussion'], ['Focus', 'Next steps']] },
+        { f: 'demo2.jpeg', judul: 'Aspirations', kat: 'Student Movement', petik: 'Words carried by many voices.', ket: 'Delivering student aspirations in an organized, peaceful way.', rinci: [['Type', 'Student action'], ['Body', 'BEM KM UMY'], ['Focus', 'Advocacy']] },
+        { f: 'women1.jpeg', judul: 'Women in the Room', kat: 'Community', petik: 'Seen, heard and included.', ket: 'A program moment highlighting the role of women within the community and the organization.', rinci: [['Type', 'Community program'], ['Theme', 'Inclusion'], ['Focus', 'Participation']] },
+        { f: 'Other4.jpeg', judul: 'After the Event', kat: 'Organization', petik: 'Tired, happy, and already planning more.', ket: 'Wrapping up an agenda and reviewing what went well and what to improve.', rinci: [['Type', 'Evaluation'], ['Phase', 'After the event'], ['Focus', 'Learning']] },
+        { f: 'demo4.jpeg', judul: 'Closing the Day', kat: 'Student Movement', petik: 'Home with a lot to think about.', ket: 'The end of the action day, as everyone regroups and heads back.', rinci: [['Type', 'Student action'], ['Body', 'BEM KM UMY'], ['Focus', 'Reflection']] },
+        { f: 'safe.jpeg', judul: 'Stay Safe', kat: 'Awareness', petik: 'Look out for each other.', ket: 'A reminder poster on staying safe, shared with the community as part of an awareness campaign.', rinci: [['Type', 'Poster'], ['Theme', 'Safety'], ['Focus', 'Awareness']] },
+        { f: 'corrupt.png', judul: 'Integrity Campaign', kat: 'Awareness', petik: 'Clean habits begin small.', ket: 'A campaign visual about integrity and anti-corruption, produced as part of the ministry’s awareness content.', rinci: [['Type', 'Campaign visual'], ['Theme', 'Integrity'], ['Focus', 'Public awareness']] }
+      ];
+      const N = FOTO.length, BARIS = 3, PERBARIS = N / BARIS;
+      const $ = id => document.getElementById(id);
+      const mod = (a, n) => ((a % n) + n) % n;
+      const buat = (tag, cls, teks) => { const e = document.createElement(tag); if (cls) e.className = cls; if (teks != null) e.textContent = teks; return e; };
+
+      // ===== Kartu di cincin 3D =====
+      const cincin = $('cincin'), kartu = [];
+      let cw = 380, ch = 258, R = 600, ymaks = 0;
+      FOTO.forEach((d, i) => {
+        const baris = i % BARIS, urut = Math.floor(i / BARIS);
+        const el = buat('div', 'kartu'), bob = buat('div', 'bob'), im = document.createElement('img');
+        im.src = I + d.f; im.alt = d.judul; im.decoding = 'async'; im.draggable = false;
+        if (i > 8) im.loading = 'lazy';
+        el.style.setProperty('--d', (-(i * 0.9) % 6).toFixed(2) + 's');
+        bob.appendChild(im); el.appendChild(bob); cincin.appendChild(el);
+        kartu.push({ el, im, baris, urut, i, sudut: 0 });
+      });
+
+      function ukur() {
+        const vw = innerWidth, vh = innerHeight, kecil = vw < 820;
+        cw = Math.max(190, Math.min(400, vw * (kecil ? .42 : .26)));
+        ch = cw * .68;
+        const celah = cw * .2;
+        R = PERBARIS * (cw + celah) / (2 * Math.PI);
+        ymaks = Math.min(ch * 1.22, vh * .27);
+        kartu.forEach(k => {
+          const sudut = (k.urut + (k.baris === 1 ? .5 : 0) + (k.baris === 2 ? .25 : 0)) * 360 / PERBARIS;
+          k.sudut = sudut;
+          const y = (k.baris - 1) * ymaks;
+          k.el.style.width = cw + 'px'; k.el.style.height = ch + 'px';
+          k.el.style.transform = `translate(${-cw / 2}px, ${-ch / 2 + y}px) rotateY(${sudut}deg) translateZ(${-R}px)`;
+        });
+      }
+
+      // ===== Indeks dan keterangan =====
+      const daftar = $('daftar'), butir = [];
+      const tengah = kartu.filter(k => k.baris === 1).sort((a, b) => a.sudut - b.sudut);
+      tengah.forEach(k => {
+        const li = buat('li'), b = buat('button', '', FOTO[k.i].judul); b.type = 'button';
+        b.addEventListener('click', () => pergiKe(k.sudut));
+        li.appendChild(b); daftar.appendChild(li); butir.push({ li, k });
+      });
+      $('jumlahJudul').textContent = N + ' moments';
+      let depan = -1;
+      function perbaruiInfo(i) {
+        const d = FOTO[i], inf = $('info');
+        inf.classList.remove('ganti'); void inf.offsetWidth; inf.classList.add('ganti');
+        $('iNo').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
+        $('iJudul').textContent = d.judul;
+        $('iKat').innerHTML = '<b></b>';
+        $('iKat').firstChild.textContent = d.kat;
+        $('iPetik').textContent = '“' + d.petik + '”';
+      }
+
+      // ===== Putaran cincin =====
+      let sudut = 0, kec = 0, seret = false, otomatis = 1, mx = 0, my = 0, tx = 0, ty = 0, tuju = null;
+      const pergiKe = s => { tuju = mod(-s + 180, 360) - 180; /* sudut cincin yang membawa kartu s ke depan */ };
+      const kurang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let terakhir = performance.now();
+      function gambar(t) {
+        const dt = Math.min(50, t - terakhir) / 1000; terakhir = t;
+        if (tuju !== null) {
+          let d = mod(tuju - sudut + 180, 360) - 180;
+          sudut += d * Math.min(1, dt * 5); kec = 0;
+          if (Math.abs(d) < .05) { sudut = tuju; tuju = null; }
+        } else if (!seret) {
+          kec *= Math.pow(.04, dt);
+          sudut += kec * dt;
+          if (!kurang && !terbuka && Math.abs(kec) < 3) sudut -= 5 * dt * otomatis;
+        }
+        tx += (mx - tx) * .06; ty += (my - ty) * .06;
+        cincin.style.transform = `translateZ(${R * .36}px) rotateX(${(-ty * 5).toFixed(2)}deg) rotateY(${(sudut + tx * 7).toFixed(3)}deg)`;
+        // kartu di tengah baris paling dekat dengan depan
+        let terdekat = 0, jarak = 1e9;
+        butir.forEach((b, n) => { const d = Math.abs(mod(b.k.sudut + sudut + 180, 360) - 180); if (d < jarak) { jarak = d; terdekat = n; } });
+        const kd = butir[terdekat].k.i;
+        if (kd !== depan) {
+          depan = kd; perbaruiInfo(kd);
+          butir.forEach((b, n) => b.li.classList.toggle('on', n === terdekat));
+          kartu.forEach(k => k.el.classList.toggle('depan', k.i === kd));
+        }
+        requestAnimationFrame(gambar);
+      }
+
+      // ===== Seret, roda mouse, papan ketik =====
+      const panggung = $('panggung');
+      let p0 = null;
+      panggung.addEventListener('pointerdown', e => {
+        if (terbuka) return;
+        const el = e.target.closest('.kartu');
+        p0 = { x: e.clientX, y: e.clientY, s: sudut, gerak: false, i: el ? kartu.findIndex(k => k.el === el) : -1, tx: e.clientX, t: performance.now() };
+        tuju = null; panggung.setPointerCapture(e.pointerId);
+      });
+      panggung.addEventListener('pointermove', e => {
+        mx = e.pointerType === 'mouse' ? e.clientX / innerWidth - .5 : 0; my = e.pointerType === 'mouse' ? e.clientY / innerHeight - .5 : 0;
+        if (!p0) return;
+        const d = e.clientX - p0.x;
+        if (!p0.gerak && Math.abs(d) > 6) { p0.gerak = true; seret = true; panggung.classList.add('seret'); }
+        if (p0.gerak) {
+          const baru = p0.s + d * .12, n = performance.now();
+          kec = (baru - sudut) / Math.max(.016, (n - p0.t) / 1000) * .5 + kec * .5; p0.t = n; sudut = baru;
+        }
+      });
+      const lepas = e => {
+        if (!p0) return;
+        const s = p0; p0 = null; seret = false; panggung.classList.remove('seret');
+        if (!s.gerak && s.i >= 0 && e.type === 'pointerup') buka(s.i);
+        else kec = Math.max(-240, Math.min(240, kec));
+      };
+      panggung.addEventListener('pointerup', lepas); panggung.addEventListener('pointercancel', lepas);
+      let tundaRoda = 0;
+      addEventListener('wheel', e => {
+        if (terbuka) return;
+        const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        tuju = null; kec -= d * .35; kec = Math.max(-260, Math.min(260, kec));
+      }, { passive: true });
+      addEventListener('keydown', e => {
+        if (terbuka) {
+          if (e.key === 'Escape') tutup(); else if (e.key === 'ArrowRight') ganti(1); else if (e.key === 'ArrowLeft') ganti(-1);
+          return;
+        }
+        if (e.key === 'ArrowRight') { tuju = null; kec -= 90; } else if (e.key === 'ArrowLeft') { tuju = null; kec += 90; }
+        else if (e.key === 'Enter' && depan >= 0 && !e.target.closest('button, a')) buka(depan);
+      });
+      $('iBuka').addEventListener('click', () => { if (depan >= 0) buka(depan); });
+
+      // ===== Foto membesar + penjelasan =====
+      let terbuka = null;
+      function targetFoto(im) {
+        const vw = innerWidth, vh = innerHeight, kecil = vw < 820;
+        const rasio = (im.naturalWidth || 3) / (im.naturalHeight || 2);
+        const bw = kecil ? vw - 32 : vw * .56, bh = kecil ? vh * .42 : vh * .76;
+        let w = bw, h = w / rasio; if (h > bh) { h = bh; w = h * rasio; }
+        const kiri = kecil ? (vw - w) / 2 : Math.max(24, vw * .06 + (bw - w) / 2);
+        const atas = kecil ? 64 : (vh - h) / 2;
+        return { x: kiri, y: atas, w, h, kecil };
+      }
+      function susun(t) {
+        const d = terbuka; if (!d) return;
+        Object.assign(d.foto.style, { left: t.x + 'px', top: t.y + 'px', width: t.w + 'px', height: t.h + 'px' });
+        if (t.kecil) { Object.assign(d.teks.style, { left: '1.2rem', right: '1.2rem', top: (t.y + t.h + 18) + 'px', bottom: '4.6rem', width: 'auto' }); Object.assign(d.nav.style, { left: '1.2rem', bottom: '1rem', right: 'auto' }); }
+        else { const kx = Math.max(t.x + t.w + 56, innerWidth * .66); Object.assign(d.teks.style, { left: kx + 'px', right: '3rem', width: 'auto', top: '17vh', bottom: '12vh' }); Object.assign(d.nav.style, { left: kx + 'px', bottom: '4vh', right: 'auto' }); }
+      }
+      function isiTeks(d, i) {
+        const f = FOTO[i];
+        d.teks.replaceChildren();
+        d.teks.append(buat('p', 'kode', f.kat + ' · ' + String(i + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0')), buat('h2', '', f.judul), buat('div', 'garis'), buat('p', 'lede', '“' + f.petik + '”'), buat('p', 'isi', f.ket));
+        const dl = buat('dl'); f.rinci.forEach(([k, v]) => dl.append(buat('dt', '', k), buat('dd', '', v))); d.teks.appendChild(dl);
+        d.teks.classList.remove('ganti'); void d.teks.offsetWidth; d.teks.classList.add('ganti');
+        d.hit.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
+      }
+      function transformAwal(r, t) {
+        // Foto penuh diperkecil agar menutupi kotak kartu, dipotong sebesar kartu (kartu memakai object-fit: cover)
+        const s = Math.max(r.width / t.w, r.height / t.h);
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        // transform-origin 0 0: geser agar pusat foto jatuh di pusat kartu
+        const px = cx - (t.x + (t.w * s) / 2), py = cy - (t.y + (t.h * s) / 2);
+        const ix = Math.max(0, (t.w - r.width / s) / 2), iy = Math.max(0, (t.h - r.height / s) / 2);
+        return { tr: `translate(${px}px, ${py}px) scale(${s})`, klip: `inset(${iy}px ${ix}px ${iy}px ${ix}px round 3px)` };
+      }
+      function buka(i) {
+        if (terbuka) return;
+        const k = kartu[i], r = k.im.getBoundingClientRect();
+        const ov = buat('div', 'detail'), foto = buat('div', 'dfoto'), im = document.createElement('img');
+        im.src = I + FOTO[i].f; im.alt = FOTO[i].judul; foto.appendChild(im);
+        const teks = buat('div', 'dteks'), nav = buat('div', 'dnav'), sb = buat('button', '', '‹'), sd = buat('button', '', '›'), hit = buat('span');
+        sb.type = sd.type = 'button'; sb.setAttribute('aria-label', 'Previous photo'); sd.setAttribute('aria-label', 'Next photo');
+        nav.append(sb, hit, sd);
+        const tt = buat('button', 'dtutup', 'Close ✕'); tt.type = 'button';
+        ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', FOTO[i].judul);
+        ov.append(foto, teks, nav, tt); document.body.appendChild(ov);
+        terbuka = { ov, foto, im, teks, nav, hit, i, k };
+        sb.addEventListener('click', () => ganti(-1)); sd.addEventListener('click', () => ganti(1)); tt.addEventListener('click', tutup);
+        ov.addEventListener('pointerdown', e => { if (e.target === ov) tutup(); });
+        isiTeks(terbuka, i);
+        const mulai = () => {
+          if (!terbuka || terbuka.ov !== ov) return;
+          const t = targetFoto(im); terbuka.t = t; susun(t);
+          const a = transformAwal(r, t);
+          foto.style.transition = 'none'; foto.style.transform = a.tr; foto.style.clipPath = a.klip;
+          void foto.offsetWidth;
+          foto.style.transition = ''; foto.style.transform = 'none'; foto.style.clipPath = 'inset(0px round 4px)';
+          document.body.classList.add('membaca'); ov.classList.add('buka'); k.el.classList.add('kosong');
+          tt.focus({ preventScroll: true });
+        };
+        if (im.complete && im.naturalWidth) mulai(); else { im.onload = mulai; im.onerror = mulai; }
+      }
+      function ganti(n) {
+        const d = terbuka; if (!d) return;
+        const j = mod(d.i + n, N);
+        d.k.el.classList.remove('kosong'); d.k = kartu[j]; d.k.el.classList.add('kosong'); d.i = j;
+        d.foto.style.transition = 'opacity .25s'; d.foto.style.opacity = 0;
+        const baru = new Image(); baru.src = I + FOTO[j].f;
+        const selesai = () => {
+          if (!terbuka || terbuka.ov !== d.ov) return;
+          d.im.src = baru.src; d.im.alt = FOTO[j].judul; const t = targetFoto(baru); d.t = t;
+          d.foto.style.transition = 'none'; susun(t); isiTeks(d, j); void d.foto.offsetWidth;
+          d.foto.style.transition = 'opacity .35s'; d.foto.style.opacity = 1;
+          d.ov.setAttribute('aria-label', FOTO[j].judul);
+          pergiKeKartu(d.k);
+        };
+        setTimeout(() => { if (baru.complete) selesai(); else { baru.onload = selesai; baru.onerror = selesai; } }, 240);
+      }
+      function pergiKeKartu(k) { tuju = mod(-k.sudut + 180, 360) - 180; }
+      function tutup() {
+        const d = terbuka; if (!d) return;
+        const r = d.k.im.getBoundingClientRect(), t = d.t || targetFoto(d.im);
+        const a = transformAwal(r, t);
+        d.foto.style.transition = ''; d.foto.style.opacity = 1;
+        d.foto.style.transform = a.tr; d.foto.style.clipPath = a.klip;
+        d.ov.classList.remove('buka'); document.body.classList.remove('membaca');
+        terbuka = null;
+        setTimeout(() => { d.k.el.classList.remove('kosong'); d.ov.remove(); }, 850);
+      }
+      addEventListener('resize', () => { ukur(); if (terbuka) { terbuka.t = targetFoto(terbuka.im); susun(terbuka.t); } });
+
+      ukur();
+      requestAnimationFrame(gambar);
+      setTimeout(() => $('petunjuk').style.opacity = 0, 9000);
+    })();
+  </script>
+</body>
+</html>

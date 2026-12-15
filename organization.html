@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Organization | Teddy Khairunnas Saputra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    :root { --kertas:#f2ede2; --tinta:#1c1a17; --kobalt:#1f46c7; --H:400px; --D:250px; --S:70px; }
+    html, body { height:100%; overflow:hidden; }
+    body { font-family:'Inter Tight',sans-serif; color:var(--tinta); background:radial-gradient(120% 80% at 50% 30%, #faf6ec, var(--kertas) 60%, #e6dfd0); }
+    body::after { content:''; position:fixed; inset:0; pointer-events:none; opacity:.35; mix-blend-mode:multiply;
+      background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence baseFrequency='.85' numOctaves='3'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .35 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"); }
+    button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+    button:focus-visible, a:focus-visible { outline:2px solid var(--kobalt); outline-offset:3px; }
+
+    header { position:fixed; z-index:10; top:0; left:0; right:0; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.2rem 1.8rem; }
+    .kembali { color:inherit; text-decoration:none; font-weight:600; font-size:.85rem; letter-spacing:.06em; }
+    h1 { font:italic 400 1.9rem 'Newsreader',serif; }
+    .tahun { visibility:hidden; position:relative; display:flex; }
+    .tahun button { position:relative; z-index:1; width:64px; padding:.35rem 0; font-weight:600; font-size:.8rem; transition:color .3s; }
+    .tahun button.on { color:#fff; }
+    .tahun i { position:absolute; left:0; top:0; bottom:0; width:64px; background:var(--kobalt); transition:transform .45s cubic-bezier(.7,0,.2,1); }
+
+    .panggung { position:fixed; left:0; right:0; top:4.5rem; height:calc(var(--H) + 80px); perspective:1700px; perspective-origin:50% 40%; touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none; }
+    .panggung.seret { cursor:grabbing; }
+    .rak { position:absolute; inset:0; transform-style:preserve-3d; }
+    .kaset { position:absolute; left:50%; top:46px; width:var(--S); height:var(--H); margin-left:calc(var(--S) / -2); transform-style:preserve-3d; cursor:pointer; }
+    .sisi { position:absolute; overflow:hidden; backface-visibility:hidden; background:var(--w); color:var(--t); }
+    .sisi::after { content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, rgba(255,255,255,.22), transparent 14%, transparent 80%, rgba(0,0,0,.25)), rgba(0,0,0,var(--gelap,0)); }
+    .punggung { inset:0; transform:translateZ(calc(var(--D) / 2)); display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:14px 0; }
+    .punggung b { writing-mode:vertical-rl; font:italic 400 calc(var(--S) * .34) 'Newsreader',serif; white-space:nowrap; }
+    .punggung small { font-size:0; }
+    .punggung small::before { content:'\25C6'; display:block; text-align:center; font-size:11px; color:var(--a); }
+    /* Bingkai garis ganda tipis di punggung buku */
+    .punggung::before { content:''; position:absolute; inset:6px 5px; pointer-events:none; border:1px solid var(--a); outline:1px solid var(--a); outline-offset:-4px; opacity:.75; }
+    .punggung.jaket::before { display:none; }
+    .punggung span { width:62%; height:6px; background:var(--a); }
+    .sampul { top:0; left:calc((var(--S) - var(--D)) / 2); width:var(--D); height:var(--H); transform:rotateY(90deg) translateZ(calc(var(--S) / 2)); padding:7% 8%; display:flex; flex-direction:column; justify-content:space-between; }
+    .belakang { top:0; left:calc((var(--S) - var(--D)) / 2); width:var(--D); height:var(--H); transform:rotateY(-90deg) translateZ(calc(var(--S) / 2)); }
+    .atas-kaset { left:0; top:calc((var(--H) - var(--D)) / 2); width:var(--S); height:var(--D); transform:rotateX(90deg) translateZ(calc(var(--H) / 2)); filter:brightness(.7); }
+    .sampul .kepala { display:flex; justify-content:space-between; font-weight:700; font-size:calc(var(--D) * .045); letter-spacing:.12em; }
+    .sampul .gambar { flex:1; margin:8% 0; position:relative; overflow:hidden; background:var(--a); display:grid; place-items:center; }
+    .sampul .gambar::before { content:''; position:absolute; width:130%; aspect-ratio:1; border-radius:50%; background:repeating-radial-gradient(circle, transparent 0 9px, var(--w) 9px 11px); opacity:.45; }
+    .sampul .gambar em { position:relative; font:italic 400 calc(var(--D) * .3) 'Newsreader',serif; color:#fff; text-shadow:0 3px 14px rgba(0,0,0,.35); }
+    .sampul .gambar img { position:absolute; inset:9%; width:82%; height:82%; object-fit:contain; }
+    /* Logo: latar terang supaya warna aslinya terbaca */
+    .sampul .gambar.logo { background:#fbf8f0; }
+    .sampul .gambar.logo::before { display:none; }
+    .punggung img { width:68%; aspect-ratio:1; object-fit:contain; background:#fbf8f0; border-radius:50%; padding:3px; }
+    .sampul strong { font:400 calc(var(--D) * .105)/1.02 'Newsreader',serif; }
+    .sampul .peran { margin-top:.4rem; font-size:calc(var(--D) * .042); font-weight:600; opacity:.85; }
+
+    /* Desain buku dari folder images dipakai sebagai sampul */
+    .sampul.penuh { padding:0; background:var(--gbr) center / cover no-repeat; }
+    .sampul.penuh > *:not(.tanda) { display:none; }
+    /* Logo dan tulisan di atas desain buku */
+    .tanda { position:absolute; z-index:1; left:8%; right:8%; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; align-items:center; gap:.45rem; text-align:center; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,.95), 0 0 14px rgba(0,0,0,.85); padding:8% 6%; }
+    .tanda img { width:52%; aspect-ratio:1; object-fit:contain; border-radius:50%; }
+    .tanda img.putih { background:#fff; padding:8px; }
+    /* Logo bundar yang gambarnya punya tepi kosong: diperbesar sampai lingkaran memenuhi bingkai */
+    .bulat { display:block; flex:none; aspect-ratio:1; border-radius:50%; background-position:center; background-repeat:no-repeat; }
+    .tanda .bulat { width:58%; }
+    .punggung .bulat { width:82%; height:auto; background-color:transparent; background-position:center; background-repeat:no-repeat; }
+    .punggung img { flex:none; height:auto; }
+    /* Logo tampil sesuai bentuk fotonya, tidak dibulatkan */
+    .punggung img.asli { width:78%; aspect-ratio:auto; border-radius:0; background:none; padding:0; }
+    .tanda b { font:400 calc(var(--D) * .095)/1.05 'Newsreader',serif; }
+    .tanda span { font-size:calc(var(--D) * .042); font-weight:600; line-height:1.3; }
+    .tanda small { font-size:calc(var(--D) * .036); font-weight:700; letter-spacing:.14em; }
+    .sampul.penuh.jaket { background-size:auto 100%; background-position:right center; }
+    .belakang.jaket { background:var(--gbr) left center / auto 100% no-repeat; }
+    .punggung.jaket { background:var(--gbr) center / auto 100% no-repeat; }
+    .punggung.jaket > * { display:none; }
+    /* Sisi belakang buku dari berkas terpisah (data-belakang, berkas "back ...") */
+    .belakang.foto-belakang { background:var(--blk) center / cover no-repeat; }
+
+    .keterangan { position:fixed; z-index:5; left:50%; top:calc(4.5rem + var(--H) + 90px); bottom:4.2rem; transform:translateX(-50%); width:min(680px, 92vw); text-align:center; overflow-y:auto; }
+    .baris { overflow:hidden; }
+    .baris > * { display:block; transform:translateY(0); transition:transform .5s cubic-bezier(.2,.8,.2,1); }
+    .keterangan.ganti .baris > * { transform:translateY(110%); transition:none; }
+    .k-tahun { font-size:.75rem; font-weight:700; letter-spacing:.18em; color:var(--kobalt); }
+    .k-nama { font:400 clamp(1.3rem, 2.6vw, 2rem)/1.15 'Newsreader',serif; padding:.15rem 0; }
+    .k-peran { font:italic 400 1.05rem 'Newsreader',serif; }
+    .k-butir { list-style:none; margin-top:.5rem; font-size:.85rem; line-height:1.5; opacity:.8; }
+
+    .kendali { position:fixed; z-index:10; left:0; right:0; bottom:1.1rem; display:flex; justify-content:center; align-items:center; gap:1.2rem; font-weight:600; font-size:.8rem; }
+    .kendali button { width:40px; height:40px; border:1.5px solid var(--tinta); border-radius:50%; font-size:1.1rem; }
+    .kendali button:hover { background:var(--tinta); color:var(--kertas); }
+
+    @media (max-width:720px) {
+      header { flex-wrap:wrap; padding:.8rem 1rem; }
+      h1 { font-size:1.4rem; }
+      .tahun { width:100%; justify-content:flex-start; }
+      .panggung { top:7rem; }
+      .keterangan { top:calc(7rem + var(--H) + 84px); }
+    }
+    @media (prefers-reduced-motion:reduce) { .tahun i, .baris > * { transition:none; } }
+  </style>
+  <style id="latar-dashboard" media="not all">
+    :root { --kertas:#0a2745; --tinta:#eaf4ff; --kobalt:#5fd4ff; }
+    html { background:#0a2745; }
+    body { background:none; }
+    body::after { display:none; }
+    .langit { position:fixed; inset:0; z-index:-2; pointer-events:none;
+      background:url('images/langit.jpg') center / cover no-repeat,
+                 url('https://commons.wikimedia.org/wiki/Special:FilePath/Cumulus_clouds_in_Russia._img_065.jpg?width=1920') center / cover no-repeat,
+                 linear-gradient(#2f7fca,#a9d6f7); }
+    /* Pekat 50% di sudut, memudar sampai bening di tengah halaman (diam, tanpa animasi) */
+    .blueprint { position:fixed; inset:0; z-index:-1; pointer-events:none; background-color:rgba(10,39,69,.50);
+      -webkit-mask-image:radial-gradient(ellipse farthest-corner at center, transparent 0%, #000 100%); mask-image:radial-gradient(ellipse farthest-corner at center, transparent 0%, #000 100%);
+      background-image:linear-gradient(rgba(159,214,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(159,214,255,.13) 1px,transparent 1px),linear-gradient(rgba(159,214,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(159,214,255,.055) 1px,transparent 1px);
+      background-size:120px 120px,120px 120px,24px 24px,24px 24px; }
+    header, .keterangan, .kendali, .kredit-langit { text-shadow:0 1px 3px rgba(5,25,45,.9), 0 0 14px rgba(5,25,45,.7); }
+    .kredit-langit { position:fixed; right:.8rem; bottom:.4rem; font-size:.6rem; opacity:.55; }
+  </style>
+  <style id="latar-perpustakaan">
+    :root { --kertas:#2a170c; --tinta:#f6e9d0; --kobalt:#e3b45c; }
+    html { background:#1d1008; }
+    body { background:none; }
+    body::after { display:none; }
+    .kredit-langit { display:none; }
+    /* Dinding rak buku, digelapkan agar buku utama menonjol, dengan cahaya lampu di atas */
+    .langit { position:fixed; inset:0; z-index:-2; pointer-events:none; background:
+      radial-gradient(60% 55% at 50% 18%, rgba(255,196,110,.30), transparent 70%),
+      radial-gradient(ellipse farthest-corner at center, rgba(20,10,4,.55) 25%, rgba(10,5,2,.92) 100%),
+      url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='180'><rect width='240' height='180' fill='%232b180c'/><path fill='%237a2e22' d='M6 40h18v124H6zM122 52h16v112h-16zM206 34h20v130h-20z'/><path fill='%23285044' d='M26 54h14v110H26zM96 30h24v134H96zM176 60h12v104h-12z'/><path fill='%23a47a35' d='M42 34h22v130H42zM140 40h14v124h-14z'/><path fill='%23273a5e' d='M66 48h12v116H66zM156 30h18v134h-18zM226 56h10v108h-10z'/><path fill='%23caa873' d='M80 62h14v102H80zM190 46h14v118h-14z'/><path stroke='%23e6c686' stroke-width='3' d='M6 56h18M42 52h22M96 48h24M156 50h18M206 52h20M6 146h18M42 146h22M96 146h24M156 146h18M206 146h20'/><rect y='164' width='240' height='11' fill='%23774a24'/><rect y='175' width='240' height='5' fill='%23120903'/></svg>"); }
+    /* Papan rak kayu tepat di bawah buku */
+    .blueprint { position:fixed; left:0; right:0; z-index:-1; pointer-events:none; top:calc(4.5rem + 46px + var(--H)); height:24px;
+      background:linear-gradient(#b07a42 0 4px, #7a4a24 4px 70%, #4a2a13);
+      box-shadow:0 14px 26px rgba(0,0,0,.6); }
+    h1 { font-size:2.2rem; letter-spacing:.03em; color:#f3d9a4; }
+    header, .keterangan, .kendali { text-shadow:0 2px 6px rgba(0,0,0,.85); }
+    @media (max-width:720px) { .blueprint { top:calc(7rem + 46px + var(--H)); } }
+  </style>
+  <style id="buka-buku">
+    .panggung, .keterangan, .kendali, .blueprint { transition:opacity .45s; }
+    body.membaca .panggung, body.membaca .keterangan, body.membaca .kendali, body.membaca .blueprint { opacity:0; pointer-events:none; }
+    .baca { position:fixed; inset:0; z-index:20; display:flex; align-items:center; justify-content:center; perspective:2200px; }
+    /* Buku terbuka selebar dua halaman; kotak .buku adalah halaman kanan */
+    .buku { position:relative; flex:none; left:0; transform-style:preserve-3d; transition:transform .8s cubic-bezier(.6,0,.2,1), left .8s cubic-bezier(.6,0,.2,1); }
+    .baca.buka .buku { left:calc(var(--D) / 2); }
+    .halaman { background:linear-gradient(90deg,#e2d2ad,#f8efd9 12%,#f6ecd3); color:#2a1d10; text-shadow:none; padding:8% 9%; overflow-y:auto; }
+    .kanan { position:absolute; inset:0; border-radius:0 8px 8px 0; box-shadow:6px 8px 0 -2px var(--w), 0 30px 60px rgba(0,0,0,.65); font-size:calc(var(--D) * .037); line-height:1.5; }
+    .kanan h2 { font:400 calc(var(--D) * .08)/1.15 'Newsreader',serif; margin:.4em 0; }
+    .kanan .jabatan { font:italic 400 calc(var(--D) * .05) 'Newsreader',serif; border-bottom:1px solid #b89a64; padding-bottom:.7em; }
+    .kanan ul { margin-top:1em; padding-left:1.1em; } .kanan li { margin-bottom:.7em; }
+    .masa { font-weight:700; letter-spacing:.16em; color:#8a5a1d; font-size:calc(var(--D) * .033); }
+    .daun { position:absolute; inset:0; transform-origin:left center; transform-style:preserve-3d; transform:rotateY(0deg); transition:transform .8s cubic-bezier(.6,0,.2,1); }
+    .baca.buka .daun { transform:rotateY(-180deg); transition-delay:.35s; }
+    .muka { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+    .depan { border-radius:0 8px 8px 0; transform:translateZ(1px); overflow:hidden; }
+    .dalam { transform:rotateY(180deg) translateZ(1px); border-radius:8px 0 0 8px; background:linear-gradient(270deg,#e2d2ad,#f8efd9 12%,#f6ecd3); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.8rem; text-align:center; box-shadow:-6px 8px 0 -2px var(--w); }
+    .dalam h3 { font:italic 400 calc(var(--D) * .09) 'Newsreader',serif; }
+    .logo-baca { width:52%; aspect-ratio:1; object-fit:contain; }
+    .tutup { position:absolute; top:1rem; right:1.2rem; padding:.45rem .9rem; border:1px solid #e3b45c; color:#f6e9d0; background:rgba(20,10,4,.7); font-weight:600; font-size:.8rem; }
+    @media (prefers-reduced-motion:reduce) { .buku, .daun { transition:none !important; } }
+  </style>
+  <style id="buka-lembar">
+    /* Lembar buku yang bisa dibalik satu per satu */
+    .buku { touch-action:none; cursor:grab; }
+    .halaman { overflow:hidden; }
+    .muka.depan.halaman { background:linear-gradient(90deg,#e2d2ad,#f8efd9 12%,#f6ecd3); }
+    .muka.kiri { transform:rotateY(180deg) translateZ(1px); border-radius:8px 0 0 8px; background:linear-gradient(270deg,#e2d2ad,#f8efd9 12%,#f6ecd3); box-shadow:-6px 8px 0 -2px var(--w); }
+    .isi { height:100%; display:flex; flex-direction:column; justify-content:center; justify-content:safe center; color:#2a1d10; font-size:calc(var(--D) * .037); line-height:1.5; text-shadow:none; }
+    .isi.tengah { align-items:center; text-align:center; }
+    .isi h2 { font:400 calc(var(--D) * .08)/1.15 'Newsreader',serif; margin:.4em 0; }
+    .isi h3 { font:italic 400 calc(var(--D) * .09) 'Newsreader',serif; }
+    .isi .jabatan { font:italic 400 calc(var(--D) * .05) 'Newsreader',serif; border-bottom:1px solid #b89a64; padding-bottom:.7em; }
+    .isi .kutip { font:italic 400 calc(var(--D) * .062)/1.35 'Newsreader',serif; margin-top:.8em; }
+    .isi .orn { color:#b07a2a; font-size:calc(var(--D) * .06); margin-top:.8em; }
+    .no { position:absolute; bottom:4.5%; left:0; right:0; text-align:center; font:italic 400 calc(var(--D) * .04) 'Newsreader',serif; opacity:.55; color:#2a1d10; }
+    .baca-nav { position:absolute; bottom:1.4rem; left:0; right:0; display:flex; justify-content:center; align-items:center; gap:1rem; color:#f6e9d0; font-size:.72rem; letter-spacing:.08em; text-shadow:0 2px 6px rgba(0,0,0,.85); pointer-events:none; }
+    .nav-baca { pointer-events:auto; width:40px; height:40px; border:1.5px solid #e3b45c; border-radius:50%; background:rgba(20,10,4,.7); color:#f6e9d0; font-size:1.3rem; line-height:1; }
+    .nav-baca:disabled { opacity:.35; cursor:default; }
+    .nav-baca:not(:disabled):hover { background:#e3b45c; color:#2a1d10; }
+    /* Halaman berisi teks (dari <section> di data) */
+    .isi h4 { font:400 calc(var(--D) * .066)/1.15 'Newsreader',serif; margin:0 0 .5em; padding-bottom:.45em; border-bottom:1px solid #b89a64; }
+    .isi p { margin:.5em 0; }
+    .isi ul { padding-left:1.1em; margin-top:.4em; }
+    .isi li { margin-bottom:.55em; }
+    .isi img, .isi video { display:block; width:100%; max-height:44%; object-fit:cover; border-radius:4px; box-shadow:0 6px 16px rgba(0,0,0,.3); margin:.4em 0; background:#000; }
+    .isi.isi-foto img, .isi.isi-foto video { height:34%; max-height:none; flex:0 0 auto; }
+    .isi.isi-galeri { display:grid; grid-template-columns:1fr 1fr; gap:.5em; align-content:center; align-content:safe center; }
+    .isi.isi-galeri > h4, .isi.isi-galeri > p { grid-column:1 / -1; }
+    .isi.isi-galeri img { height:auto; max-height:none; aspect-ratio:4 / 3; margin:0; }
+    .isi.isi-galeri video { grid-column:1 / -1; height:auto; max-height:none; aspect-ratio:16 / 9; margin:0; }
+    .isi .foto { font-style:italic; font-size:.9em; opacity:.75; margin:.1em 0 .4em; }
+    /* Kartu poster (4 kartu berjejer, ketuk untuk melihat semua) */
+    .poster-baris { display:flex; justify-content:center; padding:.7em 0 .5em; cursor:pointer; outline:none; }
+    .poster-baris .pk { width:23%; aspect-ratio:3 / 4; flex:0 0 auto; margin:0 -1.2%; padding:3px; background:#fff; box-shadow:0 5px 12px rgba(0,0,0,.35); transition:transform .25s ease; }
+    .poster-baris .pk:nth-child(1) { transform:rotate(-5deg); }
+    .poster-baris .pk:nth-child(2) { transform:rotate(2deg) translateY(-4px); }
+    .poster-baris .pk:nth-child(3) { transform:rotate(-2deg) translateY(-2px); }
+    .poster-baris .pk:nth-child(4) { transform:rotate(5deg); }
+    .poster-baris:hover .pk, .poster-baris:focus-visible .pk { transform:translateY(-6px) rotate(0deg); }
+    .isi .pk img { display:block; width:100%; height:100%; max-height:none; margin:0; border-radius:0; box-shadow:none; object-fit:cover; }
+    /* Sertifikat (halaman pertama PDF digambar menjadi foto) */
+    .isi .sertif { display:block; margin:.6em 0; color:#8a5a1d; font-weight:700; text-align:center; cursor:pointer; }
+    .isi .sertif img { display:block; width:100%; height:auto; max-height:calc(var(--D) * 1.02); object-fit:contain; background:none; margin:0; }
+    .isi .sertif img + span { display:none; }
+    /* Penampil semua poster */
+    .galeri-poster { position:fixed; inset:0; z-index:100000; display:flex; flex-direction:column; background:rgba(10,6,3,.95); color:#f6e9d0; }
+    .gp-atas { display:flex; justify-content:space-between; align-items:center; padding:1rem 1.4rem; border-bottom:1px solid rgba(227,180,92,.35); }
+    .gp-judul { font:italic 400 1.3rem 'Newsreader',serif; }
+    .gp-tutup, .gp-kembali { border:1.5px solid #e3b45c; border-radius:999px; background:rgba(20,10,4,.75); color:#f6e9d0; padding:.4rem 1rem; font-size:.8rem; }
+    .gp-tutup:hover, .gp-kembali:hover, .gp-nav:hover { background:#e3b45c; color:#2a1d10; }
+    .gp-grid { flex:1; overflow-y:auto; display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px; padding:16px; align-content:start; }
+    .gp-grid img { width:100%; aspect-ratio:3 / 4; object-fit:cover; background:#2a1d10; border-radius:4px; cursor:pointer; transition:transform .2s; }
+    .gp-grid img:hover { transform:scale(1.03); }
+    .gp-besar { display:none; position:absolute; inset:0; align-items:center; justify-content:center; background:rgba(10,6,3,.97); }
+    .galeri-poster.besar-aktif .gp-besar { display:flex; }
+    .gp-besar img { max-width:92vw; max-height:84vh; object-fit:contain; box-shadow:0 20px 50px rgba(0,0,0,.6); }
+    .gp-nav { position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%; border:1.5px solid #e3b45c; background:rgba(20,10,4,.75); color:#f6e9d0; font-size:1.5rem; line-height:1; }
+    .gp-sblm { left:1rem; } .gp-sdh { right:1rem; }
+    .gp-kembali { position:absolute; top:1rem; left:1rem; }
+  </style>
+</head>
+<body>
+  <div class="langit" aria-hidden="true"></div>
+  <div class="blueprint" aria-hidden="true"></div>
+  <p class="kredit-langit">Sky photo: Dmitry Makeev, CC BY-SA, Wikimedia Commons</p>
+  <header>
+    <a class="kembali" href="tema-blueprint.html?kembali#tree">&larr; Back</a>
+    <h1>Organization</h1>
+    <nav class="tahun" id="tahun" aria-label="Jump to year"><i></i></nav>
+  </header>
+
+  <div class="panggung" id="panggung"><div class="rak" id="rak"></div></div>
+
+  <section class="keterangan" id="keterangan" aria-live="polite">
+    <div class="baris"><span class="k-tahun"></span></div>
+    <div class="baris"><h2 class="k-nama"></h2></div>
+    <div class="baris"><p class="k-peran"></p></div>
+    <div class="baris"><ul class="k-butir"></ul></div>
+  </section>
+
+  <div class="kendali">
+    <button type="button" id="mundur" aria-label="Previous">&larr;</button>
+    <span id="hitung"></span>
+    <button type="button" id="maju" aria-label="Next">&rarr;</button>
+  </div>
+
+  <!-- DATA ORGANISASI (urut dari yang paling lama).
+       SALIN blok <article> untuk menambah. Foto sampul (opsional): data-foto="images/nama-file.jpg" -->
+  <div id="sumber" hidden>
+    <article data-sampul="images/B%20Gsmart.jpeg" data-belakang="images/back%20gsmart.jpeg" data-foto="images/Gsmart.png" data-asli data-singkat="G-Smart Magazine" data-huruf="GS" data-warna="#d9a441" data-aksen="#8c3b22" data-teks="#1c1a17">
+      <small>2019 — 2022</small><h2>G-Smart School Magazine</h2><h3>Photographer / Journalist</h3>
+      <ul><li>Supported magazine production about 4 times per year through photography and documentation.</li><li>Assisted in poster distribution and promotion reaching 100+ students.</li></ul>
+    </article>
+    <article data-sampul="images/B%20KMFT.jpeg" data-belakang="images/back%20kmft.jpeg" data-foto="images/BEM%20KMFT.png" data-putih data-singkat="BEM KMFT" data-huruf="FT" data-warna="#b7462f" data-aksen="#1f46c7" data-teks="#fbf3e6">
+      <small>2022 — 2023</small><h2>Student Executive Board of Faculty of Engineering (BEM KMFT)</h2><h3>Department of Religious Affairs</h3>
+      <ul><li>Supported planning and execution of 1 annual university-level event.</li><li>Participated in community charity activities coordinating 20+ participants.</li></ul>
+      <!-- Halaman buku: tiap <section> = satu halaman. Foto: tambahkan <img src="images/nama.jpg" alt=""><p class="foto">Keterangan</p> di dalam <section>. -->
+      <section>
+        <h4>About the Department</h4>
+        <p class="masa">Department of Religious Affairs</p>
+        <p>In a faculty where days are filled with calculations and laboratory work, the Department of Religious Affairs keeps spiritual life close to student life. It nurtures Islamic values and character so that technical knowledge grows alongside faith and good manners.</p>
+        <ul>
+          <li>Spiritual guidance and campus da'wah that balance academics with devotion.</li>
+          <li>A campus culture that is religious, respectful, and welcoming.</li>
+          <li>Programs of worship and sharing, from iftar and sahur gatherings to community outreach.</li>
+        </ul>
+      </section>
+      <section>
+        <h4>Tabligh Akbar</h4>
+        <p class="masa">Annual event · Public Relations</p>
+        <p>Tabligh Akbar is the department's annual public gathering, held at the UMY campus mosque and open to all UMY students and the surrounding community. As a staff member in public relations, I took care of the groundwork that made the day possible.</p>
+        <ul>
+          <li>Coordinated the use of the venue with the campus.</li>
+          <li>Searched for suitable speakers and invited them to the program.</li>
+        </ul>
+        <p>Many students attended, together with several local residents, and snacks were served to keep everyone comfortable throughout the event.</p>
+      </section>
+      <section>
+        <h4>Moments: Tabligh Akbar</h4>
+        <img src="images/Tablight1.jpeg" alt="Tabligh Akbar at the UMY campus mosque">
+        <p class="foto">Tabligh Akbar at the UMY campus mosque.</p>
+        <img src="images/Tablight2.jpeg" alt="Coordination meeting for the Tabligh Akbar event">
+        <p class="foto">A coordination meeting while preparing the event.</p>
+      </section>
+      <section>
+        <h4>Friday Wisdom Posters</h4>
+        <p class="masa">Weekly · Faculty bulletin board</p>
+        <p>Every Friday, a new poster appeared on the faculty bulletin board: a piece of general knowledge, or a collection of Arabic wise words, proverbs, and expressions.</p>
+        <p>Short and easy to read between classes, the posters offered a moment of reflection and a gentle way to pick up a little Arabic. I took part in this weekly program.</p>
+        <div class="poster-set" data-judul="Friday Wisdom Posters">
+          <a href="images/WhatsApp Image 2026-12-13 at 18.43.26.jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.43.26 (1).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.43.26 (2).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.43.26 (3).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.43.26 (4).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.43.26 (5).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.43.26 (6).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.43.26 (7).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.43.26 (8).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.43.26 (9).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.43.26 (10).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.43.26 (11).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.43.27.jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.43.28.jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.43.28 (1).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.43.28 (2).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.43.29.jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.43.29 (1).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.43.29 (2).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.37.jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.37 (1).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.37 (2).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.37 (3).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.37 (4).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44.jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (1).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (2).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (3).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (4).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (5).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (6).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (7).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (8).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (9).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (10).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (11).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (12).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (13).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (14).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (15).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (16).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (17).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (18).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (19).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (20).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (21).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (22).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (23).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (24).jpeg"></a>
+          <a href="images/WhatsApp Image 2026-12-13 at 18.47.44 (25).jpeg"></a>
+        </div>
+      </section>
+      <section>
+        <h4>Orphanage Visit</h4>
+        <p class="masa">Social activity · Panti Asuhan Mustika Tama</p>
+        <p>To bring joy to the children of Panti Asuhan Yatim Piatu Dhuafa Mustika Tama, we first raised funds online and offline, then organized a visit.</p>
+        <ul>
+          <li>Coordinated other divisions to join, bringing groceries (sembako) and program hosts to the orphanage.</li>
+          <li>Hosts and members spent time with the children and the caretakers.</li>
+          <li>Organized games so every child could take part; everyone received snacks and small gifts.</li>
+        </ul>
+      </section>
+      <section>
+        <h4>Moments: Orphanage Visit</h4>
+        <img src="images/Panti1.jpeg" alt="Visit to Panti Asuhan Yatim Piatu Dhuafa Mustika Tama">
+        <p class="foto">Visit to Panti Asuhan Mustika Tama.</p>
+        <video src="images/Panti2.jpeg.mp4#t=0.1" controls muted playsinline preload="metadata"></video>
+        <p class="foto">A moment from the visit.</p>
+      </section>
+      <section>
+        <h4>Ramadan Takjil Sharing</h4>
+        <p class="masa">Ramadan · Wirogunan, Yogyakarta</p>
+        <p>During Ramadan, we shared takjil for breaking the fast with people who work hard on the streets of Wirogunan: becak drivers, street sweepers, security guards, and other small-business workers, as well as some passing road users.</p>
+        <ul>
+          <li>Beforehand, I researched suitable locations and takjil prices that matched the donation budget, making sure the food was also good enough for breaking the fast.</li>
+          <li>Coordinated with other divisions to divide the areas, so the takjil spread evenly instead of piling up in one place.</li>
+        </ul>
+      </section>
+      <section>
+        <h4>Condolence Visit</h4>
+        <p class="masa">Community care</p>
+        <p>Religious Affairs is also about being present in hard moments. When a friend was in mourning, we visited their boarding house or home, brought a gift package (bingkisan), and held a yasinan prayer together to offer comfort.</p>
+        <img src="images/Kunjungan.jpeg" alt="Condolence visit">
+        <p class="foto">A visit with a gift package and a yasinan prayer.</p>
+      </section>
+      <section>
+        <h4>Together with BEM KMFT</h4>
+        <p class="masa">Activities with all members</p>
+        <p>Beyond my own department, I joined other activities together with all members of BEM KMFT, working side by side across divisions.</p>
+        <img src="images/Other1.jpeg" alt="BEM KMFT activity">
+        <img src="images/Other2.jpeg" alt="BEM KMFT activity">
+        <img src="images/Other3.jpeg" alt="BEM KMFT activity">
+        <img src="images/Other4.jpeg" alt="BEM KMFT activity">
+        <p class="foto">Moments with fellow BEM KMFT members.</p>
+      </section>
+      <section>
+        <h4>What I Learned</h4>
+        <p>Behind every event were many small details: booking a venue, finding speakers, planning within a budget, and dividing roles among divisions. Handling them taught me teamwork, careful planning, and clear communication.</p>
+        <p>These are the same habits I bring to engineering work, where good coordination keeps a project safe, on schedule, and well organized.</p>
+      </section>
+      <section>
+        <h4>Certificate</h4>
+        <a class="sertif" href="images/sertif bem.pdf" target="_blank" rel="noopener" data-pdf="images/sertif bem.pdf"><span>Open certificate (PDF)</span></a>
+        <p class="foto">Tap the certificate to open the full PDF.</p>
+      </section>
+    </article>
+    <article data-sampul="images/B%20IKAPDH.jpeg" data-belakang="images/back%20ika.jpeg" data-foto="images/IKAPDH.png" data-singkat="IKAPDH · HRD" data-huruf="HR" data-warna="#2a2723" data-aksen="#4f8a8b" data-teks="#f1e9d8">
+      <small>2023 — 2024</small><h2>Darel Hikmah Islamic Boarding School Alumni Association (IKAPDH)</h2><h3>Human Resource Development Committee</h3>
+      <ul><li>Assisted in organizing 5+ committee activities and internal coordination sessions.</li><li>Strengthened leadership, teamwork, interpersonal communication, and organizational management.</li></ul>
+      <!-- Halaman buku IKAPDH. Foto: tambahkan <img src="images/nama.jpg" alt=""><p class="foto">Keterangan</p> di dalam <section> yang sesuai. -->
+      <section>
+        <h4>IKAPDH Yogyakarta Chapter</h4>
+        <p class="masa">Human Resource Development Committee · 2023 – 2024</p>
+        <p>IKAPDH Yogyakarta Chapter brings together alumni of Pondok Pesantren Darel Hikmah who are pursuing higher education at different universities in Yogyakarta. With members spread across many campuses, the organization is an anchor that keeps kinship strong and leadership continuous.</p>
+        <p>As part of the Human Resource Development Committee, I focused on member engagement and program coordination.</p>
+        <ul>
+          <li>Bonding initiatives, social and religious events, and upgrading trips.</li>
+          <li>Communication flows inside the organization and with external partners.</li>
+        </ul>
+      </section>
+      <section>
+        <h4>Public Relations &amp; Outreach</h4>
+        <p class="masa">External coordination · Member communication</p>
+        <p>Alongside internal member development, I took on public relations: a bridge between the committee, members on different campuses, and outside venues or partners.</p>
+        <p>For outward-facing activities such as the orphanage visit and the upgrading trips, this meant coordinating early on schedules, venue readiness, and on-site logistics.</p>
+        <p>Inside the organization, clear outreach kept members from different universities informed and involved.</p>
+      </section>
+      <section>
+        <h4>Committee Upgrading</h4>
+        <p class="masa">Team bonding · Capacity building</p>
+        <p>We held an upgrading trip across several locations to recharge and strengthen cohesion among committee members outside formal meetings. New surroundings made it easier to break down barriers between batches and universities.</p>
+        <ul>
+          <li>Shared travel and open discussions helped us understand each other's working styles.</li>
+          <li>We aligned on common goals and built trust.</li>
+          <li>That trust carried straight into smoother teamwork for the rest of the term.</li>
+        </ul>
+      </section>
+      <section>
+        <h4>Visit to PYI Wirobrajan Orphanage</h4>
+        <p class="masa">Community outreach · Yogyakarta</p>
+        <p>We made a social visit to the PYI Wirobrajan Orphanage to meet the children and spend meaningful time together. It began with a warm icebreaking session so the children felt comfortable and welcome.</p>
+        <ul>
+          <li>A collaborative study session led by members majoring in education, so learning felt engaging and approachable.</li>
+          <li>Interactive group games.</li>
+          <li>Distribution of donations to close the day.</li>
+        </ul>
+      </section>
+      <section>
+        <h4>Isra Mikraj &amp; New Committee Inauguration</h4>
+        <p class="masa">Religious event · Inauguration</p>
+        <p>We held an Isra Mikraj commemoration together with the inauguration of the incoming committee members. Joining the two moments let spiritual reflection become the foundation of the new leadership term.</p>
+        <p>The event marked a formal change of roles, and it also brought members together around shared values and a renewed commitment to stay active despite busy university schedules.</p>
+      </section>
+      <section>
+        <h4>Weekly Silaturahmi</h4>
+        <p class="masa">Weekly gathering · Cross-campus connection</p>
+        <p>Members studied at different universities across Yogyakarta, so staying connected needed a regular place to meet. We kept a weekly silaturahmi gathering open to every member.</p>
+        <ul>
+          <li>Casual peer sharing about campus life, living away from home, and organizational updates.</li>
+          <li>A communal meal to close each session.</li>
+          <li>Consistency was the strength: showing up week after week kept friendships across campuses strong.</li>
+        </ul>
+      </section>
+      <section>
+        <h4>Inauguration &amp; Handover (Sertijab)</h4>
+        <p class="masa">Leadership transition · Organizational continuity</p>
+        <p>Near the end of the term, I helped prepare the inauguration and handover ceremony (sertijab) for the incoming committee. The aim was a transfer of responsibilities that was smooth, clear, and on schedule.</p>
+        <p>A structured handover let the momentum, lessons, and sense of belonging built during the term pass cleanly to the next generation of leaders.</p>
+      </section>
+      <section>
+        <h4>What I Learned</h4>
+        <p>In an alumni organization whose members are spread across many campuses, people stay together through steady effort: regular meetings, clear communication, and events that give everyone a reason to take part.</p>
+        <p>Coordinating schedules, venues, and logistics, then handing the work over properly, taught me to plan ahead, communicate clearly, and keep a team connected. These are the same habits I bring to engineering projects.</p>
+      </section>
+    </article>
+    <article data-sampul="images/B%20KM%20UMY.jpeg" data-belakang="images/back%20km.jpeg" data-foto="images/BEM%20UMY.png" data-bulat="178% 119%" data-tanpa-logo data-singkat="BEM KM UMY" data-huruf="UMY" data-warna="#1f46c7" data-aksen="#d94f30" data-teks="#f4efe2">
+      <small>2024 — 2025</small><h2>Student Executive Board of UMY (BEM KM UMY)</h2><h3>Strategic Studies &amp; Advocacy Division (Kastrad)</h3>
+      <ul><li>Participated in 10+ focus group discussions on current national and international topics.</li><li>Developed research, critical-thinking, communication, and teamwork capabilities.</li></ul>
+      <section>
+        <h4>About Kastrad</h4>
+        <p class="masa">Strategic Studies &amp; Advocacy</p>
+        <p>Kastrad (Kajian Strategis dan Advokasi) is where BEM KM UMY examines the issues that matter, on campus and in society, before the organization speaks about them.</p>
+        <ul>
+          <li>Follow and study strategic issues critically, based on facts and data.</li>
+          <li>Turn discussions into a clear stance and practical recommendations.</li>
+          <li>Advocate for students and the public on policies that directly affect them.</li>
+        </ul>
+      </section>
+      <section>
+        <h4>Moments: Kastrad</h4>
+        <img src="images/intro1.jpeg" alt="Kastrad activity" style="object-fit:contain; background:none; box-shadow:none">
+        <img src="images/intro2.jpeg" alt="Kastrad activity" style="object-fit:contain; background:none; box-shadow:none">
+        <p class="foto">Moments with Kastrad BEM KM UMY.</p>
+      </section>
+      <section>
+        <h4>Corruption Issue Study</h4>
+        <p class="masa">Research · Written study</p>
+        <p>Corruption affects public trust and public services, so we studied the cases that came to light during President Joko Widodo's administration.</p>
+        <p>We gathered facts from media and news reports, compared how sources described each case, and separated verified information from opinion.</p>
+        <p>The findings became a written study, so the issue could be discussed with evidence.</p>
+      </section>
+      <section>
+        <h4>Study Result</h4>
+        <a class="sertif" href="https://www.instagram.com/p/C4sTvFyv3Sg/" target="_blank" rel="noopener"><img src="images/corrupt.png" alt="Result of the corruption issue study" onerror="this.remove()"><span>See the result on Instagram &#8599;</span></a>
+        <p class="foto">Tap the picture to open it on Instagram.</p>
+      </section>
+      <section>
+        <h4>International Women's Day</h4>
+        <p class="masa">Focus group discussion</p>
+        <p>To mark International Women's Day, we held a focus group discussion on what women were facing at that time, both in society and on campus.</p>
+        <ul>
+          <li>Sexual harassment: the forms it takes and how it affects a student's sense of safety.</li>
+          <li>Gender equality: the gaps and challenges that still remain.</li>
+        </ul>
+        <p>The forum gave members room to share views and examine the issue together.</p>
+      </section>
+      <section>
+        <h4>Moments: Women's Day</h4>
+        <img src="images/women1.jpeg" alt="International Women's Day discussion" style="max-height:72%; object-fit:contain; background:none; box-shadow:none">
+        <p class="foto">International Women's Day.</p>
+      </section>
+      <section>
+        <h4>A Safe Campus</h4>
+        <p class="masa">Advocacy</p>
+        <p>Discussion alone is not enough, so we also spoke up for a safe space within the campus.</p>
+        <p>A safe campus is one where every student can study, join activities, and voice concerns without fear of harassment or intimidation.</p>
+        <p>It starts with awareness: recognizing harassment, not treating it as normal, and supporting those who speak about it.</p>
+      </section>
+      <section>
+        <h4>Moments: A Safe Campus</h4>
+        <img src="images/safe.jpeg" alt="Voicing a safe campus" style="max-height:72%; object-fit:contain; background:none; box-shadow:none">
+        <p class="foto">Speaking up for a safe campus.</p>
+      </section>
+      <section>
+        <h4>Learning to Demonstrate</h4>
+        <p class="masa">Training &amp; simulation</p>
+        <p>Students often carry their aspirations to the streets, so we learned how a demonstration should ideally be carried out, then practised it through a simulation.</p>
+        <p>The exercise showed that voicing criticism is not only about being loud. It needs a solid study behind it, a clear message, shared roles, and discipline, so the aspiration is heard and the action stays peaceful.</p>
+      </section>
+      <section>
+        <h4>Moments: Demonstration</h4>
+        <img src="images/demo.jpeg" alt="Demonstration training and simulation" style="object-fit:contain; background:none; box-shadow:none">
+        <img src="images/demo1.jpeg" alt="Demonstration training and simulation" style="object-fit:contain; background:none; box-shadow:none">
+        <img src="images/demo2.jpeg" alt="Demonstration training and simulation" style="object-fit:contain; background:none; box-shadow:none">
+        <img src="images/demo4.jpeg" alt="Demonstration training and simulation" style="object-fit:contain; background:none; box-shadow:none">
+        <p class="foto">Learning and practising how to demonstrate.</p>
+      </section>
+      <section>
+        <h4>Aksi Kamisan</h4>
+        <p class="masa">Peaceful protest · Every Thursday</p>
+        <p>I took part in Aksi Kamisan, a peaceful protest held regularly on Thursdays by victims of human rights violations, their families, activists, and students.</p>
+        <p>It calls for justice and for unresolved human rights cases in Indonesia to be settled.</p>
+        <p>Its strength lies in consistency: coming back week after week so that these cases are not forgotten.</p>
+      </section>
+      <section>
+        <h4>Moments: Aksi Kamisan</h4>
+        <img src="images/kamis1.jpeg" alt="Aksi Kamisan" style="object-fit:contain; background:none; box-shadow:none">
+        <img src="images/kamis2.jpeg" alt="Aksi Kamisan" style="object-fit:contain; background:none; box-shadow:none">
+        <video src="images/kamis3.jpeg.mp4#t=0.1" controls muted playsinline preload="metadata" style="aspect-ratio:auto; height:calc(var(--D) * .64); object-fit:contain; background:none; box-shadow:none"></video>
+        <p class="foto">Moments from Aksi Kamisan.</p>
+      </section>
+      <section>
+        <h4>Inter-Ministry Discussions</h4>
+        <p class="masa">Within BEM KM UMY</p>
+        <p>Many issues do not belong to a single field. Beyond our own work, we held discussions with other ministries in BEM KM UMY.</p>
+        <p>Each brought its own point of view, which helped us see an issue from more sides, test our arguments, and understand how the ministries could support one another.</p>
+      </section>
+      <section>
+        <h4>Moments: Inter-Ministry</h4>
+        <img src="images/interministry.jpeg" alt="Inter-ministry discussion" style="max-height:72%; object-fit:contain; background:none; box-shadow:none">
+        <p class="foto">Discussion between ministries.</p>
+      </section>
+      <section>
+        <h4>What I Learned</h4>
+        <p>Kastrad taught me to check facts before forming an opinion, to build arguments in a structured way, and to listen to views different from my own.</p>
+        <p>It also made me more aware of what happens around me, and that a student's knowledge should be useful to others.</p>
+        <p>I carry the same habit into engineering: look at the data first, find the root of the problem, then decide.</p>
+      </section>
+      <section>
+        <h4>Other Moments</h4>
+        <img src="images/lainn1.jpeg" alt="BEM KM UMY activity" style="object-fit:contain; background:none; box-shadow:none">
+        <img src="images/lainn2.jpeg" alt="BEM KM UMY activity" style="object-fit:contain; background:none; box-shadow:none">
+        <video src="images/lainn3.jpeg.mp4#t=0.1" controls muted playsinline preload="metadata" style="aspect-ratio:auto; height:calc(var(--D) * .64); object-fit:contain; background:none; box-shadow:none"></video>
+        <p class="foto">Other moments from my time at BEM KM UMY.</p>
+      </section>
+      <section>
+        <a class="sertif" href="images/Surat%20Keterangan%20Aktif%20Pengurus%20Kementerian%20Kastrad%20BEM%20KM%20UMY%202023-2024_page-0001.jpg" target="_blank" rel="noopener"><img src="images/Surat%20Keterangan%20Aktif%20Pengurus%20Kementerian%20Kastrad%20BEM%20KM%20UMY%202023-2024_page-0001.jpg" alt="Letter of active membership, page 1" style="max-height:calc(var(--D) * 1.2)"></a>
+      </section>
+      <section>
+        <a class="sertif" href="images/Surat%20Keterangan%20Aktif%20Pengurus%20Kementerian%20Kastrad%20BEM%20KM%20UMY%202023-2024_page-0002.jpg" target="_blank" rel="noopener"><img src="images/Surat%20Keterangan%20Aktif%20Pengurus%20Kementerian%20Kastrad%20BEM%20KM%20UMY%202023-2024_page-0002.jpg" alt="Letter of active membership, page 2" style="max-height:calc(var(--D) * 1.2)"></a>
+      </section>
+    </article>
+  </div>
+
+  <script>
+    (function () {
+      const $ = id => document.getElementById(id);
+      const data = [...document.querySelectorAll('#sumber article')].map(a => ({
+        ...a.dataset,
+        tahun: a.querySelector('small').textContent.trim(),
+        nama: a.querySelector('h2').textContent.trim(),
+        peran: a.querySelector('h3').textContent.trim(),
+        butir: [...a.querySelectorAll(':scope > ul > li')].map(l => l.textContent.trim()),
+        // Halaman buku tambahan (opsional): setiap <section> di dalam <article> menjadi satu halaman
+        bagian: [...a.querySelectorAll(':scope > section')].map(s => ({ judul: (s.querySelector('h4') || {}).textContent || '', isi: [...s.children].filter(n => n.tagName !== 'H4') }))
+      }));
+      const N = data.length;
+      if (!N) return;
+      const mod = v => ((v % N) + N) % N;
+      const awalTahun = d => d.tahun.slice(0, 4);
+
+      // Rak: jumlah kaset kelipatan N sehingga bisa berputar tanpa ujung
+      const K = N * Math.ceil(25 / N);
+      let pos = 0, tuju = 0, tampil = null, W = 0, S = 70, D = 250, mx = 0;
+      const kaset = [];
+      // Ambil warna dasar (paling banyak) dan warna aksen (paling cerah) dari gambar cover
+      function warnaCover(img) {
+        try {
+          const c = document.createElement('canvas'); c.width = 48; c.height = 64;
+          const x = c.getContext('2d'); x.drawImage(img, 0, 0, 48, 64);
+          const d = x.getImageData(0, 0, 48, 64).data, m = new Map();
+          for (let i = 0; i < d.length; i += 4) {
+            const k = (d[i] >> 5) + ',' + (d[i + 1] >> 5) + ',' + (d[i + 2] >> 5);
+            const b = m.get(k) || [0, 0, 0, 0];
+            b[0] += d[i]; b[1] += d[i + 1]; b[2] += d[i + 2]; b[3]++; m.set(k, b);
+          }
+          const list = [...m.values()].map(b => ({ c: [b[0] / b[3], b[1] / b[3], b[2] / b[3]], n: b[3] }));
+          const terang = v => (.299 * v[0] + .587 * v[1] + .114 * v[2]) / 255;
+          // Dasar: warna terbanyak yang bukan putih/krem polos
+          const urut = [...list].sort((p, q) => q.n - p.n);
+          let dasar = (urut.find(o => terang(o.c) < .75) || urut[0]).c;
+          const L = terang(dasar);
+          if (L > .32) dasar = dasar.map(v => v * .32 / L);
+          const nilai = o => (Math.max(...o.c) - Math.min(...o.c)) * terang(o.c) * Math.sqrt(o.n);
+          let aksen = list.sort((p, q) => nilai(q) - nilai(p))[0].c;
+          if (terang(aksen) < .55) aksen = aksen.map(v => v + (255 - v) * .45);
+          const rgb = v => `rgb(${v.map(Math.round).join(',')})`;
+          return { dasar: rgb(dasar), aksen: rgb(aksen) };
+        } catch (e) { return null; }
+      }
+      // data-bulat = ukuran latar (lebar tinggi) agar lingkaran logo pas penuh
+      function buatLogo(d) {
+        if (!d.bulat) return Object.assign(document.createElement('img'), { src: d.foto, alt: '', draggable: false, className: d.putih !== undefined ? 'putih' : d.asli !== undefined ? 'asli' : '' });
+        const s = document.createElement('span');
+        s.className = 'bulat';
+        s.style.backgroundImage = `url("${d.foto}")`;
+        s.style.backgroundSize = d.bulat;
+        return s;
+      }
+      // Sampul dimuat SEKALI per buku (bukan per salinan kaset di rak) supaya hemat memori dan cepat.
+      // data-belakang (berkas "back ..."): jika ternyata satu lembar lebar (belakang | punggung | depan) dipakai sebagai sampul penuh;
+      // jika satu halaman tegak, dipakai khusus untuk sisi belakang buku (depan dan punggung tetap dari data-sampul).
+      const muat = src => new Promise(ok => {
+        const g = new Image();
+        g.onload = () => ok(g);
+        g.onerror = () => { console.warn('Gambar sampul tidak ditemukan:', src); ok(null); };
+        g.src = src;
+      });
+      const infoCover = d => d._cover || (d._cover = (async () => {
+        let sampul = d.sampul || '', belakang = d.belakang || '';
+        if (belakang) {
+          const b = await muat(belakang);
+          if (!b) belakang = '';
+          else if (b.naturalWidth / b.naturalHeight > 1.15) { sampul = belakang; belakang = ''; }
+        }
+        if (!sampul) return null;
+        const g = await muat(sampul);
+        if (!g) return null;
+        const r = g.naturalWidth / g.naturalHeight, jaket = r > 1.15;
+        d.sampul = sampul; // dipakai juga oleh halaman buku saat dibuka
+        return { sampul, belakang, jaket, muka: jaket ? Math.min(r * 7 / 16, .95) : r, warna: jaket ? null : warnaCover(g) };
+      })());
+      for (let j = 0; j < K; j++) {
+        const d = data[mod(j)];
+        const el = document.createElement('div');
+        el.className = 'kaset';
+        el.style.cssText = `--w:${d.warna};--a:${d.aksen};--t:${d.teks}`;
+        el.innerHTML = '<div class="sisi punggung"><span></span><b></b><small></small></div><div class="sisi sampul"><div class="kepala"><span>VHS</span><span class="th"></span></div><div class="gambar"><em></em></div><div><strong></strong><p class="peran"></p></div></div><div class="sisi belakang"></div><div class="sisi atas-kaset"></div>';
+        el.querySelector('b').textContent = d.singkat;
+        el.querySelector('small').textContent = awalTahun(d);
+        el.querySelector('.th').textContent = d.tahun;
+        el.querySelector('strong').textContent = d.singkat;
+        el.querySelector('.peran').textContent = d.peran;
+        if (d.foto) { const im = document.createElement('img'); im.src = d.foto; im.alt = ''; im.draggable = false; el.querySelector('.gambar').classList.add('logo'); el.querySelector('.gambar').appendChild(im); el.querySelector('.punggung span').replaceWith(buatLogo(d)); }
+        else el.querySelector('em').textContent = d.huruf;
+        $('rak').appendChild(el);
+        kaset.push({ el, v: 0, angkat: 0, hover: false, muka: 0 });
+        infoCover(d).then(c => {
+          if (!c) return;
+          kaset[j].muka = c.muka;
+          if (c.warna) { el.style.setProperty('--w', c.warna.dasar); el.style.setProperty('--a', c.warna.aksen); el.style.setProperty('--t', '#f7f1e1'); }
+          el.style.setProperty('--gbr', `url("${c.sampul}")`);
+          if (c.belakang) { el.style.setProperty('--blk', `url("${c.belakang}")`); el.querySelector('.belakang').classList.add('foto-belakang'); }
+          el.querySelector('.sampul').classList.add('penuh');
+          // Sampul lembar penuh (jaket) sudah memuat logo, judul, dan tahun pada desainnya: tidak perlu ditimpa lagi
+          if (!c.jaket) {
+            const tanda = document.createElement('div');
+            tanda.className = 'tanda';
+            if (d.foto) tanda.appendChild(buatLogo(d));
+            [['b', d.singkat], ['span', d.peran], ['small', d.tahun]].forEach(([tag, teks]) => tanda.appendChild(Object.assign(document.createElement(tag), { textContent: teks })));
+            el.querySelector('.sampul').appendChild(tanda);
+          }
+          if (c.jaket) el.querySelectorAll('.sampul, .punggung, .belakang').forEach(s => s.classList.add('jaket'));
+          ukurKaset(kaset[j]);
+        });
+        el.addEventListener('pointerenter', () => { kaset[j].hover = true; });
+        el.addEventListener('pointerleave', () => { kaset[j].hover = false; });
+      }
+
+      let H = 400, ruangD = 0;
+      function ukurKaset(k) { if (k.muka) k.el.style.setProperty('--D', Math.round(H * k.muka) + 'px'); }
+
+      function ukur() {
+        const mobil = innerWidth < 720;
+        H = Math.round(Math.max(200, Math.min(430, innerHeight * (mobil ? .38 : .5), mobil ? innerWidth * .95 : 430)));
+        kaset.forEach(ukurKaset);
+        D = Math.round(H * .62); S = Math.round(H * .17); W = innerWidth;
+        const r = document.documentElement.style;
+        r.setProperty('--H', H + 'px'); r.setProperty('--D', D + 'px'); r.setProperty('--S', S + 'px');
+      }
+
+      // Tombol tahun
+      const tahun = [...new Set(data.map(awalTahun))];
+      const tombolTahun = tahun.map(t => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = t;
+        b.addEventListener('click', () => {
+          const i = data.findIndex(d => awalTahun(d) === t);
+          const sekarang = Math.round(tuju);
+          let beda = mod(i - sekarang);
+          if (beda > N / 2) beda -= N;
+          tuju = sekarang + beda;
+        });
+        $('tahun').appendChild(b);
+        return b;
+      });
+
+      function perbaruiKeterangan(i) {
+        const d = data[i], k = $('keterangan');
+        k.classList.add('ganti');
+        k.querySelector('.k-tahun').textContent = d.tahun;
+        k.querySelector('.k-nama').textContent = d.nama;
+        k.querySelector('.k-peran').textContent = d.peran;
+        k.querySelector('.k-butir').replaceChildren(...d.butir.map(t => Object.assign(document.createElement('li'), { textContent: t })));
+        void k.offsetWidth;
+        k.classList.remove('ganti');
+        const t = tahun.indexOf(awalTahun(d));
+        tombolTahun.forEach((b, n) => b.classList.toggle('on', n === t));
+        $('tahun').querySelector('i').style.transform = `translateX(${tombolTahun[t].offsetLeft}px)`;
+        $('hitung').textContent = (i + 1) + ' / ' + N;
+      }
+
+      function gambar() {
+        pos += (tuju - pos) * .11;
+        if (Math.abs(tuju - pos) < .001) pos = tuju;
+        // jarak di sekitar kaset terbuka mengikuti lebar sampulnya
+        const terbuka = kaset[((Math.round(tuju) % K) + K) % K].muka;
+        ruangD += ((terbuka ? H * terbuka : D) - ruangD) * .15;
+        const jarak = S + 6, ruang = (ruangD - S) / 2 + 34;
+        kaset.forEach((k, j) => {
+          const v = k.v = j + K * Math.round((pos - j) / K);
+          const r = v - pos, a = Math.abs(r);
+          let o = Math.max(0, 1 - a); o = o * o * (3 - 2 * o); // seberapa terbuka
+          const x = r * jarak + Math.sign(r) * Math.min(a, 1) * ruang;
+          k.angkat += ((k.hover && o < .3 ? 1 : 0) - k.angkat) * .18;
+          const luar = Math.abs(x) > W / 2 + 200;
+          k.el.style.visibility = luar ? 'hidden' : '';
+          if (luar) return;
+          k.el.style.transform = `translate3d(${x}px, ${-18 * o - 22 * k.angkat}px, ${150 * o}px) rotateZ(${-4.5 * o}deg) rotateY(${-90 * o + mx * 9 * o}deg)`;
+          k.el.style.setProperty('--gelap', (.12 * (1 - o)).toFixed(2));
+        });
+        const i = mod(Math.round(tuju));
+        if (i !== tampil) { tampil = i; perbaruiKeterangan(i); }
+        requestAnimationFrame(gambar);
+      }
+
+      // Buka buku: buku yang ditekan membesar, sampulnya terbuka, yang lain disembunyikan
+      let dibaca = null;
+      const buat = (tag, cls, teks) => { const e = document.createElement(tag); if (cls) e.className = cls; if (teks) e.textContent = teks; return e; };
+      function bukaBuku(v) {
+        if (dibaca) return;
+        const j = ((v % K) + K) % K, d = data[mod(v)], asal = kaset[j].el;
+        // Lembar penuh = belakang | punggung | depan dengan lebar 7 : 2 : 7, jadi sampul depan = 7/16 lebar gambar (muka = lebar sampul / tinggi)
+        const m = kaset[j].muka || .68;
+        const h = Math.round(Math.min(innerHeight * .76, innerWidth * .46 / m, 680)), w = Math.round(h * m);
+        const layar = buat('div', 'baca'), buku = buat('div', 'buku'), kanan = buat('div', 'halaman kanan'), sampul = buat('div', 'daun');
+        buku.style.cssText = `width:${w}px;height:${h}px;--D:${w}px;--w:${asal.style.getPropertyValue('--w')};--t:${asal.style.getPropertyValue('--t')}`;
+        const depan = buat('div', 'muka depan'), dalam = buat('div', 'muka dalam halaman');
+        depan.style.background = `url("${d.sampul}") ${asal.querySelector('.sampul').classList.contains('jaket') ? 'right center / auto 100%' : 'center / cover'} no-repeat var(--w)`;
+        const tanda = asal.querySelector('.tanda');
+        if (!asal.querySelector('.sampul').classList.contains('jaket')) { // sampul jaket sudah memuat judulnya sendiri
+          if (tanda) depan.appendChild(tanda.cloneNode(true)); else depan.appendChild(buat('div', 'tanda', d.singkat));
+        }
+        const logo = buatLogo(d); logo.classList.add('logo-baca');
+        dalam.append(logo, buat('h3', '', d.singkat), buat('p', 'masa', d.tahun));
+        // Isi buku: halaman judul, satu halaman per butir, lalu halaman penutup. Setiap lembar punya depan (kanan) dan belakang (kiri).
+        const sebagian = (cls, ...anak) => { const e = buat('div', 'isi ' + cls); e.append(...anak); return e; };
+        const faces = [() => sebagian('', buat('p', 'masa', d.tahun), buat('h2', '', d.nama), buat('p', 'jabatan', d.peran), buat('p', 'orn', '\u25C6'))];
+        if (d.bagian.length) d.bagian.forEach(b => faces.push(() => { const e = sebagian('isi-teks'); if (b.judul) e.append(buat('h4', '', b.judul)); b.isi.forEach(n => e.append(n.classList && n.classList.contains('poster-set') ? buatPoster(n) : n.cloneNode(true))); if (b.isi.filter(n => /^(IMG|VIDEO)$/.test(n.tagName)).length > 2) e.classList.add('isi-galeri'); else if (b.isi.filter(n => /^(IMG|VIDEO)$/.test(n.tagName)).length > 1) e.classList.add('isi-foto'); return e; }));
+        else d.butir.forEach((t, i) => faces.push(() => sebagian('tengah', buat('p', 'masa', 'No. ' + String(i + 1).padStart(2, '0')), buat('p', 'kutip', t))));
+        if (faces.length % 2) faces.push(() => { if (d.tanpaLogo !== undefined) return sebagian('tengah', buat('p', 'orn', '\u25C6')); const lg = buatLogo(d); lg.classList.add('logo-baca'); return sebagian('tengah', lg, buat('h3', '', d.singkat), buat('p', 'masa', d.tahun)); });
+        const S = faces.length / 2, T = S + 1; // T = jumlah lembar termasuk sampul
+        let nomorHal = 0;
+        const hal = (isi, kiri) => { const m = buat('div', 'muka halaman ' + (kiri ? 'kiri' : 'depan')); m.append(isi, buat('span', 'no', String(++nomorHal))); return m; };
+        const lembar = [sampul];
+        for (let s = 0; s < S; s++) {
+          const daun = buat('div', 'daun');
+          daun.append(hal(faces[2 * s](), false), hal(faces[2 * s + 1](), true));
+          lembar.push(daun);
+        }
+        kanan.append(sebagian('tengah', buat('p', 'orn', '\u25C6'), buat('p', 'masa', 'End')));
+        sampul.append(depan, dalam); buku.append(kanan, ...lembar.slice(1).reverse(), sampul);
+
+        // Tombol dan gerakan membalik lembar
+        const sebelum = buat('button', 'nav-baca', '\u2039'), sesudah = buat('button', 'nav-baca', '\u203A');
+        sebelum.type = sesudah.type = 'button';
+        sebelum.setAttribute('aria-label', 'Previous page'); sesudah.setAttribute('aria-label', 'Next page');
+        const navBaca = buat('div', 'baca-nav'); navBaca.append(sebelum, buat('span', '', 'Drag or tap the pages'), sesudah);
+        let terbalik = 0; // jumlah lembar yang sudah dibalik ke kiri (sampul dihitung)
+        function terapkan(tundaCover) {
+          lembar.forEach((el, k) => {
+            const t = k < terbalik;
+            el.style.transitionDelay = (k === 0 && tundaCover ? tundaCover : 0) + 's';
+            el.style.transform = `translateZ(${(t ? k : T - k) * 2}px) rotateY(${t ? -180 : 0}deg)`;
+          });
+          sebelum.disabled = terbalik <= 1; sesudah.disabled = terbalik >= T;
+        }
+        function balik(n) {
+          if (!terbalik) return;
+          const t = Math.max(1, Math.min(T, terbalik + n));
+          if (t !== terbalik) { terbalik = t; terapkan(); }
+        }
+        sebelum.addEventListener('click', () => balik(-1));
+        sesudah.addEventListener('click', () => balik(1));
+        terapkan();
+
+        let ts = null;
+        buku.addEventListener('pointerdown', e => { if (!terbalik || e.target.closest('video, .poster-baris, .sertif')) return; ts = { x: e.clientX, gerak: false, arah: 0, k: -1, p: 0 }; buku.setPointerCapture(e.pointerId); });
+        buku.addEventListener('pointermove', e => {
+          if (!ts) return;
+          const dx = e.clientX - ts.x;
+          if (!ts.gerak && Math.abs(dx) > 8) {
+            ts.gerak = true;
+            const arah = dx < 0 ? 1 : -1;
+            if (arah === 1 ? terbalik < T : terbalik > 1) { ts.arah = arah; ts.k = arah === 1 ? terbalik : terbalik - 1; lembar[ts.k].style.transition = 'none'; }
+          }
+          if (ts.gerak && ts.k >= 0) {
+            ts.p = Math.max(0, Math.min(1, -ts.arah * dx / (w * 1.1)));
+            lembar[ts.k].style.transform = `translateZ(${(T + 3) * 2}px) rotateY(${ts.arah === 1 ? -180 * ts.p : -180 * (1 - ts.p)}deg)`;
+          }
+        });
+        const selesaiSeret = (e, batal) => {
+          if (!ts) return;
+          const s = ts; ts = null;
+          if (!s.gerak) { if (!batal) { const r = buku.getBoundingClientRect(); balik(e.clientX < r.left ? -1 : 1); } return; }
+          if (s.k < 0) return;
+          lembar[s.k].style.transition = ''; void lembar[s.k].offsetWidth;
+          if (!batal && s.p > .3) terbalik += s.arah;
+          terapkan();
+        };
+        buku.addEventListener('pointerup', e => selesaiSeret(e, false));
+        buku.addEventListener('pointercancel', e => selesaiSeret(e, true));
+        const tutup = buat('button', 'tutup', '\u2715 Close'); tutup.type = 'button';
+        layar.append(buku, tutup, navBaca); layar.setAttribute('role', 'dialog'); layar.setAttribute('aria-label', d.nama);
+        document.body.appendChild(layar);
+        const awal = `translateY(${72 + 46 + H / 2 - innerHeight / 2}px) scale(${H / h})`;
+        buku.style.transform = awal;
+        void buku.offsetWidth;
+        document.body.classList.add('membaca');
+        layar.classList.add('buka'); buku.style.transform = 'none';
+        terbalik = 1; terapkan(.35); // sampul terbuka, lembar berikutnya bisa dibalik
+        const tekan = e => { if (e.target === layar) tutupBuku(); };
+        layar.addEventListener('pointerdown', tekan);
+        tutup.addEventListener('click', tutupBuku);
+        tutup.focus({ preventScroll: true });
+        dibaca = { layar, buku, awal, balik, tutupLembar: () => { terbalik = 0; terapkan(); } };
+      }
+      // Kartu poster di halaman buku: 4 kartu pertama berjejer, diketuk untuk membuka semua poster
+      function buatPoster(n) {
+        const daftar = [...n.querySelectorAll('a')].map(a => a.getAttribute('href'));
+        const baris = buat('div', 'poster-baris');
+        baris.tabIndex = 0; baris.setAttribute('role', 'button'); baris.setAttribute('aria-label', 'Open all ' + daftar.length + ' posters');
+        daftar.slice(0, 4).forEach(src => { const k = buat('div', 'pk'); const im = document.createElement('img'); im.src = src; im.alt = ''; im.draggable = false; k.appendChild(im); baris.appendChild(k); });
+        const buka = () => bukaGaleri(daftar, n.dataset.judul || 'Posters');
+        baris.addEventListener('click', buka);
+        baris.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); buka(); } });
+        const bungkus = buat('div', '');
+        bungkus.append(baris, buat('p', 'foto', 'Tap the cards to see all ' + daftar.length + ' posters.'));
+        return bungkus;
+      }
+      function bukaGaleri(daftar, judul) {
+        const lay = buat('div', 'galeri-poster'); lay.setAttribute('role', 'dialog'); lay.setAttribute('aria-label', judul);
+        const tutup = buat('button', 'gp-tutup', 'Close'); tutup.type = 'button';
+        lay.append(Object.assign(buat('div', 'gp-atas'), {}));
+        lay.firstChild.append(buat('span', 'gp-judul', judul + ' \u00b7 ' + daftar.length), tutup);
+        const grid = buat('div', 'gp-grid');
+        const besar = buat('div', 'gp-besar'), gb = document.createElement('img');
+        const sb = buat('button', 'gp-nav gp-sblm', '\u2039'), sd = buat('button', 'gp-nav gp-sdh', '\u203A'), kembali = buat('button', 'gp-kembali', 'All posters');
+        sb.type = sd.type = kembali.type = 'button';
+        besar.append(gb, sb, sd, kembali);
+        let kini = 0;
+        const lihat = i => { kini = (i + daftar.length) % daftar.length; gb.src = daftar[kini]; lay.classList.add('besar-aktif'); };
+        const kegrid = () => lay.classList.remove('besar-aktif');
+        daftar.forEach((src, i) => { const t = document.createElement('img'); t.src = src; t.alt = ''; t.loading = 'lazy'; t.decoding = 'async'; t.addEventListener('click', () => lihat(i)); grid.appendChild(t); });
+        function tutupG() { window.removeEventListener('keydown', tombol, true); lay.remove(); }
+        function tombol(e) {
+          if (e.key === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); if (lay.classList.contains('besar-aktif')) kegrid(); else tutupG(); }
+          else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.stopImmediatePropagation(); e.preventDefault(); if (lay.classList.contains('besar-aktif')) lihat(kini + (e.key === 'ArrowRight' ? 1 : -1)); }
+        }
+        sb.addEventListener('click', () => lihat(kini - 1)); sd.addEventListener('click', () => lihat(kini + 1));
+        kembali.addEventListener('click', kegrid); tutup.addEventListener('click', tutupG);
+        besar.addEventListener('click', e => { if (e.target === besar) kegrid(); });
+        lay.addEventListener('wheel', e => e.stopPropagation(), { passive: true });
+        window.addEventListener('keydown', tombol, true);
+        lay.append(grid, besar); document.body.appendChild(lay); tutup.focus({ preventScroll: true });
+      }
+
+      function tutupBuku() {
+        if (!dibaca) return;
+        const { layar, buku, awal } = dibaca;
+        dibaca.tutupLembar(); layar.classList.remove('buka'); buku.style.transform = awal;
+        setTimeout(() => { layar.remove(); document.body.classList.remove('membaca'); dibaca = null; }, 800);
+      }
+
+      const geser = n => { if (dibaca) dibaca.balik(n); else tuju = Math.round(tuju) + n; };
+      addEventListener('keydown', e => {
+        if (e.key === 'Escape') tutupBuku();
+        if (e.key === 'Enter' && !dibaca && !e.target.closest('button, a')) bukaBuku(Math.round(tuju));
+      });
+      $('maju').addEventListener('click', () => geser(1));
+      $('mundur').addEventListener('click', () => geser(-1));
+      addEventListener('keydown', e => { if (e.key === 'ArrowRight') geser(1); if (e.key === 'ArrowLeft') geser(-1); });
+
+      // Seret, klik kaset, dan roda mouse
+      const p = $('panggung');
+      let mulai = null;
+      p.addEventListener('pointerdown', e => {
+        const el = e.target.closest('.kaset');
+        mulai = { x: e.clientX, pos: tuju, gerak: false, v: el ? kaset.find(k => k.el === el).v : null };
+        p.setPointerCapture(e.pointerId);
+      });
+      p.addEventListener('pointermove', e => {
+        if (!mulai) return;
+        const d = e.clientX - mulai.x;
+        if (Math.abs(d) > 6) { mulai.gerak = true; p.classList.add('seret'); }
+        if (mulai.gerak) tuju = mulai.pos - d / (S + 20);
+      });
+      const lepas = () => {
+        if (!mulai) return;
+        if (!mulai.gerak && mulai.v !== null) { tuju = mulai.v; bukaBuku(mulai.v); } else tuju = Math.round(tuju);
+        mulai = null; p.classList.remove('seret');
+      };
+      p.addEventListener('pointerup', lepas);
+      p.addEventListener('pointercancel', lepas);
+      let tunda = 0;
+      addEventListener('wheel', e => {
+        if (e.target.closest('.keterangan')) return;
+        const kini = performance.now();
+        if (kini - tunda < 180) return;
+        const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        if (Math.abs(d) < 8) return;
+        tunda = kini; geser(Math.sign(d));
+      }, { passive: true });
+      addEventListener('pointermove', e => { mx = e.pointerType === 'mouse' ? e.clientX / innerWidth - .5 : 0; });
+
+      addEventListener('resize', () => { ukur(); tampil = null; });
+      ukur();
+      document.fonts.ready.then(() => { tampil = null; });
+      requestAnimationFrame(gambar);
+    })();
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    // Gambar halaman pertama sertifikat PDF, dipakai di halaman buku
+    (function () {
+      if (!window.pdfjsLib) return;
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      document.querySelectorAll('#sumber [data-pdf]').forEach(async a => {
+        try {
+          const pdf = await pdfjsLib.getDocument(encodeURI(a.dataset.pdf)).promise;
+          const hal = await pdf.getPage(1);
+          const vp = hal.getViewport({ scale: 1400 / hal.getViewport({ scale: 1 }).width });
+          const c = document.createElement('canvas');
+          c.width = vp.width; c.height = vp.height;
+          await hal.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+          const img = document.createElement('img');
+          img.alt = 'BEM KMFT certificate';
+          img.draggable = false;
+          img.src = c.toDataURL('image/jpeg', .9);
+          a.prepend(img);
+        } catch (e) { console.warn('Sertifikat tidak dapat digambar:', e); }
+      });
+    })();
+  </script>
+</body>
+</html>

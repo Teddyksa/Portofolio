@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Teddy Khairunnas Saputra | Electrical Engineer</title>
+  <meta name="description" content="Portfolio of Teddy Khairunnas Saputra, Electrical Engineering graduate from Universitas Muhammadiyah Yogyakarta." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#050505',
+            red: { DEFAULT: '#ff1f0f', deep: '#b80d00' },
+            cream: '#f4ead7',
+            gold: '#e9c46a'
+          },
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { background:#050505; }
+    body { background:#050505; color:#d8d2c6; font-family:'Bricolage Grotesque',sans-serif; overflow-x:hidden; }
+    .accent { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:#ffd9a0; letter-spacing:0; }
+    .glass { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+    .glow-red { background:radial-gradient(closest-side, rgba(255,31,15,.45), transparent); filter:blur(30px); pointer-events:none; position:absolute; }
+    .reveal { opacity:0; transform:translateY(28px); transition:opacity .9s ease, transform .9s ease; }
+    .reveal.show { opacity:1; transform:none; }
+    .eyebrow { display:flex; align-items:center; gap:.75rem; font-family:'JetBrains Mono',monospace; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:#a8a29a; }
+    .eyebrow::before { content:''; width:34px; height:1px; background:#ff1f0f; }
+    .eyebrow b { color:#ff1f0f; font-weight:500; }
+    .nav-link { color:#b9b3a8; transition:color .2s; }
+    .nav-link:hover, .nav-link.active { color:#fff; }
+    .word { opacity:.16; transition:opacity .25s; }
+    .word.on { opacity:1; }
+    .pill { display:inline-block; padding:.55rem 1.1rem; border-radius:9999px; background:#f4ead7; color:#111; font-weight:600; font-size:.85rem; transition:transform .35s cubic-bezier(.3,1.6,.5,1), background .25s, color .25s; will-change:transform; }
+    .pill.hot { background:#ff1f0f; color:#fff; box-shadow:0 0 28px rgba(255,31,15,.55); }
+    .pill:hover { transform:rotate(0deg) scale(1.1) !important; }
+    .tag { display:inline-block; padding:.25rem .7rem; border-radius:9999px; border:1px solid rgba(255,255,255,.18); font-size:.72rem; color:#d8d2c6; }
+    .tag-r { border-color:rgba(255,31,15,.5); color:#ff6a5c; }
+    .outline-text { color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.14); }
+    .spot { background:radial-gradient(circle var(--spot-r, 0px) at var(--mx,50%) var(--my,45%), rgba(255,235,140,.16) 0%, rgba(255,31,15,.10) 65%, transparent 100%); opacity:var(--spot-on, 0); transition:opacity .25s ease; }
+    #portrait { touch-action:pan-y; }
+    /* Desktop: foto setinggi layar dan menempel di bawah, seperti di video */
+    @media (min-width:1024px){
+      #portraitWrap { position:absolute; z-index:5; bottom:0; left:66%; translate:-50% 0; width:auto; max-width:none; margin:0; }
+      #portraitWrap #portrait { --h:min(calc(100vh - 1.5rem), calc(60vw / var(--ar, .8))); height:var(--h); width:calc(var(--h) * var(--ar, .8)); aspect-ratio:auto; }
+      #portraitWrap > div:last-child { position:absolute; left:0; right:0; bottom:1rem; }
+    }
+    #portrait canvas, #portrait img { position:absolute; inset:0; width:100%; height:100%; }
+    #portrait img { object-fit:contain; object-position:bottom; }
+    #portrait.ready img { visibility:hidden; }
+    .tl::before { content:''; position:absolute; left:50%; top:0; bottom:0; width:1px; background:linear-gradient(#ff1f0f, rgba(255,255,255,.12)); }
+    @media (max-width:767px){ .tl::before { left:11px; } }
+    #cursor { position:fixed; left:0; top:0; width:30px; height:30px; margin:-4px 0 0 -14px; pointer-events:none; z-index:100; opacity:0; transform-origin:14px 4px; transition:transform .14s cubic-bezier(.3,1.6,.5,1), filter .2s ease, opacity .2s ease; filter:drop-shadow(0 0 6px rgba(255,225,53,.65)) drop-shadow(0 2px 3px rgba(0,0,0,.8)); }
+    #cursor svg { width:100%; height:100%; display:block; image-rendering:pixelated; }
+    #cursor .mc-sparks { animation:mcSpark .55s steps(2,end) infinite; }
+    @keyframes mcSpark { 0%{opacity:1} 50%{opacity:.25} 100%{opacity:1} }
+    #cursor.big { transform:scale(1.18) rotate(-6deg); filter:drop-shadow(0 0 12px rgba(255,31,15,.85)) drop-shadow(0 0 10px rgba(255,225,53,.9)); }
+    #cursor.strike { transform:scale(.92) rotate(-18deg); }
+    @media (hover:hover) and (min-width:1024px){ html, body, a, button, .pill, * { cursor:none !important; } }
+    @media (hover:none), (max-width:1023px){ #cursor { display:none; } .spot { opacity:0; } }
+    ::selection { background:#ff1f0f; color:#fff; }
+    .pulse-dot { animation:pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(255,31,15,.7)} 70%{box-shadow:0 0 0 10px rgba(255,31,15,0)} }
+    .wave path { stroke-dasharray:700; stroke-dashoffset:700; animation:dash 5s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset:0; } }
+
+    /* Opening Intro & Page Transition */
+    body.intro-locked { overflow:hidden; height:100vh; }
+    #intro { position:fixed; inset:0; z-index:90; background:rgba(5,5,5,.72); backdrop-filter:blur(2px); display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; transition:opacity .75s cubic-bezier(.76,0,.24,1), transform .85s cubic-bezier(.76,0,.24,1), filter .75s ease; }
+    #intro.leaving { opacity:0; transform:scale(1.04); filter:blur(8px); pointer-events:none; }
+    #introCurtain { position:fixed; inset:0; z-index:85; pointer-events:none; opacity:0; background:radial-gradient(circle at 50% 50%, #ff1f0f 0%, #c40d00 42%, #1d0200 80%, #050505 100%); transform:scale(.25); border-radius:50%; transition:transform .85s cubic-bezier(.65,0,.35,1), opacity .55s ease; }
+    #introCurtain.flash { opacity:1; transform:scale(2.6); border-radius:0; }
+    #introCurtain.fade { opacity:0; transform:scale(2.8); border-radius:0; }
+
+    .marquee-wrap { position:relative; width:100%; overflow:hidden; -webkit-mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+    .marquee-track { display:flex; align-items:center; width:max-content; animation:marqueeRun 24s linear infinite; will-change:transform; }
+    @keyframes marqueeRun { 0%{ transform:translateX(0); } 100%{ transform:translateX(-50%); } }
+
+    #welcomeBtn { position:relative; cursor:pointer; transition:transform .35s cubic-bezier(.3,1.6,.5,1), box-shadow .35s ease, background .3s ease, color .3s ease; }
+    #welcomeBtn::before { content:''; position:absolute; inset:-6px; border-radius:9999px; border:1px solid rgba(255,31,15,.55); animation:welcomeRing 2.2s ease-out infinite; pointer-events:none; }
+    @keyframes welcomeRing { 0%{ transform:scale(.96); opacity:.85; } 100%{ transform:scale(1.28); opacity:0; } }
+    #welcomeBtn:hover { transform:scale(1.08); background:#ff3829; box-shadow:0 0 52px rgba(255,31,15,.9); }
+    #welcomeBtn:active { transform:scale(.95); }
+
+    body.intro-locked header,
+    body.intro-locked #home .hero-anim { opacity:0; transform:translateY(26px); }
+    header,
+    #home .hero-anim { transition:opacity .85s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1); }
+    #home .hero-anim.d1 { transition-delay:.12s; }
+    #home .hero-anim.d2 { transition-delay:.22s; }
+    #home .hero-anim.d3 { transition-delay:.32s; }
+    #home .hero-anim.d4 { transition-delay:.42s; }
+    #home .hero-anim.d5 { transition-delay:.28s; }
+  </style>
+
+  <!-- TEMA MINIMALIS TERANG (hapus blok ini untuk kembali ke warna lama) -->
+  <style id="tema-terang" media="not all">
+    html { background:#f7f7f5; }
+    body { background-color:#f7f7f5; background-image:radial-gradient(rgba(24,24,27,.11) 1px, transparent 1.4px); background-size:24px 24px; color:#3f3f46; }
+    #bgCircuit, #bg3d, body .glow-red { display:none; }
+    #home { background:transparent !important; }
+    body .text-white, body .text-cream, body [class*="text-white/"], body [class*="text-cream"] { color:#18181b !important; }
+    body .text-neutral-400, body .text-gold { color:#52525b; }
+    body .text-neutral-500, body .text-neutral-600 { color:#71717a; }
+    body .text-red { color:#d01c0e; }
+    body .accent { color:#d01c0e !important; }
+    .eyebrow { color:#71717a; }
+    .nav-link { color:#52525b; }
+    .nav-link:hover, .nav-link.active { color:#d01c0e; }
+    body .glass { background:rgba(255,255,255,.86); border-color:rgba(24,24,27,.1); box-shadow:0 10px 30px rgba(24,24,27,.06); }
+    .tag { border-color:rgba(24,24,27,.18); color:#3f3f46; }
+    .tag-r { border-color:rgba(208,28,14,.45); color:#d01c0e; }
+    .pill { background:#fff; color:#18181b; box-shadow:0 0 0 1px rgba(24,24,27,.12); }
+    .pill.hot { background:#d01c0e; color:#fff; box-shadow:0 8px 22px rgba(208,28,14,.25); }
+    .outline-text { -webkit-text-stroke:1px rgba(24,24,27,.18); }
+    body .outline-text { color:transparent !important; }
+    body [class*="border-white/"] { border-color:rgba(24,24,27,.12); }
+    .wave path { stroke:#d01c0e; }
+    .tl::before { background:linear-gradient(#d01c0e, rgba(24,24,27,.14)); }
+    body .bg-cream { background:#18181b; color:#fff !important; }
+    body .bg-cream:hover { background:#d01c0e; }
+    body [class*="border-cream"] { border-color:rgba(24,24,27,.4); }
+    body [class*="hover:bg-cream"]:hover, body [class*="hover:bg-white"]:hover { background:#18181b; color:#fff !important; }
+    body .bg-red.text-white { color:#fff !important; }
+    #welcomeBtn .bg-cream { background:#fff; }
+    #intro { background:rgba(247,247,245,.94); }
+    #intro > div:first-child { display:none; }
+    #introCurtain { background:#f7f7f5; }
+  </style>
+
+  <!-- TEMA BLUEPRINT / GAMBAR TEKNIK -->
+  <style id="tema-blueprint">
+    html { background:#0a2745; }
+    body { background-color:#0a2745; color:#c4dcf0; background-image:linear-gradient(rgba(159,214,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(159,214,255,.13) 1px,transparent 1px),linear-gradient(rgba(159,214,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(159,214,255,.055) 1px,transparent 1px); background-size:120px 120px,120px 120px,24px 24px,24px 24px; }
+    body::after { content:''; position:fixed; inset:8px; border:1px solid rgba(207,233,255,.28); pointer-events:none; z-index:60; }
+    #bgCircuit, #bg3d, body .glow-red { display:none; }
+    #home { background:transparent !important; }
+    body .text-neutral-400 { color:#b4cfe6; }
+    body .text-neutral-500, body .text-neutral-600 { color:#86a9c8; }
+    body .text-gold { color:#9fe3ff; }
+    body .text-red, body [class*="hover:text"].text-red { color:#5fd4ff; }
+    body .accent { color:#5fd4ff !important; }
+    body li::marker { color:#5fd4ff !important; }
+    body .bg-red { background:#5fd4ff; box-shadow:0 0 16px rgba(95,212,255,.6); }
+    body .bg-red.text-white { color:#06203a !important; }
+    body .bg-red.text-white:hover { background:#fff; }
+    #welcomeBtn::before { border-color:rgba(95,212,255,.6); }
+    #welcomeBtn .bg-cream { background:#06203a; }
+    .eyebrow { color:#9fc3e0; }
+    .eyebrow::before { width:44px; height:9px; background:linear-gradient(#5fd4ff,#5fd4ff) center / 100% 1px no-repeat; border-left:1px solid #5fd4ff; border-right:1px solid #5fd4ff; }
+    .eyebrow b { color:#5fd4ff; }
+    .nav-link { color:#b4cfe6; }
+    body .glass { background:rgba(9,38,68,.86); border-color:rgba(159,214,255,.34); }
+    body [class*="border-white/"] { border-color:rgba(159,214,255,.28); }
+    .tag { border-color:rgba(159,214,255,.35); color:#d6ebfb; }
+    .tag-r { border-color:#5fd4ff; color:#5fd4ff; }
+    .pill { background:#0d3257; color:#eaf6ff; box-shadow:0 0 0 1px rgba(207,233,255,.5); }
+    .pill.hot { background:#5fd4ff; color:#06203a; box-shadow:0 0 22px rgba(95,212,255,.45); }
+    .outline-text { -webkit-text-stroke:1px rgba(159,214,255,.3); }
+    .wave path { stroke:#5fd4ff; }
+    .tl::before { background:linear-gradient(#5fd4ff, rgba(159,214,255,.18)); }
+    ::selection { background:#5fd4ff; color:#06203a; }
+    .pulse-dot { animation:none; box-shadow:0 0 8px #5fd4ff; }
+    #intro { background:rgba(10,39,69,.9); }
+    #introCurtain { background:radial-gradient(circle at 50% 50%, #5fd4ff 0%, #14598f 45%, #0a2745 80%); }
+
+    .skema { display:none; position:absolute; top:14px; right:2.5rem; width:240px; height:70px; pointer-events:none; }
+    .skema path { fill:none; stroke:#cfe9ff; stroke-width:1.5; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1.8s ease; }
+    .skema text { fill:#5fd4ff; font:11px 'JetBrains Mono',monospace; opacity:0; transition:opacity .6s ease 1.2s; }
+    .skema.draw path { stroke-dashoffset:0; }
+    .skema.draw text { opacity:1; }
+    @media (min-width:768px){ .skema { display:block; } }
+  </style>
+  <!-- HERO: foto di tengah, tulisan di kiri dan kanan (layar lebar) -->
+  <style id="hero-tengah">
+    /* Kotak menu atas: efek kaca */
+    body header nav.glass, body header .lang.glass, body header #mobileMenu.glass { border-radius:0; background:rgba(9,38,68,.25); backdrop-filter:blur(7px) saturate(150%); -webkit-backdrop-filter:blur(7px) saturate(150%); border:1px solid rgba(207,233,255,.38); box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 8px 24px rgba(3,18,34,.28); }
+    @media (min-width:1024px){
+      #home { height:100vh; min-height:640px; padding:0; }
+      #home .hero-teks { position:static; }
+      #home .hero-kiri, #home .hero-kanan { position:absolute; z-index:10; top:52%; transform:translateY(-50%); text-shadow:0 2px 14px rgba(6,28,50,.95); }
+      #home .hero-kiri { left:3.5vw; width:25vw; }
+      #home .hero-kanan { right:3.5vw; width:22vw; }
+      #home .hero-kiri h1 { font-size:clamp(2.2rem, 3.8vw, 4.4rem); }
+      #home .hero-kanan > p { margin-top:0; }
+      #home .hero-kanan .wave { width:100%; max-width:16rem; }
+      #portraitWrap { left:50%; }
+      #portraitWrap #portrait { --h:min(100vh, calc(72vw / var(--ar, .8))); }
+      #portraitWrap::before { content:''; position:absolute; z-index:-1; left:50%; top:46%; width:min(46vw,88vh); aspect-ratio:1; translate:-50% -50%; border-radius:50%; border:1px dashed rgba(207,233,255,.45); background:radial-gradient(closest-side, rgba(95,212,255,.34), rgba(95,212,255,.08) 62%, transparent); pointer-events:none; }
+    }
+  </style>
+  <!-- LANGIT DAN AWAN di belakang blueprint tembus pandang -->
+  <style id="langit">
+    /* Jika ada images/langit.jpg, foto itu dipakai. Jika tidak, tampil langit buatan di bawahnya. */
+    body::before { content:''; position:fixed; inset:0; z-index:-1; pointer-events:none; background:url('images/langit.jpg') center / cover no-repeat, url('https://commons.wikimedia.org/wiki/Special:FilePath/Cumulus_clouds_in_Russia._img_065.jpg?width=1920') center / cover no-repeat, url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%232f7fca'/><stop offset='1' stop-color='%23a9d6f7'/></linearGradient><linearGradient id='w' gradientUnits='userSpaceOnUse' x1='0' y1='-95' x2='0' y2='50'><stop offset='0' stop-color='white'/><stop offset='.6' stop-color='%23f2f8ff'/><stop offset='1' stop-color='%23b7d2ee'/></linearGradient><filter id='f' x='-30%25' y='-30%25' width='160%25' height='160%25'><feTurbulence type='fractalNoise' baseFrequency='.022' numOctaves='4' seed='5'/><feDisplacementMap in='SourceGraphic' scale='34' xChannelSelector='R' yChannelSelector='G'/><feGaussianBlur stdDeviation='1.6'/></filter><g id='a' fill='url(%23w)'><circle cx='-70' cy='8' r='36'/><circle cx='-22' cy='-16' r='52'/><circle cx='45' cy='-36' r='66'/><circle cx='116' cy='-12' r='54'/><circle cx='172' cy='10' r='34'/><ellipse cx='50' cy='18' rx='150' ry='30'/></g></defs><rect width='1600' height='900' fill='url(%23s)'/><g transform='translate(190 190) scale(1.15)'><use href='%23a' filter='url(%23f)'/></g><g transform='translate(660 100) scale(.7)'><use href='%23a' filter='url(%23f)'/></g><g transform='translate(1270 210) scale(1.3)'><use href='%23a' filter='url(%23f)'/></g><g transform='translate(330 540) scale(.85)'><use href='%23a' filter='url(%23f)'/></g><g transform='translate(1040 560) scale(.95)'><use href='%23a' filter='url(%23f)'/></g><g transform='translate(1470 730) scale(.75)'><use href='%23a' filter='url(%23f)'/></g><g transform='translate(130 790) scale(.8)'><use href='%23a' filter='url(%23f)'/></g></svg>") center / cover no-repeat; }
+    /* Lapisan blueprint: makin kecil angka .90, makin jelas langitnya */
+    body { background-color:rgba(10,39,69,.90); }
+    body .glass { background:rgba(9,38,68,.76); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+    #intro { background:rgba(10,39,69,.68); }
+  </style>
+  <!-- Bagian bawah foto menembus ke slide Introduction (di belakang tulisan) -->
+  <style id="foto-tembus">
+    @media (min-width:1024px){
+      #home { overflow:visible; }
+      #portraitWrap { bottom:-30vh; }
+      #portraitWrap #portrait { height:calc(var(--h) + 30vh); -webkit-mask-image:linear-gradient(#000 calc(100% - 32vh), transparent); mask-image:linear-gradient(#000 calc(100% - 32vh), transparent); }
+      #portraitWrap > div:last-child { bottom:calc(30vh + 1rem); }
+      #portraitWrap::before { top:46vh; }
+      #statement { z-index:6; text-shadow:0 2px 14px rgba(6,28,50,.95); }
+    }
+  </style>
+  <!-- SKILL BERBENTUK PUZZLE -->
+  <style id="puzzle">
+    #pills { position:relative; }
+    #pills .pill { position:relative; height:48px; padding:0 1.5rem; line-height:48px; white-space:nowrap; background:transparent; box-shadow:none; border-radius:0; z-index:1; transform:translate(var(--x,0px), var(--y,0px)) rotate(var(--rot,0deg)) !important; transition:transform .25s ease; touch-action:none; user-select:none; -webkit-user-select:none; }
+    #pills .pill svg { position:absolute; left:0; top:0; width:100%; height:100%; overflow:visible; z-index:-1; }
+    #pills .pill path { fill:#0d3257; stroke:rgba(207,233,255,.75); stroke-width:1.5; }
+    #pills .pill.hot path { fill:#5fd4ff; }
+    #pills .pill:hover path { stroke:#fff; stroke-width:2.2; }
+    #pills .pill.drag { transition:none; z-index:30; }
+    #pills .pill.drag path { filter:drop-shadow(0 8px 10px rgba(0,0,0,.45)); }
+  </style>
+  <!-- PILIHAN BAHASA IDN / ENG / JPN (pojok kiri atas) -->
+  <style id="bahasa">
+    .lang { display:flex; align-items:center; gap:2px; padding:3px; height:36px; flex:none; }
+    .lang button { height:100%; padding:0 .6rem; border-radius:0; font:500 .62rem/1 'JetBrains Mono',monospace; letter-spacing:.1em; color:#b4cfe6; transition:background .25s, color .25s, box-shadow .25s; }
+    .lang button:hover { color:#fff; }
+    .lang button[aria-pressed="true"] { background:#5fd4ff; color:#06203a; box-shadow:0 0 14px rgba(95,212,255,.45); }
+    @media (max-width:420px){ .lang button { padding:0 .45rem; } }
+    /* Menu atas versi kecil */
+    body header nav.glass { height:36px; padding:0 .9rem; gap:1.4rem; }
+    body header nav .font-serif { font-size:1.2rem; }
+    body header nav ul { gap:1rem; font-size:.75rem; }
+    body header nav a[href="#contact"] { padding:.25rem .8rem; font-size:.75rem; }
+    body header nav #menuBtn svg { width:1.4rem; height:1.4rem; }
+    body header #mobileMenu.glass { width:11rem; padding:.9rem; gap:.6rem; font-size:.75rem; }
+    /* Huruf Jepang */
+    html[lang="ja"] body, html[lang="ja"] .font-display { font-family:'Bricolage Grotesque','Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif; }
+    html[lang="ja"] .eyebrow, html[lang="ja"] .font-mono { font-family:'JetBrains Mono','Noto Sans JP','Hiragino Sans','Yu Gothic',monospace; }
+    html[lang="ja"] .accent { font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif; font-style:normal; font-weight:700; }
+    html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3 { line-height:1.2 !important; }
+    html[lang="ja"] { line-break:strict; }
+  </style>
+  <!-- POHON 3D sebagai navigasi (slide 03) -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+  <style id="pohon">
+    /* Satu slide penuh: model memenuhi layar, judul dan petunjuk melayang di atasnya */
+    #tree { position:relative; height:100vh; min-height:620px; overflow:hidden; }
+    #pohon { position:absolute; inset:0; display:block; width:100%; height:100%; background:transparent; --poster-color:transparent; --progress-bar-color:#5fd4ff; outline:none; }
+    /* Titik navigasi di model: titik berdenyut + label kaca di sebelah kanan */
+    .pin { position:relative; display:block; width:14px; height:14px; border-radius:50%; background:#5fd4ff; border:2px solid #fff; text-decoration:none; animation:pinPulse 2s infinite; }
+    .pin span { position:absolute; left:22px; top:50%; translate:0 -50%; display:block; padding:6px 12px 6px 30px; font:500 .7rem/1 'JetBrains Mono',monospace; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; color:#eaf6ff; background:rgba(9,38,68,.45); backdrop-filter:blur(7px) saturate(150%); -webkit-backdrop-filter:blur(7px) saturate(150%); border:1px solid rgba(207,233,255,.5); box-shadow:0 8px 24px rgba(3,18,34,.35); transition:background .25s, color .25s; }
+    .pin span::before { content:attr(data-n); position:absolute; left:0; top:0; bottom:0; width:22px; display:grid; place-items:center; background:#5fd4ff; color:#06203a; font-size:.6rem; }
+    .pin:hover span, .pin:focus-visible span { background:#5fd4ff; color:#06203a; }
+    .pin:hover span::before, .pin:focus-visible span::before { background:#06203a; color:#5fd4ff; }
+    .pin:hover { background:#fff; }
+    /* Titik selalu tampil; yang sedang terhalang bagian model dibuat lebih redup */
+    .pin { opacity:.45 !important; pointer-events:auto !important; }
+    .pin[data-visible] { opacity:1 !important; }
+    @keyframes pinPulse { 0%{ box-shadow:0 0 0 0 rgba(95,212,255,.75); } 70%{ box-shadow:0 0 0 12px rgba(95,212,255,0); } 100%{ box-shadow:0 0 0 0 rgba(95,212,255,0); } }
+    #treeKepala { position:absolute; z-index:2; top:5.5rem; left:0; right:0; pointer-events:none; }
+    #treeBawah { position:absolute; z-index:2; bottom:1.5rem; left:0; right:0; pointer-events:none; }
+    #treeBawah a { pointer-events:auto; }
+    #atur { position:fixed; z-index:200; left:12px; bottom:12px; width:300px; padding:12px; background:rgba(6,32,58,.92); border:1px solid #5fd4ff; color:#eaf6ff; font:12px/1.4 'JetBrains Mono',monospace; }
+    #atur button { display:block; width:100%; margin:4px 0; padding:6px; text-align:left; border:1px solid rgba(207,233,255,.4); }
+    #atur button[aria-pressed="true"] { background:#5fd4ff; color:#06203a; }
+    #atur textarea { width:100%; height:90px; margin-top:6px; background:#021426; color:#9fe3ff; font-size:11px; }
+    /* Label hotspot: kotak kaca bersudut tajam, sama seperti menu atas */
+    .hs { display:block; position:relative; padding:6px 12px 6px 30px; font:500 .7rem/1 'JetBrains Mono',monospace; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; color:#eaf6ff; text-decoration:none; background:rgba(9,38,68,.45); backdrop-filter:blur(7px) saturate(150%); -webkit-backdrop-filter:blur(7px) saturate(150%); border:1px solid rgba(207,233,255,.5); border-radius:0; box-shadow:0 8px 24px rgba(3,18,34,.35); transition:background .25s, color .25s, box-shadow .25s; }
+    .hs::before { content:attr(data-n); position:absolute; left:0; top:0; bottom:0; width:22px; display:grid; place-items:center; background:#5fd4ff; color:#06203a; font-size:.6rem; }
+    .hs:hover, .hs:focus-visible { background:#5fd4ff; color:#06203a; box-shadow:0 0 18px rgba(95,212,255,.55); outline:none; }
+    .hs:hover::before, .hs:focus-visible::before { background:#06203a; color:#5fd4ff; }
+    .tree-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; margin-top:1.25rem; }
+    @media (max-width:640px){ .hs { font-size:.62rem; padding:5px 9px 5px 26px; } .hs::before { width:19px; } .pin span { font-size:.6rem; padding:5px 8px 5px 25px; } .pin span::before { width:18px; } }
+  </style>
+</head>
+
+<body class="antialiased intro-locked">
+  <canvas id="bgCircuit" class="fixed inset-0 z-0 pointer-events-none" aria-hidden="true"></canvas>
+  <canvas id="bg3d" class="fixed inset-0 z-0 pointer-events-none" aria-hidden="true"></canvas>
+  <div id="cursor" aria-hidden="true">
+    <svg viewBox="0 0 20 20" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+      <!-- Dark Minecraft pixel outline -->
+      <g fill="#1a0e06"><rect x="10" y="1" width="5" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="12" y="7" width="4" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="15" y="8" width="1" height="1"/><rect x="4" y="9" width="5" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="6" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="5" y="14" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="8" y="16" width="1" height="1"/><rect x="4" y="17" width="1" height="1"/><rect x="7" y="17" width="1" height="1"/><rect x="4" y="18" width="3" height="1"/></g>
+      <!-- Bright cream-white facet -->
+      <g fill="#fffce4"><rect x="10" y="2" width="3" height="1"/><rect x="9" y="3" width="2" height="1"/><rect x="8" y="4" width="2" height="1"/><rect x="7" y="5" width="2" height="1"/><rect x="6" y="6" width="2" height="1"/><rect x="5" y="7" width="2" height="1"/></g>
+      <!-- Electric yellow facet -->
+      <g fill="#ffe135"><rect x="13" y="2" width="2" height="1"/><rect x="11" y="3" width="4" height="1"/><rect x="10" y="4" width="3" height="1"/><rect x="9" y="5" width="3" height="1"/><rect x="8" y="6" width="3" height="1"/><rect x="7" y="7" width="3" height="1"/><rect x="5" y="8" width="6" height="1"/><rect x="9" y="9" width="4" height="1"/><rect x="9" y="10" width="3" height="1"/><rect x="8" y="11" width="3" height="1"/><rect x="7" y="12" width="2" height="1"/><rect x="7" y="13" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/></g>
+      <!-- Gold shading facet -->
+      <g fill="#f59e0b"><rect x="13" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="10" y="7" width="2" height="1"/><rect x="11" y="8" width="4" height="1"/><rect x="13" y="9" width="2" height="1"/><rect x="12" y="10" width="2" height="1"/><rect x="11" y="11" width="2" height="1"/><rect x="9" y="12" width="3" height="1"/><rect x="8" y="13" width="2" height="1"/><rect x="7" y="14" width="2" height="1"/><rect x="6" y="15" width="2" height="1"/><rect x="5" y="16" width="1" height="1"/><rect x="5" y="17" width="1" height="1"/></g>
+      <!-- Deep amber edge -->
+      <g fill="#d97706"><rect x="10" y="13" width="1" height="1"/><rect x="9" y="14" width="1" height="1"/><rect x="8" y="15" width="1" height="1"/><rect x="6" y="16" width="2" height="1"/><rect x="6" y="17" width="1" height="1"/></g>
+      <!-- Animated pixel sparks -->
+      <g class="mc-sparks">
+        <rect x="16" y="5" width="1" height="1" fill="#ffe135"/><rect x="17" y="6" width="1" height="1" fill="#fffce4"/>
+        <rect x="2" y="12" width="1" height="1" fill="#fffce4"/><rect x="3" y="13" width="1" height="1" fill="#ffe135"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- OPENING INTRO -->
+  <div id="intro" role="dialog" aria-label="Welcome screen">
+    <div class="absolute inset-0 opacity-[.08] pointer-events-none" style="background-image:linear-gradient(rgba(255,255,255,.45) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.45) 1px,transparent 1px);background-size:56px 56px;"></div>
+    <div class="glow-red w-[560px] h-[560px] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-60"></div>
+
+    <!-- Top bar -->
+    <div class="relative z-10 max-w-6xl w-full mx-auto px-6 pt-7 flex items-center justify-between">
+      <span class="font-serif italic text-2xl text-cream leading-none">Teddy<span class="text-red">.</span></span>
+      <span class="font-mono text-[11px] tracking-[.22em] uppercase text-neutral-400">Portfolio // <span class="text-red">2026</span></span>
+    </div>
+
+    <!-- Center running name + Welcome button below -->
+    <div class="relative z-10 w-full flex flex-col items-center justify-center gap-8 sm:gap-10 my-auto py-8">
+      <div class="marquee-wrap select-none pointer-events-none">
+        <div class="marquee-track font-display font-extrabold tracking-tight text-cream whitespace-nowrap" style="font-size:clamp(2.6rem, 7.5vw, 6.2rem); line-height:1.05;">
+          <div class="flex items-center gap-8 pr-8">
+            <span>Teddy Khairunnas Saputra</span>
+            <span class="text-red">·</span>
+            <span class="accent font-normal">Teddy Khairunnas Saputra</span>
+            <span class="text-red">·</span>
+            <span class="outline-text">Teddy Khairunnas Saputra</span>
+            <span class="text-red">·</span>
+          </div>
+          <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+            <span>Teddy Khairunnas Saputra</span>
+            <span class="text-red">·</span>
+            <span class="accent font-normal">Teddy Khairunnas Saputra</span>
+            <span class="text-red">·</span>
+            <span class="outline-text">Teddy Khairunnas Saputra</span>
+            <span class="text-red">·</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="welcomeBtn" type="button" class="group cursor-pointer px-8 py-4 rounded-full bg-red text-white font-display font-semibold text-base sm:text-lg tracking-wide shadow-[0_0_38px_rgba(255,31,15,.7)] border border-white/30 flex items-center gap-3 backdrop-blur-md">
+        <span class="w-2.5 h-2.5 rounded-full bg-cream pulse-dot"></span>
+        <span>Welcome</span>
+        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="relative z-10 max-w-6xl w-full mx-auto px-6 pb-7 flex items-center justify-between font-mono text-[11px] tracking-[.2em] uppercase text-neutral-500">
+      <span>Electrical Engineer</span>
+      <span>Click Welcome to Explore</span>
+    </div>
+  </div>
+  <div id="introCurtain" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header class="fixed top-4 inset-x-0 z-50 px-4 flex items-start justify-between gap-3 pointer-events-none">
+    <!-- Pilihan bahasa (pojok kiri atas) -->
+    <div class="lang glass rounded-full pointer-events-auto bg-black/40" role="group" aria-label="Language">
+      <button type="button" data-lang="id" aria-pressed="false" title="Bahasa Indonesia">IDN</button>
+      <button type="button" data-lang="en" aria-pressed="true" title="English">ENG</button>
+      <button type="button" data-lang="ja" aria-pressed="false" title="日本語">JPN</button>
+    </div>
+    <!-- Menu atas: mentok ke kanan -->
+    <div class="flex flex-col items-end min-w-0">
+    <nav class="glass rounded-full px-5 py-2.5 flex items-center gap-8 bg-black/40 pointer-events-auto">
+      <a href="#home" class="font-serif italic text-2xl text-cream leading-none">Teddy<span class="text-red">.</span></a>
+      <ul class="hidden lg:flex items-center gap-6 text-sm">
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#education">Education</a></li>
+        <li><a class="nav-link" href="#organization">Organization</a></li>
+        <li><a class="nav-link" href="#experience">Experience</a></li>
+        <li><a class="nav-link" href="#projects">Projects</a></li>
+        <li><a class="nav-link" href="#others">Others</a></li>
+      </ul>
+      <div class="flex items-center gap-2">
+        <a href="#contact" class="hidden sm:inline-block px-4 py-1.5 rounded-full bg-cream text-black text-sm font-semibold hover:bg-white transition">Contact</a>
+        <button id="menuBtn" class="lg:hidden text-cream p-1" aria-label="Menu">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+    <ul id="mobileMenu" class="hidden glass mt-2 w-56 rounded-3xl p-5 flex-col gap-3 text-sm bg-black/70 lg:hidden pointer-events-auto">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#organization">Organization</a></li>
+      <li><a href="#experience">Work Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#others">Others</a></li>
+      <li><a href="#contact" class="text-red font-semibold">Contact</a></li>
+    </ul>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- HERO -->
+    <section id="home" class="relative min-h-screen overflow-hidden flex items-center pt-28 pb-16">
+
+      <div class="relative lg:static max-w-6xl mx-auto px-5 w-full grid lg:grid-cols-2 gap-10 items-center">
+        <div class="order-2 lg:order-1 relative z-10 hero-teks">
+          <div class="hero-kiri">
+          <p class="hero-anim d1 eyebrow !text-cream/80"><span class="w-2 h-2 rounded-full bg-cream pulse-dot"></span> Electrical Engineer · Fresh Graduate</p>
+          <h1 class="hero-anim d2 font-display font-extrabold text-cream text-5xl sm:text-6xl xl:text-7xl leading-[.98] tracking-tight mt-6">
+            Engineering <span class="accent">systems</span> that power what's next.
+          </h1>
+          </div>
+          <div class="hero-kanan">
+          <p class="hero-anim d3 mt-6 max-w-md text-cream/85 leading-relaxed">
+            I'm <b class="text-white">Teddy Khairunnas Saputra</b> — Electrical Engineering graduate from UMY (GPA 3.87/4.00) working across electrical power, industrial automation, robotics, and IoT-based systems.
+          </p>
+          <div class="hero-anim d4 mt-8 flex flex-wrap gap-3">
+            <a href="#projects" class="px-6 py-3 rounded-full bg-cream text-black font-semibold hover:bg-white transition">View work</a>
+            <a href="#contact" class="px-6 py-3 rounded-full border border-cream/60 text-cream font-semibold hover:bg-cream hover:text-black transition">Get in touch</a>
+          </div>
+          <svg class="hero-anim d4 wave mt-10 w-64 h-10 opacity-80" viewBox="0 0 300 40" fill="none"><path d="M0 20h60l10-16 20 32 20-32 20 32 10-16h160" stroke="#f4ead7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+
+        <!-- Portrait -->
+        <div id="portraitWrap" class="hero-anim d5 order-1 lg:order-2 relative mx-auto w-full max-w-md">
+          <div id="portrait" class="relative aspect-[4/5]">
+            <img id="photoBase" src="images/Base1.png" alt="Teddy Khairunnas Saputra" />
+            <canvas id="photoCanvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="text-center mt-3">
+            <button id="lookBtn" type="button" aria-pressed="false" class="px-4 py-1.5 rounded-full border border-cream/50 text-cream text-xs font-semibold hover:bg-cream hover:text-black transition">Switch look</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCROLL STATEMENT -->
+    <section id="statement" class="relative py-32 sm:py-44">
+      <div class="glow-red w-[420px] h-[420px] -left-40 top-10"></div>
+      <div class="max-w-5xl mx-auto px-5">
+        <p class="eyebrow mb-8"><b>00</b> Introduction</p>
+        <p id="scrollText" class="font-display font-semibold text-3xl sm:text-5xl leading-tight tracking-tight text-white">
+          From classroom to field, I build and troubleshoot electrical systems — from panel wiring and power measurement to BLDC motor control and IoT-based monitoring, driven by precision, safety, and clear documentation.
+        </p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="relative py-24">
+      <div class="glow-red w-[520px] h-[520px] -right-48 top-0"></div>
+      <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-12">
+        <div class="reveal">
+          <p class="eyebrow"><b>01</b> About</p>
+          <h2 class="font-display font-extrabold text-4xl sm:text-6xl text-white leading-[1] tracking-tight mt-6">
+            Functional, <span class="accent">reliable</span> engineering that adds value.
+          </h2>
+          <figure class="mt-8 w-48 sm:w-56 glass rounded-xl p-2">
+            <img src="images/Pas%20Photo.jpg" alt="Pas foto Teddy Khairunnas Saputra" class="w-full aspect-[3/4] object-cover rounded-lg" loading="lazy" />
+            <figcaption class="font-mono text-[11px] tracking-widest uppercase text-neutral-400 text-center pt-2 pb-1">Teddy K. Saputra</figcaption>
+          </figure>
+        </div>
+        <div class="reveal space-y-5 leading-relaxed">
+          <p>I'm a fresh graduate in Electrical Engineering from <b class="text-white">Universitas Muhammadiyah Yogyakarta</b>, with a strong academic foundation in electrical power systems, electrical installations, industrial automation, control systems, and electrical machinery.</p>
+          <p>I supported technical engineering activities through a 4-month internship at <b class="text-white">PT Telkom Indonesia</b> — equipment inspection, maintenance support, panel wiring, and installation of power measurement devices — and built project experience in IoT-based electrical systems, BLDC motor control, mobile robotics, and automated navigation.</p>
+          <p>I'm analytical and detail-oriented, and I'm seeking to contribute as a <b class="text-white">Junior Electrical Engineer / Electrical Engineer</b> in the energy, power, or industrial sector.</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="tag">Problem Solving</span><span class="tag">Teamwork</span><span class="tag">Technical Communication</span><span class="tag">Attention to Detail</span>
+          </div>
+          <div class="grid grid-cols-4 gap-4 pt-6 border-t border-white/10">
+            <div><p class="font-display font-extrabold text-3xl sm:text-4xl text-white">3.87</p><p class="text-[11px] text-neutral-500 mt-1">GPA / 4.00</p></div>
+            <div><p class="font-display font-extrabold text-3xl sm:text-4xl text-white">4</p><p class="text-[11px] text-neutral-500 mt-1">Month internship</p></div>
+            <div><p class="font-display font-extrabold text-3xl sm:text-4xl text-white">4</p><p class="text-[11px] text-neutral-500 mt-1">Projects</p></div>
+            <div><p class="font-display font-extrabold text-3xl sm:text-4xl text-white">5</p><p class="text-[11px] text-neutral-500 mt-1">Organizations</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILL PILLS -->
+    <section class="relative py-20 overflow-hidden">
+      <div class="max-w-4xl mx-auto px-5">
+        <p class="eyebrow justify-center before:hidden mb-8"><b>//</b> Technical Skills</p>
+        <div id="pills" class="flex flex-wrap justify-center gap-3 sm:gap-4">
+          <span class="pill">Electrical Installation</span>
+          <span class="pill hot">Electrical Power Systems</span>
+          <span class="pill">Electrical Panel &amp; Wiring</span>
+          <span class="pill">Industrial Automation</span>
+          <span class="pill hot">BLDC Motor Control</span>
+          <span class="pill">Electrical Control Systems</span>
+          <span class="pill">Electrical Machinery</span>
+          <span class="pill">Power Electronics</span>
+          <span class="pill hot">IoT-Based Electrical Systems</span>
+          <span class="pill">Robotics &amp; Embedded Systems</span>
+          <span class="pill">Sensor Integration</span>
+          <span class="pill">Electrical Troubleshooting</span>
+          <span class="pill">Hardware Integration</span>
+          <span class="pill hot">Energy Efficiency</span>
+          <span class="pill">Basic Circuit Analysis</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="relative py-24">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="reveal">
+          <p class="eyebrow"><b>02</b> Education</p>
+          <h2 class="font-display font-extrabold text-4xl sm:text-6xl text-white tracking-tight mt-6">Where I <span class="accent">studied</span></h2>
+        </div>
+        <div class="reveal glass rounded-3xl p-7 sm:p-10 mt-12 grid sm:grid-cols-[1fr_auto] gap-6 items-center">
+          <div>
+            <p class="font-mono text-xs text-red">2022 — 2026</p>
+            <h3 class="font-display font-semibold text-2xl sm:text-3xl text-white mt-2">Bachelor of Engineering (S.T.) — Electrical Engineering</h3>
+            <p class="text-gold mt-1">Universitas Muhammadiyah Yogyakarta (UMY) · Yogyakarta</p>
+            <p class="mt-4 text-sm text-neutral-400 max-w-xl">Focus: electrical power systems, electrical installations, industrial automation, control systems, and electrical machinery.</p>
+          </div>
+          <div class="text-center sm:text-right">
+            <p class="font-display font-extrabold text-6xl text-white">3.87</p>
+            <p class="font-mono text-[11px] tracking-widest text-neutral-500">GPA / 4.00</p>
+          </div>
+        </div>
+        <div class="reveal glass rounded-3xl p-7 sm:p-10 mt-6 grid sm:grid-cols-[1fr_auto] gap-6 items-center">
+          <div>
+          <p class="font-mono text-xs text-red">2019 — 2022 · Senior High School</p>
+          <h3 class="font-display font-semibold text-2xl sm:text-3xl text-white mt-2">Natural Sciences (IPA) — Robotics Program</h3>
+          <p class="text-gold mt-1">MAN 1 Pekanbaru · Pekanbaru</p>
+          <p class="mt-4 text-sm text-neutral-400 max-w-xl">Focus: mathematics, physics, basic electronics, introductory programming, and robot design and assembly.</p>
+          </div>
+          <div class="text-center sm:text-right">
+            <p class="font-display font-extrabold text-6xl text-white">93.90</p>
+            <p class="font-mono text-[11px] tracking-widest text-neutral-500">FINAL SCORE</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POHON NAVIGASI (slide 03) -->
+    <section id="tree">
+      <model-viewer id="pohon" src="Models/tree.glb" alt="3D tree used as navigation"
+        loading="lazy" reveal="auto" autoplay camera-controls touch-action="pan-y" disable-zoom disable-pan
+        auto-rotate auto-rotate-delay="1500" rotation-per-second="9deg" interaction-prompt="none"
+        camera-orbit="25deg 78deg 100%" min-camera-orbit="auto 50deg auto" max-camera-orbit="auto 100deg auto"
+        field-of-view="30deg" environment-image="neutral" exposure="1.1" shadow-intensity="0">
+        <a class="pin" slot="hotspot-org"  href="organization.html" data-position="0m 0m 0m" data-normal="0m 1m 0m"><span data-n="03">Organization</span></a>
+        <a class="pin" slot="hotspot-exp"  href="experience.html"   data-position="0m 0m 0m" data-normal="0m 1m 0m"><span data-n="04">Experience</span></a>
+        <a class="pin" slot="hotspot-proj" href="#projects"     data-position="0m 0m 0m" data-normal="0m 1m 0m"><span data-n="05">Projects</span></a>
+        <a class="pin" slot="hotspot-oth"  href="#others"       data-position="0m 0m 0m" data-normal="0m 1m 0m"><span data-n="06">Others</span></a>
+      </model-viewer>
+      <div id="treeKepala" class="reveal text-left px-[3.5vw]">
+        <p class="eyebrow"><b>//</b> Navigate</p>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight mt-4">Explore <span class="accent">my path</span></h2>
+      </div>
+      <div id="treeBawah" class="text-center px-5">
+        <p class="font-mono text-[11px] tracking-widest uppercase text-neutral-400">Drag to rotate · click a label to jump</p>
+        <div class="tree-links lg:hidden">
+          <a class="hs" href="#organization" data-n="03">Organization</a>
+          <a class="hs" href="#experience" data-n="04">Experience</a>
+          <a class="hs" href="#projects" data-n="05">Projects</a>
+          <a class="hs" href="#others" data-n="06">Others</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORGANIZATION -->
+    <section id="organization" class="relative py-24">
+      <div class="glow-red w-[480px] h-[480px] left-1/2 -translate-x-1/2 bottom-0 opacity-70"></div>
+      <div class="max-w-6xl mx-auto px-5 relative">
+        <div class="reveal">
+          <p class="eyebrow"><b>03</b> Organization</p>
+          <h2 class="font-display font-extrabold text-4xl sm:text-6xl text-white tracking-tight mt-6">Beyond the <span class="accent">lab</span></h2>
+        </div>
+        <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <article class="reveal glass rounded-2xl p-6">
+            <span class="font-mono text-red text-xs">01 · 2024 — 2025</span>
+            <h3 class="font-display font-semibold text-lg text-white mt-3">Student Executive Board of UMY (BEM KM UMY)</h3>
+            <p class="text-gold text-sm">Strategic Studies &amp; Advocacy Division (Kastrad)</p>
+            <ul class="mt-3 space-y-1.5 text-sm text-neutral-400 list-disc list-inside marker:text-red">
+              <li>Participated in 10+ focus group discussions on current national and international topics.</li>
+              <li>Developed research, critical-thinking, communication, and teamwork capabilities.</li>
+            </ul>
+          </article>
+          <article class="reveal glass rounded-2xl p-6">
+            <span class="font-mono text-red text-xs">02 · 2023 — 2024</span>
+            <h3 class="font-display font-semibold text-lg text-white mt-3">Darel Hikmah Islamic Boarding School Alumni Association (IKAPDH)</h3>
+            <p class="text-gold text-sm">Human Resource Development Committee</p>
+            <ul class="mt-3 space-y-1.5 text-sm text-neutral-400 list-disc list-inside marker:text-red">
+              <li>Assisted in organizing 5+ committee activities and internal coordination sessions.</li>
+              <li>Strengthened leadership, teamwork, interpersonal communication, and organizational management.</li>
+            </ul>
+          </article>
+          <article class="reveal glass rounded-2xl p-6">
+            <span class="font-mono text-red text-xs">03 · 2022 — 2023</span>
+            <h3 class="font-display font-semibold text-lg text-white mt-3">Darel Hikmah Islamic Boarding School Alumni Association (IKAPDH)</h3>
+            <p class="text-gold text-sm">Entrepreneurship Committee</p>
+            <ul class="mt-3 space-y-1.5 text-sm text-neutral-400 list-disc list-inside marker:text-red">
+              <li>Assisted in coordinating 5+ activities from preparation through implementation.</li>
+              <li>Collaborated with committee members to organize requirements and communicate task assignments.</li>
+            </ul>
+          </article>
+          <article class="reveal glass rounded-2xl p-6">
+            <span class="font-mono text-red text-xs">04 · 2022 — 2023</span>
+            <h3 class="font-display font-semibold text-lg text-white mt-3">Student Executive Board of Faculty of Engineering (BEM KMFT)</h3>
+            <p class="text-gold text-sm">Department of Religious Affairs</p>
+            <ul class="mt-3 space-y-1.5 text-sm text-neutral-400 list-disc list-inside marker:text-red">
+              <li>Supported planning and execution of 1 annual university-level event.</li>
+              <li>Participated in community charity activities coordinating 20+ participants.</li>
+            </ul>
+          </article>
+          <article class="reveal glass rounded-2xl p-6">
+            <span class="font-mono text-red text-xs">05 · 2019 — 2022</span>
+            <h3 class="font-display font-semibold text-lg text-white mt-3">G-Smart School Magazine</h3>
+            <p class="text-gold text-sm">Photographer / Journalist</p>
+            <ul class="mt-3 space-y-1.5 text-sm text-neutral-400 list-disc list-inside marker:text-red">
+              <li>Supported magazine production about 4 times per year through photography and documentation.</li>
+              <li>Assisted in poster distribution and promotion reaching 100+ students.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK EXPERIENCE -->
+    <section id="experience" class="relative py-24">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="reveal">
+          <p class="eyebrow"><b>04</b> Work Experience</p>
+          <h2 class="font-display font-extrabold text-4xl sm:text-6xl text-white tracking-tight mt-6">Where I've <span class="accent">worked</span></h2>
+        </div>
+
+        <div class="tl relative mt-14 space-y-14 pl-9 md:pl-0">
+          <!-- 2026 -->
+          <div class="reveal relative md:grid md:grid-cols-2 md:gap-16">
+            <span class="absolute -left-[34px] md:left-1/2 md:-ml-[5px] top-2 w-[11px] h-[11px] rounded-full bg-red shadow-[0_0_14px_#ff1f0f]"></span>
+            <div class="md:text-right">
+              <p class="font-display font-extrabold text-5xl text-white/90">2026</p>
+              <h3 class="font-display font-semibold text-xl text-white mt-2">Research Assistant &amp; Lead Hardware</h3>
+              <p class="text-gold text-sm">BLDC Motor Control System for 4WD Mobile Robot (ROS 2)</p>
+            </div>
+            <p class="text-sm text-neutral-400 leading-relaxed mt-3 md:mt-2">Led hardware development of a 4WD mobile robot, integrating BLDC motor control with a ROS 2-based architecture; designed about 4 motor-drive channels.</p>
+          </div>
+
+          <!-- 2024 -->
+          <div class="reveal relative md:grid md:grid-cols-2 md:gap-16">
+            <span class="absolute -left-[34px] md:left-1/2 md:-ml-[5px] top-2 w-[11px] h-[11px] rounded-full bg-red shadow-[0_0_14px_#ff1f0f]"></span>
+            <div class="md:text-right">
+              <p class="font-display font-extrabold text-5xl text-white/90">2024</p>
+              <h3 class="font-display font-semibold text-xl text-white mt-2">Engineering Intern — Energy Efficiency &amp; IoT</h3>
+              <p class="text-gold text-sm">PT Telkom Indonesia · Jakarta · Sep — Dec 2024</p>
+            </div>
+            <ul class="text-sm text-neutral-400 leading-relaxed mt-3 md:mt-2 space-y-2 list-disc list-inside marker:text-red">
+              <li>Supported inspection and maintenance of 10+ network and electrical equipment units, keeping equipment condition aligned with technical and operational requirements.</li>
+              <li>Assisted in installation and wiring of a power measurement device inside an electrical panel box at Gedung Merah Putih, Jakarta, including approximately 15+ wiring connection points.</li>
+              <li>Performed basic verification of electrical connections, device installation, and panel wiring to support safe and reliable operation.</li>
+              <li>Coordinated with technical engineering personnel during installation and troubleshooting, gaining 4 months of field-based exposure to electrical infrastructure and maintenance.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="relative py-24">
+      <div class="glow-red w-[520px] h-[520px] -left-56 top-40"></div>
+      <div class="max-w-6xl mx-auto px-5 relative">
+        <div class="reveal">
+          <p class="eyebrow"><b>05</b> Selected Work</p>
+          <h2 class="font-display font-extrabold text-5xl sm:text-7xl text-white tracking-tight mt-6">My <span class="accent">Work</span></h2>
+        </div>
+
+        <div class="mt-14 space-y-8">
+
+          <article class="reveal glass rounded-3xl p-6 sm:p-8 grid lg:grid-cols-[auto_1fr_1.1fr] gap-6 lg:gap-10 items-start">
+            <p class="font-display font-extrabold text-6xl sm:text-7xl outline-text leading-none">01</p>
+            <div>
+              <p class="font-mono text-xs text-red">2026</p>
+              <h3 class="font-display font-semibold text-2xl text-white mt-1">BLDC Motor Control System for 4WD Mobile Robot Based on ROS 2</h3>
+              <p class="text-gold text-sm mt-1">Research Assistant &amp; Lead Hardware</p>
+              <div class="flex flex-wrap gap-2 mt-4"><span class="tag tag-r">ROS 2</span><span class="tag">BLDC</span><span class="tag">Robotics</span><span class="tag">Hardware</span></div>
+            </div>
+            <ul class="text-sm text-neutral-400 space-y-2 list-disc list-inside marker:text-red">
+              <li>Led hardware development, integrating BLDC motor control with the ROS 2-based robotic control architecture.</li>
+              <li>Designed and implemented about 4 motor-drive channels for independent control of the four-wheel drive.</li>
+              <li>Ran hardware testing and troubleshooting on motor response, control stability, and system integration.</li>
+              <li>Documented results and findings to support iterative improvements.</li>
+            </ul>
+          </article>
+
+          <article class="reveal glass rounded-3xl p-6 sm:p-8 grid lg:grid-cols-[auto_1fr_1.1fr] gap-6 lg:gap-10 items-start">
+            <p class="font-display font-extrabold text-6xl sm:text-7xl outline-text leading-none">02</p>
+            <div>
+              <p class="font-mono text-xs text-red">2025</p>
+              <h3 class="font-display font-semibold text-2xl text-white mt-1">Automatic Navigation System for Photodiode-Based Line Follower Robot</h3>
+              <p class="text-gold text-sm mt-1">Robotics &amp; Electronics Developer</p>
+              <div class="flex flex-wrap gap-2 mt-4"><span class="tag tag-r">Photodiode</span><span class="tag">Sensors</span><span class="tag">Microprocessor</span><span class="tag">Control</span></div>
+            </div>
+            <ul class="text-sm text-neutral-400 space-y-2 list-disc list-inside marker:text-red">
+              <li>Developed automatic navigation using photodiode-based sensors to detect line paths and generate directional control signals.</li>
+              <li>Integrated approximately 4–6 sensor inputs with the control system for real-time line detection and movement decisions.</li>
+              <li>Performed functional tests on sensor response, navigation accuracy, and motor control.</li>
+              <li>Applied fundamentals of electronics, control systems, microprocessors, and programming.</li>
+            </ul>
+          </article>
+
+          <article class="reveal glass rounded-3xl p-6 sm:p-8 grid lg:grid-cols-[auto_1fr_1.1fr] gap-6 lg:gap-10 items-start">
+            <p class="font-display font-extrabold text-6xl sm:text-7xl outline-text leading-none">03</p>
+            <div>
+              <p class="font-mono text-xs text-red">2024</p>
+              <h3 class="font-display font-semibold text-2xl text-white mt-1">Energy Efficiency &amp; IoT — PT Telkom Indonesia</h3>
+              <p class="text-gold text-sm mt-1">Research &amp; Innovation Management Analyst Intern</p>
+              <div class="flex flex-wrap gap-2 mt-4"><span class="tag tag-r">IoT</span><span class="tag">Energy Efficiency</span><span class="tag">Monitoring</span><span class="tag">Analysis</span></div>
+            </div>
+            <ul class="text-sm text-neutral-400 space-y-2 list-disc list-inside marker:text-red">
+              <li>Supported research and analysis on electrical energy efficiency and IoT-based monitoring during a 4-month internship.</li>
+              <li>Collected and organized technical information from 10+ equipment and system observations.</li>
+              <li>Contributed to an IoT-oriented monitoring concept connecting electrical measurement hardware with digital monitoring workflows.</li>
+              <li>Applied analytical thinking and project management principles to bridge electrical engineering needs with IoT implementation.</li>
+            </ul>
+          </article>
+
+          <article class="reveal glass rounded-3xl p-6 sm:p-8 grid lg:grid-cols-[auto_1fr_1.1fr] gap-6 lg:gap-10 items-start">
+            <p class="font-display font-extrabold text-6xl sm:text-7xl outline-text leading-none">04</p>
+            <div>
+              <p class="font-mono text-xs text-red">2023</p>
+              <h3 class="font-display font-semibold text-2xl text-white mt-1">Smart Socket Dual Channels IoT</h3>
+              <p class="text-gold text-sm mt-1">IoT &amp; Hardware Developer — Individual Project</p>
+              <div class="flex flex-wrap gap-2 mt-4"><span class="tag tag-r">IoT</span><span class="tag">Smart Socket</span><span class="tag">Switching</span><span class="tag">Microprocessor</span></div>
+            </div>
+            <ul class="text-sm text-neutral-400 space-y-2 list-disc list-inside marker:text-red">
+              <li>Designed and developed a dual-channel smart socket prototype integrating electrical switching with IoT-based control.</li>
+              <li>Implemented 2 independent output channels for separate control of connected loads.</li>
+              <li>Developed and tested hardware and software functions, including switching, connectivity, and basic monitoring.</li>
+              <li>Applied electrical circuits, basic programming, microprocessor systems, and IoT technologies.</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- OTHERS -->
+    <section id="others" class="relative py-24">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="reveal">
+          <p class="eyebrow"><b>06</b> Others</p>
+          <h2 class="font-display font-extrabold text-4xl sm:text-6xl text-white tracking-tight mt-6">More about <span class="accent">me</span></h2>
+        </div>
+        <div class="mt-12 grid md:grid-cols-3 gap-5">
+          <div class="reveal glass rounded-2xl p-6">
+            <p class="font-mono text-xs text-red">Aug 2023</p>
+            <h3 class="font-display font-semibold text-lg text-white mt-2">International Summer School — Indonesia–Malaysia</h3>
+            <p class="mt-3 text-sm text-neutral-400 leading-relaxed">Participated in an international academic program with cross-cultural learning and collaboration between Indonesian and Malaysian participants. Developed cross-cultural communication, teamwork, adaptability, and international networking skills.</p>
+          </div>
+          <div class="reveal glass rounded-2xl p-6">
+            <p class="font-mono text-xs text-red">// Software</p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="tag">ROS 2</span><span class="tag">Basic Programming</span><span class="tag">Microprocessor Systems</span><span class="tag">IoT Development Tools</span><span class="tag">Microsoft Office</span><span class="tag">Technical Documentation</span><span class="tag">Basic Electrical/Control System Simulation</span>
+            </div>
+          </div>
+          <div class="reveal glass rounded-2xl p-6">
+            <p class="font-mono text-xs text-red">// Interpersonal</p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="tag">Analytical Thinking</span><span class="tag">Problem Solving</span><span class="tag">Technical Communication</span><span class="tag">Teamwork</span><span class="tag">Project Coordination</span><span class="tag">Leadership</span><span class="tag">Adaptability</span><span class="tag">Attention to Detail</span><span class="tag">Research &amp; Data Analysis</span><span class="tag">Time Management</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="relative pt-28 pb-10 overflow-hidden">
+      <div class="glow-red w-[700px] h-[400px] left-1/2 -translate-x-1/2 bottom-0"></div>
+      <p class="absolute inset-x-0 bottom-16 text-center font-display font-extrabold outline-text leading-none select-none pointer-events-none" style="font-size:clamp(3rem,13vw,11rem)">ELECTRICAL</p>
+      <div class="relative max-w-4xl mx-auto px-5 text-center reveal">
+        <p class="eyebrow justify-center before:hidden"><b>07</b> Contact</p>
+        <h2 class="font-display font-extrabold text-5xl sm:text-7xl text-white tracking-tight mt-6">Let's <span class="accent">talk</span>.</h2>
+        <p class="mt-5 text-neutral-400 max-w-xl mx-auto">Open to opportunities as a Junior Electrical Engineer / Electrical Engineer in the energy, power, or industrial sector.</p>
+        <a href="mailto:teddykhairunnas17@gmail.com" class="inline-block mt-9 px-8 py-4 rounded-full bg-red text-white font-semibold hover:bg-white hover:text-black transition shadow-[0_0_40px_rgba(255,31,15,.5)]">teddykhairunnas17@gmail.com</a>
+        <p class="mt-5 font-mono text-xs text-neutral-500">Kab. Kampar, Riau, Indonesia</p>
+      </div>
+      <p class="relative text-center font-mono text-[11px] text-neutral-600 mt-44">&copy; <span id="year"></span> Teddy Khairunnas Saputra. <span>All rights reserved.</span><br /><span>Sky photo:</span> <a href="https://commons.wikimedia.org/wiki/File:Cumulus_clouds_in_Russia._img_065.jpg" class="underline">Dmitry Makeev, Wikimedia Commons (CC BY-SA)</a><br /><span>3D model:</span> <a href="https://sketchfab.com/3d-models/this-tree-is-growing-60a1b5a73e184c8db7aa6007cd9d3462" class="underline">“This tree is growing” — Conrad Justin, Sketchfab</a></p>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Opening intro transition
+    const intro = document.getElementById('intro');
+    const introCurtain = document.getElementById('introCurtain');
+    const welcomeBtn = document.getElementById('welcomeBtn');
+    let entered = false;
+
+    function enterSite() {
+      if (entered) return;
+      entered = true;
+      window.scrollTo(0, 0);
+      document.dispatchEvent(new Event('site:enter'));
+      introCurtain.classList.add('flash');
+      intro.classList.add('leaving');
+
+      setTimeout(() => {
+        document.body.classList.remove('intro-locked');
+        introCurtain.classList.remove('flash');
+        introCurtain.classList.add('fade');
+      }, 380);
+
+      setTimeout(() => {
+        intro.remove();
+        introCurtain.remove();
+      }, 1050);
+    }
+
+    welcomeBtn.addEventListener('click', enterSite);
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); mobileMenu.classList.toggle('flex'); });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mobileMenu.classList.add('hidden'); mobileMenu.classList.remove('flex'); }));
+
+    // Reveal on scroll
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Active nav link
+    const secs = document.querySelectorAll('main section[id]');
+    const links = document.querySelectorAll('.nav-link');
+    addEventListener('scroll', () => {
+      let cur = '';
+      secs.forEach(s => { if (scrollY >= s.offsetTop - 200) cur = s.id; });
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + cur));
+    });
+
+    // Word-by-word scroll highlight
+    const st = document.getElementById('scrollText');
+    let words;
+    function setScrollText(text, ja) {
+      const parts = ja && window.Intl && Intl.Segmenter
+        ? [...new Intl.Segmenter('ja', { granularity: 'word' }).segment(text.trim())].map(s => s.segment)
+        : text.trim().split(/\s+/);
+      st.innerHTML = parts.map(w => `<span class="word">${w}</span>`).join(ja ? '' : ' ');
+      words = st.querySelectorAll('.word');
+      if (typeof lightWords === 'function') lightWords();
+    }
+    setScrollText(st.textContent, false);
+    function lightWords() {
+      const r = st.getBoundingClientRect(), vh = innerHeight;
+      const p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
+      const n = Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle('on', i < n));
+    }
+    addEventListener('scroll', lightWords); addEventListener('resize', lightWords); lightWords();
+
+    // Skill pills random tilt
+    document.querySelectorAll('#pills .pill').forEach(p => {
+      p.style.transform = `rotate(${(Math.random() * 14 - 7).toFixed(1)}deg)`;
+    });
+
+    // Minecraft hand-holding-lightning cursor
+    const cur = document.getElementById('cursor');
+    addEventListener('mousemove', e => {
+      cur.style.opacity = '1';
+      cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px';
+    });
+    document.addEventListener('mouseleave', () => { cur.style.opacity = '0'; });
+
+    // Portrait: liquid reveal of back.png over Base.png
+    (function initPortrait() {
+      // Geser/perbesar back.png jika posisinya tidak pas dengan Base.png (x, y = fraksi lebar/tinggi)
+      const BACK = { scale: 1, x: 0, y: 0 };
+      const box = document.getElementById('portrait');
+      const cv = document.getElementById('photoCanvas');
+      const ctx = cv.getContext('2d');
+      const btn = document.getElementById('lookBtn');
+      const [mask, layer, edge, sil] = [0, 1, 2, 3].map(() => document.createElement('canvas'));
+      const base = new Image(), back = new Image();
+      let W = 0, H = 0, dpr = 1, trail = [], last = null;
+      let full = 0, target = 0, dirty = true;
+
+      // Kotak isi foto tanpa ruang transparan (butuh Live Server, bukan file://)
+      function bounds(img) {
+        const all = { x: 0, y: 0, w: img.width, h: img.height };
+        try {
+          const k = Math.min(1, 400 / img.width), c = document.createElement('canvas');
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          const x = c.getContext('2d'); x.drawImage(img, 0, 0, c.width, c.height);
+          const d = x.getImageData(0, 0, c.width, c.height).data;
+          let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+          for (let py = 0; py < c.height; py++) for (let px = 0; px < c.width; px++) {
+            if (d[(py * c.width + px) * 4 + 3] > 40) { x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py); }
+          }
+          if (x1 < 0) return all;
+          return { x: x0 / c.width * img.width, y: y0 / c.height * img.height, w: (x1 - x0 + 1) / c.width * img.width, h: (y1 - y0 + 1) / c.height * img.height };
+        } catch (e) { return all; }
+      }
+
+      function place(c, img, a) {
+        // Jika ukuran file sama, back memakai acuan Base agar wajah tetap sejajar
+        // Ukuran orang tetap besar: atas kabel selalu utuh, bagian bawah dipotong (sampai sekitar lutut)
+        const b = img.box, p = img.person;
+        const H0 = H - (innerWidth >= 1024 ? innerHeight * .3 : 0); // tinggi tanpa bagian yang menembus ke bawah
+        const s = Math.min(H0 * fit(img), W / b.w) * a.scale;
+        const NAIK = innerWidth >= 1024 ? .08 : 0; // makin besar, foto makin naik
+        const top = Math.max(H0 * .01 - b.y * s, H0 - (b.y + b.h) * s) - H0 * NAIK;
+        c.drawImage(img, W / 2 - (b.x + b.w / 2) * s + a.x * W, top + a.y * H0, img.width * s, img.height * s);
+      }
+      // Skala per 1px tinggi bingkai. KNEE = posisi lutut (0 = kepala, 1 = kaki)
+      function fit(img) {
+        const lebar = innerWidth >= 1024, KNEE = lebar ? .5 : .62, p = img.person;
+        return Math.min((lebar ? 1.2 : 1.02) / p.h, .98 / (p.y - img.box.y + p.h * KNEE));
+      }
+      const prep = c => { const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.imageSmoothingQuality = 'high'; x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H); return x; };
+      const stamp = (x, c) => { x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(c, 0, 0); x.restore(); };
+
+      function resize() {
+        W = box.clientWidth; H = box.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+        [cv, mask, layer, edge, sil].forEach(c => { c.width = W * dpr; c.height = H * dpr; });
+        const s = prep(sil); place(s, base, { scale: 1, x: 0, y: 0 }); place(s, back, BACK);
+        dirty = true;
+      }
+
+      // Gumpalan cair: lingkaran bergelombang
+      function blob(x, px, py, r, seed, t) {
+        for (let i = 0; i <= 28; i++) {
+          const a = i / 28 * Math.PI * 2;
+          const k = r * (1 + .2 * Math.sin(3 * a + seed + t * 3) + .12 * Math.sin(5 * a - seed - t * 4));
+          x[i ? 'lineTo' : 'moveTo'](px + Math.cos(a) * k, py + Math.sin(a) * k);
+        }
+        x.closePath();
+      }
+
+      function shapes(now) {
+        const t = now / 1000, R = W * .13, list = [];
+        trail.forEach(p => { const k = 1 - (now - p.born) / 900; list.push([p.x, p.y, R * Math.pow(k, .55), p.seed]); });
+        if (full > 0) {
+          const cell = Math.hypot(W / 4, H / 5);
+          for (let i = 0; i < 20; i++) {
+            const delay = (i * 7 % 20) / 20 * .5;
+            const k = Math.min(1, Math.max(0, (full - delay) / .5));
+            if (k) list.push([(i % 4 + .5) * W / 4, (Math.floor(i / 4) + .5) * H / 5, cell * k, i * 1.7]);
+          }
+        }
+        return { t, list };
+      }
+
+      function fill(x, s, grow, color) {
+        x.beginPath();
+        s.list.forEach(([px, py, r, seed]) => blob(x, px, py, r + grow, seed, s.t));
+        x.fillStyle = color; x.fill('nonzero');
+      }
+
+      let prev = 0;
+      function frame(now) {
+        requestAnimationFrame(frame);
+        const step = Math.min(50, now - prev) / 1100; prev = now;
+        if (full !== target) { full = target > full ? Math.min(target, full + step) : Math.max(target, full - step); dirty = true; }
+        const had = trail.length;
+        trail = trail.filter(p => now - p.born < 900);
+        if (!had && !dirty && full !== 1) return;
+        dirty = false;
+
+        const c = prep(cv); place(c, base, { scale: 1, x: 0, y: 0 });
+        const s = shapes(now);
+        if (!s.list.length) return;
+        const m = prep(mask); fill(m, s, 0, '#000');
+        c.globalCompositeOperation = 'destination-out'; stamp(c, mask);
+        c.globalCompositeOperation = 'source-over';
+        const l = prep(layer); place(l, back, BACK);
+        l.globalCompositeOperation = 'destination-in'; stamp(l, mask);
+        stamp(c, layer);
+        if (full < 1) {
+          const e = prep(edge); fill(e, s, 4, '#5fd4ff');
+          e.globalCompositeOperation = 'destination-out'; stamp(e, mask);
+          e.globalCompositeOperation = 'destination-in'; stamp(e, sil);
+          stamp(c, edge);
+        }
+      }
+
+      function move(e) {
+        if (!W) return;
+        const r = box.getBoundingClientRect();
+        const x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height;
+        if (x < 0 || y < 0 || x > W || y > H) { last = null; return; }
+        const from = last || { x, y };
+        const n = Math.max(1, Math.ceil(Math.hypot(x - from.x, y - from.y) / (W * .05)));
+        for (let i = 1; i <= n; i++) trail.push({ x: from.x + (x - from.x) * i / n, y: from.y + (y - from.y) * i / n, born: performance.now(), seed: Math.random() * 6 });
+        trail = trail.slice(-60);
+        last = { x, y };
+      }
+      box.addEventListener('pointerdown', move);
+      box.addEventListener('pointermove', move);
+      box.addEventListener('pointerleave', () => { last = null; });
+
+      btn.addEventListener('click', () => {
+        target = target ? 0 : 1;
+        btn.setAttribute('aria-pressed', String(!!target));
+      });
+
+      // Setelah tombol Welcome: tampil back dulu, lalu meleleh menjadi Base
+      document.addEventListener('site:enter', () => {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        full = 1; target = 1; dirty = true;
+        setTimeout(() => { if (btn.getAttribute('aria-pressed') !== 'true') target = 0; }, 1100);
+      });
+
+      const load = (img, src) => new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = src; });
+      Promise.all([load(base, 'images/Base1.png'), load(back, 'images/back1.png')]).then(() => {
+        // Bingkai mengikuti isi foto Base, dengan ruang samping untuk back
+        base.box = bounds(base); back.box = bounds(back);
+        base.person = base.box; back.person = back.box;
+        // Jika ukuran file sama, pakai gabungan isi keduanya: sejajar dan kabel tidak terpotong
+        if (base.width === back.width && base.height === back.height) {
+          const p = base.box, q = back.box, x = Math.min(p.x, q.x), y = Math.min(p.y, q.y);
+          base.box = back.box = { x, y, w: Math.max(p.x + p.w, q.x + q.w) - x, h: Math.max(p.y + p.h, q.y + q.h) - y };
+          back.person = base.person;
+        }
+        box.style.setProperty('--ar', Math.max(base.box.w * fit(base), back.box.w * fit(back)));
+        box.style.aspectRatio = 'var(--ar)';
+        resize();
+        new ResizeObserver(resize).observe(box);
+        box.classList.add('ready');
+        requestAnimationFrame(frame);
+      }).catch(() => console.warn('Foto Base.png / back.png gagal dimuat'));
+    })();
+    addEventListener('mousedown', () => cur.classList.add('strike'));
+    addEventListener('mouseup', () => cur.classList.remove('strike'));
+    document.querySelectorAll('a, button, .pill').forEach(el => {
+      el.addEventListener('mouseenter', () => cur.classList.add('big'));
+      el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+    });
+
+    // Latar jalur PCB dengan arus listrik mengalir
+    (function initCircuit() {
+      return; // dimatikan untuk tema terang
+      const cv = document.getElementById('bgCircuit'), ctx = cv.getContext('2d');
+      const still = document.createElement('canvas'), sx = still.getContext('2d');
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const G = 56;
+      let W, H, traces = [];
+
+      function line(c, pts) { c.beginPath(); pts.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](p[0], p[1])); c.stroke(); }
+      function at(t, d) {
+        for (let i = 1; i < t.pts.length; i++) {
+          const [ax, ay] = t.pts[i - 1], [bx, by] = t.pts[i], n = Math.hypot(bx - ax, by - ay);
+          if (d <= n) return [ax + (bx - ax) * d / n, ay + (by - ay) * d / n];
+          d -= n;
+        }
+        return t.pts[t.pts.length - 1];
+      }
+
+      function build() {
+        W = innerWidth; H = innerHeight;
+        const dpr = Math.min(devicePixelRatio || 1, 1.5);
+        [cv, still].forEach(c => { c.width = W * dpr; c.height = H * dpr; });
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); sx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+        traces = Array.from({ length: Math.min(34, Math.round(W * H / 55000)) }, (_, i) => {
+          const dir = i % 2 ? -1 : 1, dy = (rnd(0, 1) ? 1 : -1) * rnd(1, 3) * G;
+          let x = i % 2 ? W : 0, y = rnd(0, Math.ceil(H / G)) * G;
+          const pts = [[x, y]];
+          x += dir * rnd(2, 6) * G; pts.push([x, y]);
+          x += dir * Math.abs(dy); y += dy; pts.push([x, y]);
+          x += dir * rnd(1, 4) * G; pts.push([x, y]);
+          const len = pts.slice(1).reduce((s, p, k) => s + Math.hypot(p[0] - pts[k][0], p[1] - pts[k][1]), 0);
+          return { pts, len, speed: rnd(60, 150), offset: Math.random() * 1000, color: i % 3 ? '255,80,50' : '233,196,106' };
+        });
+        traces.forEach(t => {
+          sx.strokeStyle = `rgba(${t.color},.2)`; sx.lineWidth = 1.5; line(sx, t.pts);
+          const [ex, ey] = t.pts[t.pts.length - 1];
+          sx.strokeStyle = `rgba(${t.color},.5)`; sx.beginPath(); sx.arc(ex, ey, 4, 0, 7); sx.stroke();
+        });
+        draw(0);
+      }
+
+      function draw(ms) {
+        ctx.clearRect(0, 0, W, H);
+        ctx.drawImage(still, 0, 0, W, H);
+        if (calm) return;
+        traces.forEach(t => {
+          const head = (ms / 1000 * t.speed + t.offset) % (t.len + 220);
+          for (let k = 0; k < 14; k++) {
+            const d = head - k * 5;
+            if (d < 0 || d > t.len) continue;
+            const [x, y] = at(t, d);
+            ctx.fillStyle = `rgba(${t.color},${.9 * (1 - k / 14)})`;
+            ctx.beginPath(); ctx.arc(x, y, 2.2 * (1 - k / 20), 0, 7); ctx.fill();
+          }
+        });
+      }
+
+      let timer;
+      addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(build, 200); });
+      build();
+      if (!calm) (function loop(ms) { draw(ms || 0); requestAnimationFrame(loop); })();
+    })();
+
+    // Interactive 3D Electrical Engineering Background (Three.js)
+    (function initElectrical3D() {
+      return; // model 3D dimatikan untuk tema terang
+      if (!window.THREE) return;
+      try {
+        const canvas = document.getElementById('bg3d');
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x050505, 0.068);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 60);
+        camera.position.set(0, 0, 8.5);
+
+        // Lighting matching #050505, #ff1f0f, #f4ead7, #e9c46a
+        scene.add(new THREE.AmbientLight(0xf4ead7, 0.42));
+        const redLight = new THREE.PointLight(0xff1f0f, 3.2, 24);
+        redLight.position.set(4.5, 2.5, 4);
+        scene.add(redLight);
+
+        const goldLight = new THREE.DirectionalLight(0xe9c46a, 1.35);
+        goldLight.position.set(-5, 4, 5);
+        scene.add(goldLight);
+
+        const rimLight = new THREE.PointLight(0xf4ead7, 1.4, 22);
+        rimLight.position.set(-4, -3, 3);
+        scene.add(rimLight);
+
+        // Shared materials
+        const darkMetal = new THREE.MeshStandardMaterial({ color: 0x18181b, metalness: 0.85, roughness: 0.28 });
+        const copperMat = new THREE.MeshStandardMaterial({ color: 0xe9c46a, metalness: 0.9, roughness: 0.22, emissive: 0x3b2205, emissiveIntensity: 0.25 });
+        const creamMetal = new THREE.MeshStandardMaterial({ color: 0xf4ead7, metalness: 0.8, roughness: 0.25 });
+        const redGlowMat = new THREE.MeshStandardMaterial({ color: 0xff1f0f, emissive: 0xff1f0f, emissiveIntensity: 1.4, roughness: 0.2 });
+        const wireMat = new THREE.MeshBasicMaterial({ color: 0xff1f0f, wireframe: true, transparent: true, opacity: 0.22 });
+
+        const worldGroup = new THREE.Group();
+        scene.add(worldGroup);
+
+        // 1. 3D BLDC Motor Stator & Spinning Rotor
+        const motorGroup = new THREE.Group();
+        const statorRing = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.14, 16, 48), darkMetal);
+        motorGroup.add(statorRing);
+
+        const statorWire = new THREE.Mesh(new THREE.TorusGeometry(1.42, 0.03, 8, 48), wireMat);
+        motorGroup.add(statorWire);
+
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2;
+          const coil = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.28, 12), copperMat);
+          coil.position.set(Math.cos(a) * 0.92, Math.sin(a) * 0.92, 0);
+          coil.rotation.z = a + Math.PI / 2;
+          motorGroup.add(coil);
+        }
+
+        const rotorGroup = new THREE.Group();
+        const rotorCore = new THREE.Mesh(new THREE.CylinderGeometry(0.54, 0.54, 0.34, 24), darkMetal);
+        rotorCore.rotation.x = Math.PI / 2;
+        rotorGroup.add(rotorCore);
+
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 1.05, 16), creamMetal);
+        shaft.rotation.x = Math.PI / 2;
+        rotorGroup.add(shaft);
+
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          const pole = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.08, 0.38), i % 2 === 0 ? redGlowMat : creamMetal);
+          pole.position.set(Math.cos(a) * 0.56, Math.sin(a) * 0.56, 0);
+          pole.rotation.z = a + Math.PI / 2;
+          rotorGroup.add(pole);
+        }
+        motorGroup.add(rotorGroup);
+        motorGroup.position.set(3.2, 0.9, -1.6);
+        motorGroup.rotation.set(0.45, -0.55, 0.15);
+        worldGroup.add(motorGroup);
+
+        // 2. 3D Microcontroller / IC Chip + PCB Traces
+        const chipGroup = new THREE.Group();
+        const pcb = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.08, 2.15), darkMetal);
+        chipGroup.add(pcb);
+
+        const pcbOutline = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.1, 2.2), wireMat);
+        chipGroup.add(pcbOutline);
+
+        const silicon = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.18, 1.05), new THREE.MeshStandardMaterial({ color: 0x0d0d10, metalness: 0.45, roughness: 0.35 }));
+        silicon.position.y = 0.12;
+        chipGroup.add(silicon);
+
+        const dieMark = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.03, 16), redGlowMat);
+        dieMark.position.set(-0.34, 0.21, -0.34);
+        chipGroup.add(dieMark);
+
+        // QFP gull-wing pins on 4 sides
+        for (let i = -3; i <= 3; i++) {
+          const offset = i * 0.13;
+          const pinGeo = new THREE.BoxGeometry(0.05, 0.04, 0.22);
+          const p1 = new THREE.Mesh(pinGeo, copperMat); p1.position.set(offset, 0.07, 0.62);
+          const p2 = new THREE.Mesh(pinGeo, copperMat); p2.position.set(offset, 0.07, -0.62);
+          chipGroup.add(p1, p2);
+
+          const pinGeoSide = new THREE.BoxGeometry(0.22, 0.04, 0.05);
+          const p3 = new THREE.Mesh(pinGeoSide, copperMat); p3.position.set(0.62, 0.07, offset);
+          const p4 = new THREE.Mesh(pinGeoSide, copperMat); p4.position.set(-0.62, 0.07, offset);
+          chipGroup.add(p3, p4);
+        }
+
+        // Glowing trace bars on PCB
+        for (let i = 0; i < 4; i++) {
+          const trace = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.02, 0.36), redGlowMat);
+          const sign = i < 2 ? 1 : -1;
+          trace.position.set((i % 2 === 0 ? -0.25 : 0.25), 0.05, sign * 0.88);
+          chipGroup.add(trace);
+        }
+
+        chipGroup.position.set(-3.3, -2.6, -2.0);
+        chipGroup.rotation.set(0.65, 0.45, -0.2);
+        worldGroup.add(chipGroup);
+
+        // 3. 3D Toroidal Power Inductor / Transformer Coil
+        const toroidGroup = new THREE.Group();
+        const ferriteCore = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.24, 18, 42), darkMetal);
+        toroidGroup.add(ferriteCore);
+
+        for (let i = 0; i < 18; i++) {
+          const a = (i / 18) * Math.PI * 2;
+          const turn = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.035, 8, 20), copperMat);
+          turn.position.set(Math.cos(a) * 0.95, Math.sin(a) * 0.95, 0);
+          turn.rotation.y = Math.PI / 2;
+          turn.rotation.x = a;
+          toroidGroup.add(turn);
+        }
+
+        const pulseRing = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.015, 8, 60), redGlowMat);
+        toroidGroup.add(pulseRing);
+
+        toroidGroup.position.set(3.1, -6.2, -2.4);
+        toroidGroup.rotation.set(-0.4, 0.5, 0.25);
+        worldGroup.add(toroidGroup);
+
+        // 4. 3D Dynamic AC Sine Wave & Electron Particles
+        const wavePtsCount = 90;
+        const waveGeo = new THREE.BufferGeometry();
+        const wavePos = new Float32Array(wavePtsCount * 3);
+        waveGeo.setAttribute('position', new THREE.BufferAttribute(wavePos, 3));
+        const waveLine = new THREE.Line(
+          waveGeo,
+          new THREE.LineBasicMaterial({ color: 0xff1f0f, transparent: true, opacity: 0.42 })
+        );
+        waveLine.position.set(0, -0.35, -3.2);
+        waveLine.rotation.z = -0.14;
+        worldGroup.add(waveLine);
+
+        const particleCount = 160;
+        const pGeo = new THREE.BufferGeometry();
+        const pPos = new Float32Array(particleCount * 3);
+        const pCol = new Float32Array(particleCount * 3);
+        const cRed = new THREE.Color(0xff1f0f);
+        const cCream = new THREE.Color(0xf4ead7);
+        for (let i = 0; i < particleCount; i++) {
+          pPos[i * 3] = (Math.random() - 0.5) * 18;
+          pPos[i * 3 + 1] = (Math.random() - 0.5) * 22 - 4;
+          pPos[i * 3 + 2] = (Math.random() - 0.5) * 8 - 2.5;
+          const col = i % 3 === 0 ? cRed : cCream;
+          pCol[i * 3] = col.r; pCol[i * 3 + 1] = col.g; pCol[i * 3 + 2] = col.b;
+        }
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+        pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+        const particles = new THREE.Points(
+          pGeo,
+          new THREE.PointsMaterial({ size: 0.045, vertexColors: true, transparent: true, opacity: 0.65 })
+        );
+        worldGroup.add(particles);
+
+        // Responsive layout adjustment
+        function updateLayout() {
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+          const isMobile = w < 768;
+          const s = isMobile ? 0.68 : 1;
+          motorGroup.scale.setScalar(s);
+          chipGroup.scale.setScalar(s);
+          toroidGroup.scale.setScalar(s);
+          motorGroup.position.x = isMobile ? 1.55 : 3.2;
+          chipGroup.position.x = isMobile ? -1.45 : -3.3;
+          toroidGroup.position.x = isMobile ? 1.45 : 3.1;
+        }
+        updateLayout();
+        window.addEventListener('resize', updateLayout);
+
+        let targetX = 0, targetY = 0, curX = 0, curY = 0;
+        window.addEventListener('mousemove', e => {
+          targetX = (e.clientX / window.innerWidth - 0.5) * 1.1;
+          targetY = (e.clientY / window.innerHeight - 0.5) * 0.7;
+        });
+
+        const clock = new THREE.Clock();
+        function animate3D() {
+          requestAnimationFrame(animate3D);
+          const t = clock.getElapsedTime();
+
+          // Smooth mouse parallax + scroll depth
+          curX += (targetX - curX) * 0.05;
+          curY += (targetY - curY) * 0.05;
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const scrollFrac = window.scrollY / maxScroll;
+
+          camera.position.x = curX;
+          camera.position.y = -curY - scrollFrac * 6.8;
+          camera.lookAt(0, -scrollFrac * 6.8, -1.8);
+
+          // Animate electrical models
+          rotorGroup.rotation.z = t * 1.9;
+          motorGroup.rotation.y = -0.55 + Math.sin(t * 0.45) * 0.18;
+          motorGroup.position.y = 0.9 + Math.sin(t * 0.8) * 0.15;
+
+          chipGroup.rotation.y = 0.45 + t * 0.22;
+          chipGroup.rotation.x = 0.65 + Math.sin(t * 0.6) * 0.1;
+          dieMark.material.emissiveIntensity = 1.0 + Math.sin(t * 4.5) * 0.6;
+
+          toroidGroup.rotation.y = 0.5 + t * 0.28;
+          toroidGroup.rotation.z = 0.25 + Math.cos(t * 0.5) * 0.12;
+          pulseRing.scale.setScalar(1 + Math.sin(t * 2.2) * 0.04);
+
+          // Update 3D AC Sine Wave vertices
+          const posAttr = waveLine.geometry.attributes.position;
+          for (let i = 0; i < wavePtsCount; i++) {
+            const x = (i / (wavePtsCount - 1) - 0.5) * 13;
+            const y = Math.sin(x * 1.15 - t * 2.4) * 0.55;
+            const z = Math.cos(x * 0.8 - t * 1.6) * 0.4;
+            posAttr.setXYZ(i, x, y, z);
+          }
+          posAttr.needsUpdate = true;
+
+          particles.rotation.y = t * 0.03;
+
+          renderer.render(scene, camera);
+        }
+        animate3D();
+      } catch (err) {
+        // Silently skip 3D scene if WebGL is unavailable
+      }
+    })();
+  </script>
+  <script>
+    // Simbol skematik yang tergambar saat di-scroll (tema blueprint)
+    (function initSkema() {
+      const list = [
+        ['statement', 'R1', 'M0 35H60l8-14 14 28 14-28 14 28 14-28 14 28 8-14H240'],
+        ['about', 'C1', 'M0 35H108M108 12V58M132 12V58M132 35H240'],
+        ['education', 'L1', 'M0 35H60a15 15 0 0 1 30 0a15 15 0 0 1 30 0a15 15 0 0 1 30 0a15 15 0 0 1 30 0H240'],
+        ['organization', 'D1', 'M0 35H100M100 18L134 35L100 52Z M134 18V52M134 35H240'],
+        ['experience', 'V1', 'M0 35H94a26 26 0 1 0 52 0a26 26 0 1 0 -52 0M104 35q8 -18 16 0t16 0M146 35H240'],
+        ['projects', 'Q1', 'M0 35H104M104 16V54M104 28L134 10H240M104 42L134 60H240M123 48L134 60L118 59'],
+        ['others', 'S1', 'M0 35H92M92 35L142 14M148 35H240M92 31v8M148 31v8'],
+        ['contact', 'GND', 'M0 14H120V38M96 38H144M105 47H135M114 56H126']
+      ];
+      const io = new IntersectionObserver(es => es.forEach(e => e.target.querySelector('.skema').classList.toggle('draw', e.isIntersecting)), { threshold: .1 });
+      list.forEach(([id, label, d]) => {
+        const sec = document.getElementById(id);
+        if (!sec) return;
+        sec.insertAdjacentHTML('beforeend', `<svg class="skema" viewBox="0 0 240 70" aria-hidden="true"><path pathLength="1" d="${d}"/><text x="180" y="26">${label}</text></svg>`);
+        io.observe(sec);
+      });
+    })();
+  </script>
+  <script>
+    // Skill puzzle: geser, sambungkan antar keping, klik dua kali untuk melepas
+    (function initPuzzle() {
+      const wrap = document.getElementById('pills');
+      if (!wrap) return;
+      const sec = wrap.closest('section');
+      sec.style.overflow = 'visible'; sec.style.zIndex = '7';
+      const NS = 'http://www.w3.org/2000/svg';
+      const items = [...wrap.querySelectorAll('.pill')].map(el => {
+        const m = (el.style.transform || '').match(/rotate\(([-\d.]+)deg\)/);
+        const svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+        svg.setAttribute('aria-hidden', 'true'); svg.appendChild(path); el.appendChild(svg);
+        const it = { el, path, rot: m ? +m[1] : 0, x: 0, y: 0 };
+        it.group = new Set([it]);
+        return it;
+      });
+
+      function shape(it) {
+        const w = it.el.offsetWidth, h = it.el.offsetHeight, a = w / 2, b = h / 2;
+        it.path.setAttribute('d', `M0 0H${a-7}C${a-4} 3 ${a-11} 13 ${a} 13C${a+11} 13 ${a+4} 3 ${a+7} 0H${w}V${b-7}C${w+3} ${b-4} ${w+13} ${b-11} ${w+13} ${b}C${w+13} ${b+11} ${w+3} ${b+4} ${w} ${b+7}V${h}H${a+7}C${a+4} ${h+3} ${a+11} ${h+13} ${a} ${h+13}C${a-11} ${h+13} ${a-4} ${h+3} ${a-7} ${h}H0V${b+7}C3 ${b+4} 13 ${b+11} 13 ${b}C13 ${b-11} 3 ${b-4} 0 ${b-7}Z`);
+      }
+      function apply(it) {
+        it.el.style.setProperty('--x', it.x + 'px');
+        it.el.style.setProperty('--y', it.y + 'px');
+        it.el.style.setProperty('--rot', (it.group.size > 1 || it.el.classList.contains('drag') ? 0 : it.rot) + 'deg');
+      }
+      const box = it => ({ x: it.el.offsetLeft + it.x, y: it.el.offsetTop + it.y, w: it.el.offsetWidth, h: it.el.offsetHeight });
+
+      function snap(piece) {
+        let best = null;
+        piece.group.forEach(m => items.forEach(o => {
+          if (piece.group.has(o)) return;
+          const A = box(m), B = box(o), mid = B.x + (B.w - A.w) / 2;
+          [[B.x + B.w, B.y], [B.x - A.w, B.y], [mid, B.y + B.h], [mid, B.y - A.h]].forEach(([tx, ty]) => {
+            const d = Math.hypot(tx - A.x, ty - A.y);
+            if (d < 30 && (!best || d < best.d)) best = { d, dx: tx - A.x, dy: ty - A.y, o };
+          });
+        }));
+        if (!best) return;
+        piece.group.forEach(i => { i.x += best.dx; i.y += best.dy; });
+        const all = new Set([...piece.group, ...best.o.group]);
+        all.forEach(i => { i.group = all; });
+        all.forEach(apply);
+      }
+
+      items.forEach(it => {
+        let start = null;
+        it.el.addEventListener('pointerdown', e => {
+          e.preventDefault();
+          it.el.setPointerCapture(e.pointerId);
+          start = { px: e.clientX, py: e.clientY, list: [...it.group].map(i => ({ i, x: i.x, y: i.y })) };
+          it.group.forEach(i => { i.el.classList.add('drag'); apply(i); });
+        });
+        it.el.addEventListener('pointermove', e => {
+          if (!start) return;
+          start.list.forEach(s => { s.i.x = s.x + e.clientX - start.px; s.i.y = s.y + e.clientY - start.py; apply(s.i); });
+        });
+        const end = () => {
+          if (!start) return;
+          start = null;
+          it.group.forEach(i => i.el.classList.remove('drag'));
+          snap(it);
+          it.group.forEach(apply);
+        };
+        it.el.addEventListener('pointerup', end);
+        it.el.addEventListener('pointercancel', end);
+        it.el.addEventListener('dblclick', () => {
+          if (it.group.size < 2) return;
+          const rest = it.group;
+          rest.delete(it); it.group = new Set([it]);
+          it.x += 24; it.y += 24;
+          apply(it); rest.forEach(apply);
+        });
+        new ResizeObserver(() => shape(it)).observe(it.el);
+        apply(it);
+      });
+
+      function reset() { items.forEach(i => { i.group = new Set([i]); i.x = i.y = 0; apply(i); }); }
+      wrap.insertAdjacentHTML('afterend', '<p class="text-center mt-10 font-mono text-[11px] tracking-widest uppercase text-neutral-400"><span>Drag the pieces to connect · double-click to detach</span> <button type="button" id="puzzleReset" class="ml-3 underline">Reset</button></p>');
+      document.getElementById('puzzleReset').addEventListener('click', reset);
+      let lebar = innerWidth;
+      addEventListener('resize', () => { if (innerWidth !== lebar) { lebar = innerWidth; reset(); } });
+    })();
+  </script>
+  <script>
+    // Pilihan bahasa IDN / ENG / JPN. Teks asli di halaman = Inggris; kamus terjemahan ada di bawah: t(Inggris, Indonesia, Jepang). null = sama dengan Inggris.
+    (function initBahasa() {
+      const D = {};
+      const t = (en, id, ja) => { D[en] = [id, ja]; };
+
+      // Layar pembuka & menu
+      t(`Portfolio // 2026`, `Portofolio // <span class="text-red">2026</span>`, `ポートフォリオ // <span class="text-red">2026</span>`);
+      t(`Welcome`, `Selamat Datang`, `ようこそ`);
+      t(`Electrical Engineer`, `Insinyur Elektro`, `電気技術者`);
+      t(`Click Welcome to Explore`, `Klik Selamat Datang untuk Menjelajah`, `「ようこそ」をクリックして探索`);
+      t(`About`, `Tentang`, `概要`);
+      t(`Education`, `Pendidikan`, `学歴`);
+      t(`Organization`, `Organisasi`, `組織活動`);
+      t(`Experience`, `Pengalaman`, `経験`);
+      t(`Work Experience`, `Pengalaman Kerja`, `職務経歴`);
+      t(`Projects`, `Proyek`, `プロジェクト`);
+      t(`Others`, `Lainnya`, `その他`);
+      t(`Contact`, `Kontak`, `お問い合わせ`);
+
+      // Hero
+      t(`Electrical Engineer · Fresh Graduate`, `<span class="w-2 h-2 rounded-full bg-cream pulse-dot"></span> Insinyur Elektro · Lulusan Baru`, `<span class="w-2 h-2 rounded-full bg-cream pulse-dot"></span> 電気技術者 · 新卒`);
+      t(`Engineering systems that power what's next.`, `Merekayasa <span class="accent">sistem</span> yang menggerakkan masa depan.`, `次の時代を動かす<span class="accent">システム</span>を設計する。`);
+      t(`I'm Teddy Khairunnas Saputra — Electrical Engineering graduate from UMY (GPA 3.87/4.00) working across electrical power, industrial automation, robotics, and IoT-based systems.`, `Saya <b class="text-white">Teddy Khairunnas Saputra</b> — lulusan Teknik Elektro UMY (IPK 3,87/4,00) yang berkarya di bidang tenaga listrik, otomasi industri, robotika, dan sistem berbasis IoT.`, `<b class="text-white">Teddy Khairunnas Saputra</b>です。UMY（ムハマディヤ・ジョグジャカルタ大学）電気工学科の卒業生（GPA 3.87/4.00）で、電力、産業オートメーション、ロボティクス、IoTシステムを横断して取り組んでいます。`);
+      t(`View work`, `Lihat karya`, `作品を見る`);
+      t(`Get in touch`, `Hubungi saya`, `連絡する`);
+      t(`Switch look`, `Ganti tampilan`, `表示を切り替え`);
+
+      // Introduction
+      t(`00 Introduction`, `<b>00</b> Pengantar`, `<b>00</b> はじめに`);
+      t(`From classroom to field, I build and troubleshoot electrical systems — from panel wiring and power measurement to BLDC motor control and IoT-based monitoring, driven by precision, safety, and clear documentation.`, `Dari ruang kelas hingga lapangan, saya membangun dan menelusuri gangguan sistem kelistrikan — mulai dari pengawatan panel dan pengukuran daya hingga kontrol motor BLDC dan pemantauan berbasis IoT, dengan mengutamakan ketelitian, keselamatan, dan dokumentasi yang jelas.`, `教室から現場まで、盤配線や電力計測からBLDCモーター制御、IoTベースのモニタリングに至るまで、電気システムの構築とトラブルシューティングに取り組んでいます。大切にしているのは、正確さ、安全性、そして明確なドキュメントです。`);
+
+      // About
+      t(`01 About`, `<b>01</b> Tentang`, `<b>01</b> 概要`);
+      t(`Functional, reliable engineering that adds value.`, `Rekayasa yang fungsional, <span class="accent">andal</span>, dan bernilai tambah.`, `機能的で<span class="accent">信頼</span>できる、価値を生み出すエンジニアリング。`);
+      t(`I'm a fresh graduate in Electrical Engineering from Universitas Muhammadiyah Yogyakarta, with a strong academic foundation in electrical power systems, electrical installations, industrial automation, control systems, and electrical machinery.`, `Saya lulusan baru Teknik Elektro dari <b class="text-white">Universitas Muhammadiyah Yogyakarta</b> dengan dasar akademik yang kuat dalam sistem tenaga listrik, instalasi listrik, otomasi industri, sistem kontrol, dan mesin-mesin listrik.`, `<b class="text-white">ムハマディヤ・ジョグジャカルタ大学</b>電気工学科を卒業したばかりで、電力システム、電気設備、産業オートメーション、制御システム、電気機械について確かな学術的基礎を持っています。`);
+      t(`I supported technical engineering activities through a 4-month internship at PT Telkom Indonesia — equipment inspection, maintenance support, panel wiring, and installation of power measurement devices — and built project experience in IoT-based electrical systems, BLDC motor control, mobile robotics, and automated navigation.`, `Saya mendukung kegiatan teknis keteknikan melalui magang 4 bulan di <b class="text-white">PT Telkom Indonesia</b> — inspeksi peralatan, dukungan pemeliharaan, pengawatan panel, dan pemasangan alat ukur daya — serta membangun pengalaman proyek pada sistem kelistrikan berbasis IoT, kontrol motor BLDC, robot bergerak, dan navigasi otomatis.`, `<b class="text-white">PT Telkom Indonesia</b>での4か月のインターンシップで、機器点検、保守支援、盤配線、電力測定機器の設置といった技術業務を支援しました。また、IoTベースの電気システム、BLDCモーター制御、移動ロボット、自動ナビゲーションのプロジェクト経験を積みました。`);
+      t(`I'm analytical and detail-oriented, and I'm seeking to contribute as a Junior Electrical Engineer / Electrical Engineer in the energy, power, or industrial sector.`, `Saya analitis dan teliti, dan ingin berkontribusi sebagai <b class="text-white">Junior Electrical Engineer / Electrical Engineer</b> di sektor energi, tenaga listrik, atau industri.`, `分析力と細部への注意力に自信があり、エネルギー、電力、産業分野で<b class="text-white">ジュニア電気エンジニア / 電気エンジニア</b>として貢献したいと考えています。`);
+      t(`Problem Solving`, `Pemecahan Masalah`, `問題解決`);
+      t(`Teamwork`, `Kerja Sama Tim`, `チームワーク`);
+      t(`Technical Communication`, `Komunikasi Teknis`, `技術コミュニケーション`);
+      t(`Attention to Detail`, `Ketelitian`, `細部への注意`);
+      t(`GPA / 4.00`, `IPK / 4,00`, null);
+      t(`Month internship`, `Bulan magang`, `ヶ月のインターンシップ`);
+      t(`Organizations`, `Organisasi`, `組織`);
+
+      // Skills
+      t(`// Technical Skills`, `<b>//</b> Keahlian Teknis`, `<b>//</b> 技術スキル`);
+      t(`Electrical Installation`, `Instalasi Listrik`, `電気設備`);
+      t(`Electrical Power Systems`, `Sistem Tenaga Listrik`, `電力システム`);
+      t(`Electrical Panel & Wiring`, `Panel & Pengawatan Listrik`, `配電盤・配線`);
+      t(`Industrial Automation`, `Otomasi Industri`, `産業オートメーション`);
+      t(`BLDC Motor Control`, `Kontrol Motor BLDC`, `BLDCモーター制御`);
+      t(`Electrical Control Systems`, `Sistem Kontrol Listrik`, `電気制御システム`);
+      t(`Electrical Machinery`, `Mesin Listrik`, `電気機械`);
+      t(`Power Electronics`, `Elektronika Daya`, `パワーエレクトロニクス`);
+      t(`IoT-Based Electrical Systems`, `Sistem Listrik Berbasis IoT`, `IoTベースの電気システム`);
+      t(`Robotics & Embedded Systems`, `Robotika & Sistem Tertanam`, `ロボティクス・組込みシステム`);
+      t(`Sensor Integration`, `Integrasi Sensor`, `センサー統合`);
+      t(`Electrical Troubleshooting`, `Pelacakan Gangguan Listrik`, `電気トラブルシューティング`);
+      t(`Hardware Integration`, `Integrasi Perangkat Keras`, `ハードウェア統合`);
+      t(`Energy Efficiency`, `Efisiensi Energi`, `エネルギー効率`);
+      t(`Basic Circuit Analysis`, `Analisis Rangkaian Dasar`, `基本回路解析`);
+      t(`Drag the pieces to connect · double-click to detach`, `Geser kepingan untuk menyambungkan · klik dua kali untuk melepas`, `ピースをドラッグして連結 · ダブルクリックで切り離し`);
+      t(`Reset`, `Atur ulang`, `リセット`);
+
+      // Education
+      t(`02 Education`, `<b>02</b> Pendidikan`, `<b>02</b> 学歴`);
+      t(`Where I studied`, `Tempat saya <span class="accent">belajar</span>`, `私が<span class="accent">学んだ</span>場所`);
+      t(`Bachelor of Engineering (S.T.) — Electrical Engineering`, `Sarjana Teknik (S.T.) — Teknik Elektro`, `工学士 (S.T.) — 電気工学`);
+      t(`Universitas Muhammadiyah Yogyakarta (UMY) · Yogyakarta`, null, `ムハマディヤ・ジョグジャカルタ大学 (UMY) · ジョグジャカルタ`);
+      t(`Focus: electrical power systems, electrical installations, industrial automation, control systems, and electrical machinery.`, `Fokus: sistem tenaga listrik, instalasi listrik, otomasi industri, sistem kontrol, dan mesin-mesin listrik.`, `専攻分野：電力システム、電気設備、産業オートメーション、制御システム、電気機械。`);
+      t(`2019 — 2022 · Senior High School`, `2019 — 2022 · Sekolah Menengah Atas`, `2019 — 2022 · 高等学校`);
+      t(`Natural Sciences (IPA) — Robotics Program`, `Ilmu Pengetahuan Alam (IPA) — Program Robotik`, `自然科学 (IPA) — ロボティクスプログラム`);
+      t(`MAN 1 Pekanbaru · Pekanbaru`, null, `MAN 1 ペカンバル · ペカンバル`);
+      t(`Focus: mathematics, physics, basic electronics, introductory programming, and robot design and assembly.`, `Fokus: matematika, fisika, elektronika dasar, pemrograman dasar, serta perancangan dan perakitan robot.`, `専攻分野：数学、物理、基礎電子工学、プログラミング入門、ロボットの設計と組み立て。`);
+      t(`FINAL SCORE`, `NILAI AKHIR`, `最終スコア`);
+
+      // Organization
+      t(`03 Organization`, `<b>03</b> Organisasi`, `<b>03</b> 組織活動`);
+      t(`Beyond the lab`, `Di luar <span class="accent">laboratorium</span>`, `ラボの<span class="accent">外</span>でも`);
+      t(`Student Executive Board of UMY (BEM KM UMY)`, `Badan Eksekutif Mahasiswa UMY (BEM KM UMY)`, `UMY学生執行部 (BEM KM UMY)`);
+      t(`Strategic Studies & Advocacy Division (Kastrad)`, `Divisi Kajian Strategis & Advokasi (Kastrad)`, `戦略研究・アドボカシー部門 (Kastrad)`);
+      t(`Participated in 10+ focus group discussions on current national and international topics.`, `Mengikuti lebih dari 10 diskusi kelompok terfokus tentang isu terkini nasional dan internasional.`, `国内外の時事テーマに関する10回以上のフォーカスグループディスカッションに参加。`);
+      t(`Developed research, critical-thinking, communication, and teamwork capabilities.`, `Mengembangkan kemampuan riset, berpikir kritis, komunikasi, dan kerja sama tim.`, `リサーチ力、批判的思考力、コミュニケーション力、チームワークを養った。`);
+      t(`Darel Hikmah Islamic Boarding School Alumni Association (IKAPDH)`, `Ikatan Alumni Pondok Pesantren Darel Hikmah (IKAPDH)`, `ダレル・ヒクマ・イスラム寄宿学校同窓会 (IKAPDH)`);
+      t(`Human Resource Development Committee`, `Divisi Pengembangan Sumber Daya Manusia`, `人材開発委員会`);
+      t(`Assisted in organizing 5+ committee activities and internal coordination sessions.`, `Membantu penyelenggaraan lebih dari 5 kegiatan kepanitiaan dan rapat koordinasi internal.`, `5件以上の委員会活動と内部調整会議の運営を補佐。`);
+      t(`Strengthened leadership, teamwork, interpersonal communication, and organizational management.`, `Memperkuat kepemimpinan, kerja sama tim, komunikasi interpersonal, dan manajemen organisasi.`, `リーダーシップ、チームワーク、対人コミュニケーション、組織運営の力を強化。`);
+      t(`Entrepreneurship Committee`, `Divisi Kewirausahaan`, `起業支援委員会`);
+      t(`Assisted in coordinating 5+ activities from preparation through implementation.`, `Membantu mengoordinasikan lebih dari 5 kegiatan, mulai dari persiapan hingga pelaksanaan.`, `準備から実施まで、5件以上の活動の調整を補佐。`);
+      t(`Collaborated with committee members to organize requirements and communicate task assignments.`, `Berkolaborasi dengan anggota panitia untuk menyusun kebutuhan dan menyampaikan pembagian tugas.`, `委員会メンバーと協力して必要事項を整理し、タスクの割り当てを共有。`);
+      t(`Student Executive Board of Faculty of Engineering (BEM KMFT)`, `Badan Eksekutif Mahasiswa Fakultas Teknik (BEM KMFT)`, `工学部学生執行部 (BEM KMFT)`);
+      t(`Department of Religious Affairs`, `Departemen Keagamaan`, `宗教部門`);
+      t(`Supported planning and execution of 1 annual university-level event.`, `Mendukung perencanaan dan pelaksanaan 1 acara tahunan tingkat universitas.`, `大学レベルの年次イベント1件の企画と運営を支援。`);
+      t(`Participated in community charity activities coordinating 20+ participants.`, `Mengikuti kegiatan sosial masyarakat dengan mengoordinasikan lebih dari 20 peserta.`, `20名以上の参加者を取りまとめる地域の慈善活動に参加。`);
+      t(`G-Smart School Magazine`, `Majalah Sekolah G-Smart`, `学校雑誌 G-Smart`);
+      t(`Photographer / Journalist`, `Fotografer / Jurnalis`, `フォトグラファー / ジャーナリスト`);
+      t(`Supported magazine production about 4 times per year through photography and documentation.`, `Mendukung produksi majalah sekitar 4 kali per tahun melalui fotografi dan dokumentasi.`, `撮影と記録を通じて、年4回ほどの雑誌制作を支援。`);
+      t(`Assisted in poster distribution and promotion reaching 100+ students.`, `Membantu distribusi dan promosi poster yang menjangkau lebih dari 100 siswa.`, `100人以上の生徒に届くポスターの配布と宣伝を補佐。`);
+
+      // Work experience
+      t(`04 Work Experience`, `<b>04</b> Pengalaman Kerja`, `<b>04</b> 職務経歴`);
+      t(`Where I've worked`, `Tempat saya <span class="accent">bekerja</span>`, `私が<span class="accent">働いた</span>場所`);
+      t(`Research Assistant & Lead Hardware`, `Asisten Peneliti & Lead Hardware`, `研究アシスタント兼ハードウェアリード`);
+      t(`BLDC Motor Control System for 4WD Mobile Robot (ROS 2)`, `Sistem Kontrol Motor BLDC untuk Robot Mobile 4WD (ROS 2)`, `4WD移動ロボット用BLDCモーター制御システム (ROS 2)`);
+      t(`Led hardware development of a 4WD mobile robot, integrating BLDC motor control with a ROS 2-based architecture; designed about 4 motor-drive channels.`, `Memimpin pengembangan perangkat keras robot mobile 4WD dengan mengintegrasikan kontrol motor BLDC ke arsitektur berbasis ROS 2; merancang sekitar 4 kanal penggerak motor.`, `4WD移動ロボットのハードウェア開発をリードし、BLDCモーター制御をROS 2ベースのアーキテクチャに統合。約4系統のモータードライブチャネルを設計。`);
+      t(`Engineering Intern — Energy Efficiency & IoT`, `Intern Teknik — Efisiensi Energi & IoT`, `エンジニアリングインターン — エネルギー効率とIoT`);
+      t(`PT Telkom Indonesia · Jakarta · Sep — Dec 2024`, `PT Telkom Indonesia · Jakarta · Sep — Des 2024`, `PT Telkom Indonesia · ジャカルタ · 2024年9月〜12月`);
+      t(`Supported inspection and maintenance of 10+ network and electrical equipment units, keeping equipment condition aligned with technical and operational requirements.`, `Mendukung inspeksi dan pemeliharaan lebih dari 10 unit peralatan jaringan dan kelistrikan agar kondisi peralatan sesuai dengan persyaratan teknis dan operasional.`, `10台以上のネットワーク機器および電気機器の点検・保守を支援し、機器の状態を技術・運用要件に適合させた。`);
+      t(`Assisted in installation and wiring of a power measurement device inside an electrical panel box at Gedung Merah Putih, Jakarta, including approximately 15+ wiring connection points.`, `Membantu pemasangan dan pengawatan alat ukur daya di dalam panel listrik di Gedung Merah Putih, Jakarta, termasuk sekitar 15+ titik sambungan kabel.`, `ジャカルタのGedung Merah Putihにある配電盤内で、電力測定機器の設置と配線（約15か所以上の接続点を含む）を補佐。`);
+      t(`Performed basic verification of electrical connections, device installation, and panel wiring to support safe and reliable operation.`, `Melakukan verifikasi dasar atas sambungan listrik, pemasangan perangkat, dan pengawatan panel untuk mendukung operasi yang aman dan andal.`, `電気接続、機器設置、盤配線の基本的な確認を行い、安全で信頼性の高い運用を支援。`);
+      t(`Coordinated with technical engineering personnel during installation and troubleshooting, gaining 4 months of field-based exposure to electrical infrastructure and maintenance.`, `Berkoordinasi dengan tenaga teknis selama pemasangan dan penelusuran gangguan, memperoleh 4 bulan pengalaman lapangan pada infrastruktur dan pemeliharaan kelistrikan.`, `設置およびトラブルシューティングの際に技術担当者と連携し、4か月間にわたり電気インフラと保守の現場経験を積んだ。`);
+
+      // Projects
+      t(`05 Selected Work`, `<b>05</b> Karya Pilihan`, `<b>05</b> 主な作品`);
+      t(`My Work`, `Karya <span class="accent">Saya</span>`, `私の<span class="accent">作品</span>`);
+      t(`BLDC Motor Control System for 4WD Mobile Robot Based on ROS 2`, `Sistem Kontrol Motor BLDC untuk Robot Mobile 4WD Berbasis ROS 2`, `ROS 2ベースの4WD移動ロボット用BLDCモーター制御システム`);
+      t(`Robotics`, `Robotika`, `ロボティクス`);
+      t(`Hardware`, `Perangkat Keras`, `ハードウェア`);
+      t(`Led hardware development, integrating BLDC motor control with the ROS 2-based robotic control architecture.`, `Memimpin pengembangan perangkat keras dengan mengintegrasikan kontrol motor BLDC ke arsitektur kontrol robot berbasis ROS 2.`, `ハードウェア開発をリードし、BLDCモーター制御をROS 2ベースのロボット制御アーキテクチャに統合。`);
+      t(`Designed and implemented about 4 motor-drive channels for independent control of the four-wheel drive.`, `Merancang dan mengimplementasikan sekitar 4 kanal penggerak motor untuk kontrol independen penggerak empat roda.`, `四輪駆動を独立して制御するため、約4系統のモータードライブチャネルを設計・実装。`);
+      t(`Ran hardware testing and troubleshooting on motor response, control stability, and system integration.`, `Menjalankan pengujian dan penelusuran gangguan perangkat keras pada respons motor, stabilitas kontrol, dan integrasi sistem.`, `モーター応答、制御安定性、システム統合についてハードウェア試験とトラブルシューティングを実施。`);
+      t(`Documented results and findings to support iterative improvements.`, `Mendokumentasikan hasil dan temuan untuk mendukung perbaikan berkelanjutan.`, `結果と知見を文書化し、継続的な改善を支援。`);
+      t(`Automatic Navigation System for Photodiode-Based Line Follower Robot`, `Sistem Navigasi Otomatis untuk Robot Line Follower Berbasis Fotodioda`, `フォトダイオード式ライントレースロボットの自動ナビゲーションシステム`);
+      t(`Robotics & Electronics Developer`, `Pengembang Robotika & Elektronika`, `ロボティクス・電子工学デベロッパー`);
+      t(`Photodiode`, `Fotodioda`, `フォトダイオード`);
+      t(`Sensors`, `Sensor`, `センサー`);
+      t(`Microprocessor`, `Mikroprosesor`, `マイクロプロセッサ`);
+      t(`Control`, `Kontrol`, `制御`);
+      t(`Developed automatic navigation using photodiode-based sensors to detect line paths and generate directional control signals.`, `Mengembangkan navigasi otomatis menggunakan sensor berbasis fotodioda untuk mendeteksi jalur garis dan menghasilkan sinyal kontrol arah.`, `フォトダイオード式センサーでライン経路を検出し、方向制御信号を生成する自動ナビゲーションを開発。`);
+      t(`Integrated approximately 4–6 sensor inputs with the control system for real-time line detection and movement decisions.`, `Mengintegrasikan sekitar 4–6 masukan sensor dengan sistem kontrol untuk deteksi garis dan pengambilan keputusan gerak secara real-time.`, `約4〜6系統のセンサー入力を制御システムに統合し、リアルタイムのライン検出と動作判断を実現。`);
+      t(`Performed functional tests on sensor response, navigation accuracy, and motor control.`, `Melakukan pengujian fungsional pada respons sensor, akurasi navigasi, dan kontrol motor.`, `センサー応答、ナビゲーション精度、モーター制御について機能試験を実施。`);
+      t(`Applied fundamentals of electronics, control systems, microprocessors, and programming.`, `Menerapkan dasar-dasar elektronika, sistem kontrol, mikroprosesor, dan pemrograman.`, `電子工学、制御システム、マイクロプロセッサ、プログラミングの基礎を応用。`);
+      t(`Energy Efficiency & IoT — PT Telkom Indonesia`, `Efisiensi Energi & IoT — PT Telkom Indonesia`, `エネルギー効率とIoT — PT Telkom Indonesia`);
+      t(`Research & Innovation Management Analyst Intern`, `Intern Analis Manajemen Riset & Inovasi`, `研究・イノベーション管理アナリスト インターン`);
+      t(`Monitoring`, `Pemantauan`, `モニタリング`);
+      t(`Analysis`, `Analisis`, `分析`);
+      t(`Supported research and analysis on electrical energy efficiency and IoT-based monitoring during a 4-month internship.`, `Mendukung riset dan analisis efisiensi energi listrik dan pemantauan berbasis IoT selama magang 4 bulan.`, `4か月のインターンシップで、電気エネルギー効率とIoTベースのモニタリングに関する調査・分析を支援。`);
+      t(`Collected and organized technical information from 10+ equipment and system observations.`, `Mengumpulkan dan menyusun informasi teknis dari lebih dari 10 observasi peralatan dan sistem.`, `10件以上の機器・システムの観察から技術情報を収集・整理。`);
+      t(`Contributed to an IoT-oriented monitoring concept connecting electrical measurement hardware with digital monitoring workflows.`, `Berkontribusi pada konsep pemantauan berorientasi IoT yang menghubungkan perangkat keras pengukuran listrik dengan alur kerja pemantauan digital.`, `電気計測ハードウェアとデジタルのモニタリング業務を結ぶ、IoT指向のモニタリング構想に貢献。`);
+      t(`Applied analytical thinking and project management principles to bridge electrical engineering needs with IoT implementation.`, `Menerapkan pemikiran analitis dan prinsip manajemen proyek untuk menjembatani kebutuhan teknik elektro dengan implementasi IoT.`, `分析的思考とプロジェクトマネジメントの原則を用い、電気工学のニーズとIoT実装の橋渡しを行った。`);
+      t(`Smart Socket Dual Channels IoT`, `Stopkontak Pintar IoT Dua Kanal`, `IoT対応デュアルチャネル・スマートソケット`);
+      t(`IoT & Hardware Developer — Individual Project`, `Pengembang IoT & Perangkat Keras — Proyek Individu`, `IoT・ハードウェアデベロッパー — 個人プロジェクト`);
+      t(`Smart Socket`, `Stopkontak Pintar`, `スマートソケット`);
+      t(`Switching`, `Pensaklaran`, `スイッチング`);
+      t(`Designed and developed a dual-channel smart socket prototype integrating electrical switching with IoT-based control.`, `Merancang dan mengembangkan prototipe stopkontak pintar dua kanal yang memadukan pensaklaran listrik dengan kontrol berbasis IoT.`, `電気的なスイッチングとIoT制御を統合したデュアルチャネルのスマートソケット試作機を設計・開発。`);
+      t(`Implemented 2 independent output channels for separate control of connected loads.`, `Mengimplementasikan 2 kanal keluaran independen untuk kontrol terpisah pada beban yang terhubung.`, `接続された負荷を個別に制御するため、2系統の独立した出力チャネルを実装。`);
+      t(`Developed and tested hardware and software functions, including switching, connectivity, and basic monitoring.`, `Mengembangkan dan menguji fungsi perangkat keras dan perangkat lunak, termasuk pensaklaran, konektivitas, dan pemantauan dasar.`, `スイッチング、接続性、基本的なモニタリングを含むハード・ソフト機能を開発・試験。`);
+      t(`Applied electrical circuits, basic programming, microprocessor systems, and IoT technologies.`, `Menerapkan rangkaian listrik, pemrograman dasar, sistem mikroprosesor, dan teknologi IoT.`, `電気回路、基礎的なプログラミング、マイクロプロセッサシステム、IoT技術を応用。`);
+
+      // Others
+      t(`06 Others`, `<b>06</b> Lainnya`, `<b>06</b> その他`);
+      t(`More about me`, `Lebih lanjut <span class="accent">tentang saya</span>`, `私について<span class="accent">もう少し</span>`);
+      t(`Aug 2023`, `Agu 2023`, `2023年8月`);
+      t(`International Summer School — Indonesia–Malaysia`, `Summer School Internasional — Indonesia–Malaysia`, `国際サマースクール — インドネシア・マレーシア`);
+      t(`Participated in an international academic program with cross-cultural learning and collaboration between Indonesian and Malaysian participants. Developed cross-cultural communication, teamwork, adaptability, and international networking skills.`, `Mengikuti program akademik internasional dengan pembelajaran lintas budaya dan kolaborasi antara peserta Indonesia dan Malaysia. Mengembangkan kemampuan komunikasi lintas budaya, kerja sama tim, adaptabilitas, dan jejaring internasional.`, `インドネシアとマレーシアの参加者が異文化学習と協働を行う国際的な学術プログラムに参加。異文化コミュニケーション、チームワーク、適応力、国際的なネットワーキング力を培った。`);
+      t(`// Software`, `// Perangkat Lunak`, `// ソフトウェア`);
+      t(`// Interpersonal`, null, `// 対人スキル`);
+      t(`Basic Programming`, `Pemrograman Dasar`, `基礎プログラミング`);
+      t(`Microprocessor Systems`, `Sistem Mikroprosesor`, `マイクロプロセッサシステム`);
+      t(`IoT Development Tools`, `Perangkat Pengembangan IoT`, `IoT開発ツール`);
+      t(`Technical Documentation`, `Dokumentasi Teknis`, `技術文書作成`);
+      t(`Basic Electrical/Control System Simulation`, `Simulasi Dasar Sistem Kelistrikan/Kontrol`, `電気・制御システムの基礎シミュレーション`);
+      t(`Analytical Thinking`, `Berpikir Analitis`, `分析的思考`);
+      t(`Project Coordination`, `Koordinasi Proyek`, `プロジェクト調整`);
+      t(`Leadership`, `Kepemimpinan`, `リーダーシップ`);
+      t(`Adaptability`, `Adaptabilitas`, `適応力`);
+      t(`Research & Data Analysis`, `Riset & Analisis Data`, `調査・データ分析`);
+      t(`Time Management`, `Manajemen Waktu`, `時間管理`);
+
+      // Pohon navigasi
+      t(`// Navigate`, `<b>//</b> Navigasi`, `<b>//</b> ナビゲーション`);
+      t(`Explore my path`, `Jelajahi <span class="accent">perjalanan</span> saya`, `私の<span class="accent">歩み</span>をたどる`);
+      t(`Drag to rotate · click a label to jump`, `Geser untuk memutar · klik label untuk menuju bagian`, `ドラッグで回転 · ラベルをクリックで移動`);
+      t(`3D model:`, `Model 3D:`, `3Dモデル：`);
+
+      // Contact & footer
+      t(`07 Contact`, `<b>07</b> Kontak`, `<b>07</b> お問い合わせ`);
+      t(`Let's talk.`, `Mari <span class="accent">bicara</span>.`, `<span class="accent">お話し</span>しましょう。`);
+      t(`Open to opportunities as a Junior Electrical Engineer / Electrical Engineer in the energy, power, or industrial sector.`, `Terbuka untuk peluang sebagai Junior Electrical Engineer / Electrical Engineer di sektor energi, tenaga listrik, atau industri.`, `エネルギー、電力、産業分野におけるジュニア電気エンジニア / 電気エンジニアとしての機会を探しています。`);
+      t(`Kab. Kampar, Riau, Indonesia`, null, `インドネシア、リアウ州、カンパル県`);
+      t(`All rights reserved.`, `Hak cipta dilindungi.`, `無断転載を禁じます。`);
+      t(`Sky photo:`, `Foto langit:`, `空の写真：`);
+
+      // Cari elemen yang punya terjemahan (paling dalam lebih dulu)
+      const norm = s => s.replace(/\s+/g, ' ').trim();
+      const reg = [];
+      function scan(el) {
+        if (/^(script|style|svg|canvas|noscript)$/i.test(el.tagName)) return false;
+        let hit = false;
+        for (const c of el.children) if (scan(c)) hit = true;
+        if (hit) return true;
+        const key = norm(el.textContent);
+        if (!D[key]) return false;
+        if (el.classList.contains('pill')) {
+          const n = [...el.childNodes].find(x => x.nodeType === 3 && x.nodeValue.trim());
+          if (!n) return false;
+          reg.push({ node: n, key, txt: n.nodeValue });
+          return true;
+        }
+        if (el.querySelector('svg,img,canvas,button')) return false;
+        reg.push({ el, key, html: el.innerHTML });
+        return true;
+      }
+      scan(document.body);
+
+      let current = 'en';
+      function apply(lang) {
+        const k = lang === 'id' ? 0 : lang === 'ja' ? 1 : -1;
+        reg.forEach(r => {
+          const tr = k < 0 ? null : D[r.key][k];
+          if (r.node) r.node.nodeValue = tr == null ? r.txt : tr;
+          else if (r.el.id === 'scrollText') setScrollText(tr == null ? r.key : tr, k === 1 && tr != null);
+          else r.el.innerHTML = tr == null ? r.html : tr;
+        });
+        current = lang;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+        const rs = document.getElementById('puzzleReset');
+        if (rs) rs.click();
+      }
+
+      document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { if (b.dataset.lang !== current) apply(b.dataset.lang); }));
+      let saved = 'en';
+      try { saved = localStorage.getItem('lang') || 'en'; } catch (e) {}
+      if (saved === 'id' || saved === 'ja') apply(saved);
+    })();
+  </script>
+  <script type="text/plain">
+    // Pohon 3D: titik navigasi. Posisi diambil dari POSISI; mode atur (?atur) untuk memilih titik dengan klik langsung di model.
+    (function initPohon() {
+      const mv = document.getElementById('pohon');
+      if (!mv) return;
+      // [posisi, arah permukaan] per titik. Nilai awal ini perkiraan; pakai mode atur untuk hasil tepat.
+      const POSISI = {
+        'hotspot-org':  ['-0.10m 1.70m -0.10m', '0m 1m 0m'],   // daun hijau
+        'hotspot-exp':  ['0.15m -0.10m 0.60m', '0m 0m 1m'],   // bunga merah di tengah
+        'hotspot-proj': ['-1.55m 1.05m 0.45m', '0m 0m 1m'],  // tangan patung
+        'hotspot-oth':  ['-0.90m -2.40m 0.20m', '0m 1m 0m']   // batu kosong
+      };
+      const NAMA = { 'hotspot-org': '03 Organization — daun hijau', 'hotspot-exp': '04 Experience — bunga merah tengah', 'hotspot-proj': '05 Projects — tangan patung', 'hotspot-oth': '06 Others — batu kosong' };
+      // Posisi hasil mode atur disimpan di browser ini (localStorage) dan menimpa nilai awal di atas
+      const KUNCI = 'pohonPosisi';
+      try { Object.assign(POSISI, JSON.parse(localStorage.getItem(KUNCI) || '{}')); } catch (e) {}
+      const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify(POSISI)); } catch (e) {} };
+      // Titik dipasang ulang (dilepas lalu dipasang lagi dengan atribut baru): cara ini yang dipakai model-viewer
+      // untuk membaca posisi hotspot, jadi tiap titik pasti pindah ke posisinya sendiri.
+      const pasang = () => Object.entries(POSISI).forEach(([name, [position, normal]]) => {
+        const el = mv.querySelector(`[slot="${name}"]`) || document.querySelector(`[data-slot-asal="${name}"]`);
+        if (!el) return;
+        el.dataset.slotAsal = name;
+        el.dataset.position = position;
+        el.dataset.normal = normal;
+        // Pindahkan lewat API resmi model-viewer agar tiap titik tidak menumpuk di tengah
+        if (mv.updateHotspot) mv.updateHotspot({ name, position, normal });
+      });
+      customElements.whenDefined('model-viewer').then(pasang);
+      mv.addEventListener('load', pasang);
+      if (mv.loaded) pasang();
+
+      if (new URLSearchParams(location.search).has('atur')) {
+        // MODE ATUR: pilih titik di panel, lalu klik bagian model yang diinginkan
+        const diam = () => {
+          mv.removeAttribute('auto-rotate'); mv.removeAttribute('autoplay');
+          mv.autoRotate = false; mv.autoplay = false;
+          if (mv.pause) mv.pause();
+        };
+        diam();
+        customElements.whenDefined('model-viewer').then(diam);
+        mv.addEventListener('load', diam);
+        const p = document.createElement('div');
+        p.id = 'atur';
+        p.innerHTML = '<b>MODE ATUR</b><br>1) pilih titik, 2) klik bagian model. Putar dengan drag. Tersimpan otomatis di browser ini.' + Object.keys(NAMA).map(k => `<button type="button" data-k="${k}" aria-pressed="false">${NAMA[k]}</button>`).join('') + '<button type="button" id="aturReset">Hapus simpanan &amp; muat ulang</button><div id="aturInfo" style="margin-top:6px;color:#9fe3ff">Pilih titik di atas, lalu klik model.</div><textarea readonly id="aturHasil"></textarea>';
+        document.body.appendChild(p);
+        const hasil = p.querySelector('#aturHasil');
+        let aktif = null, down = null;
+        const tulis = () => { hasil.value = 'const POSISI = ' + JSON.stringify(POSISI) + ';'; console.log(hasil.value); };
+        tulis();
+        p.querySelector('#aturReset').addEventListener('click', () => { try { localStorage.removeItem(KUNCI); } catch (e) {} location.reload(); });
+        p.querySelectorAll('button[data-k]').forEach(b => b.addEventListener('click', () => {
+          aktif = b.dataset.k;
+          // Kunci putaran selama memilih posisi, kursor jadi tanda bidik
+          mv.removeAttribute('camera-controls');
+          diam();
+          mv.style.cursor = 'crosshair';
+          info('Klik bagian model untuk titik ini.');
+          p.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        }));
+        const info = t => { p.querySelector('#aturInfo').textContent = t; };
+        // Pakai pointerdown/pointerup (fase capture) karena event klik biasa tidak sampai saat kontrol kamera model aktif
+        // Ditangkap di window agar tidak bisa dihalangi kontrol model atau lapisan lain
+        const diModel = e => { const k = mv.getBoundingClientRect(); return !p.contains(e.target) && e.clientX >= k.left && e.clientX <= k.right && e.clientY >= k.top && e.clientY <= k.bottom; };
+        addEventListener('pointerdown', e => { down = diModel(e) ? [e.clientX, e.clientY] : null; }, true);
+        addEventListener('pointerup', e => {
+          if (!down) return;
+          const geser = Math.hypot(e.clientX - down[0], e.clientY - down[1]);
+          down = null;
+          if (geser > 5) return; // ini drag untuk memutar, bukan klik
+          if (!aktif) { info('Pilih dulu salah satu titik di panel.'); return; }
+          const r = mv.positionAndNormalFromPoint(e.clientX, e.clientY);
+          if (!r) { info('Klik tidak mengenai model. Coba bagian lain.'); return; }
+          const b_k = aktif;
+          POSISI[aktif] = [r.position.toString(), r.normal.toString()];
+          simpan(); pasang(); tulis();
+          // Selesai menempatkan: putaran aktif lagi
+          mv.setAttribute('camera-controls', '');
+          mv.style.cursor = '';
+          aktif = null;
+          p.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+          info('Tersimpan: ' + NAMA[b_k] + ' → ' + POSISI[b_k][0] + '. Putar model, lalu pilih titik berikutnya.');
+        }, true);
+        // Di mode atur, klik pada titik tidak berpindah halaman
+        mv.addEventListener('click', e => { if (e.target.closest && e.target.closest('.pin')) e.preventDefault(); }, true);
+        return;
+      }
+      // Putaran berhenti saat kursor/jari di atas model, supaya titik mudah diklik
+      mv.addEventListener('pointerenter', () => { mv.autoRotate = false; });
+      mv.addEventListener('pointerleave', () => { mv.autoRotate = true; });
+    })();
+  </script>
+<style id="pohon-nav" media="not all">
+  #pohon { position:relative; height:min(80vh,680px); margin:1.5rem 0 3rem; touch-action:pan-y; }
+  #pohon canvas { display:block; width:100%; height:100%; }
+  #pohon .titik { position:absolute; left:0; top:0; display:flex; align-items:center; gap:.5rem; transform:translate(-9px,-50%); background:none; border:0; padding:0; white-space:nowrap; }
+  #pohon .titik i { width:18px; height:18px; border-radius:50%; background:#22d3ee; border:3px solid #fff; box-shadow:0 0 14px #22d3ee; }
+  #pohon .titik span { background:rgba(9,38,68,.85); color:#fff; border:1px solid #22d3ee; padding:.25rem .65rem; font-size:.8rem; font-weight:600; }
+  #pohon .titik:hover i, #pohon .titik:focus-visible i { transform:scale(1.35); }
+  #pohon .info { position:absolute; left:0; bottom:0; font-size:.7rem; opacity:.75; }
+</style>
+<script type="text/plain">
+  const URL_MODEL = 'Models/tree.glb';
+  // x: -0.5 (kiri) .. 0.5 (kanan), y: 0 (bawah) .. 1 (atas). Ubah untuk memindahkan titik.
+  const TITIK = [
+    { id: 'organization', x: -.28, y: .52 },
+    { id: 'experience',   x:  .28, y: .62 },
+    { id: 'projects',     x: -.18, y: .80 },
+    { id: 'others',       x:  .14, y: .90 }
+  ];
+  const section = document.getElementById('organization');
+  if (section) {
+    const box = document.createElement('div');
+    box.id = 'pohon';
+    box.innerHTML = '<div class="info">Memuat model…</div>';
+    const wrap = section.firstElementChild || section;
+    const judul = [...wrap.children].find(el => el.matches('h2') || el.querySelector('h2'));
+    judul ? judul.after(box) : wrap.prepend(box);
+    const info = box.querySelector('.info');
+    new IntersectionObserver((e, ob) => {
+      if (!e[0].isIntersecting) return;
+      ob.disconnect();
+      mulai(box, info).catch(err => { console.error(err); info.textContent = 'Model gagal dimuat. Buka lewat Live Server dan cek Models/tree.glb.'; });
+    }, { rootMargin: '600px' }).observe(box);
+  }
+
+  async function mulai(box, info) {
+    const cdn = 'https://cdn.jsdelivr.net/npm/three@0.160.0';
+    const THREE = await import(cdn + '/+esm');
+    const { GLTFLoader } = await import(cdn + '/examples/jsm/loaders/GLTFLoader.js/+esm');
+    const { DRACOLoader } = await import(cdn + '/examples/jsm/loaders/DRACOLoader.js/+esm');
+    const draco = new DRACOLoader().setDecoderPath(cdn + '/examples/jsm/libs/draco/');
+    const gltf = await new GLTFLoader().setDRACOLoader(draco).loadAsync(URL_MODEL);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, 1, .1, 100);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 2.2));
+    const sun = new THREE.DirectionalLight(0xffffff, 1.8); sun.position.set(3, 6, 5); scene.add(sun);
+
+    // Animasi tumbuh diputar sekali; ukuran dihitung dari pose akhir
+    const mixer = new THREE.AnimationMixer(gltf.scene);
+    let akhir = 0;
+    gltf.animations.forEach(clip => {
+      const a = mixer.clipAction(clip); a.setLoop(THREE.LoopOnce); a.clampWhenFinished = true; a.play();
+      akhir = Math.max(akhir, clip.duration);
+    });
+    mixer.setTime(akhir);
+    gltf.scene.updateMatrixWorld(true);
+    const bb = new THREE.Box3().setFromObject(gltf.scene, true);
+    const size = bb.getSize(new THREE.Vector3()), mid = bb.getCenter(new THREE.Vector3());
+    const skala = 4 / size.y;
+    const pohon = new THREE.Group();
+    gltf.scene.scale.multiplyScalar(skala);
+    gltf.scene.position.sub(new THREE.Vector3(mid.x, bb.min.y, mid.z).multiplyScalar(skala));
+    pohon.add(gltf.scene); scene.add(pohon); pohon.updateMatrixWorld(true);
+    const lebar = size.x * skala;
+
+    // Tempelkan tiap titik ke permukaan depan pohon
+    const ray = new THREE.Raycaster();
+    const titik = TITIK.map(t => {
+      const tujuan = new THREE.Vector3(t.x * lebar, t.y * 4, 0);
+      let pos = tujuan;
+      for (const [dx, dy] of [[0,0],[.1,0],[-.1,0],[0,.15],[0,-.15],[.22,0],[-.22,0]]) {
+        ray.set(new THREE.Vector3(tujuan.x + dx, tujuan.y + dy, 20), new THREE.Vector3(0, 0, -1));
+        const kena = ray.intersectObject(pohon, true)[0];
+        if (kena) { pos = kena.point; break; }
+      }
+      const el = document.createElement('button');
+      el.type = 'button'; el.className = 'titik';
+      el.innerHTML = '<i></i><span></span>';
+      el.onclick = () => document.getElementById(t.id)?.scrollIntoView({ behavior: 'smooth' });
+      box.append(el);
+      return { id: t.id, pos: pos.clone(), el };
+    });
+    box.prepend(renderer.domElement);
+    info.textContent = 'Geser untuk memutar · Model: "This tree is growing" oleh Conrad Justin (Sketchfab)';
+
+    function ukur() {
+      const w = box.clientWidth, h = box.clientHeight;
+      renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+      const t = Math.tan(THREE.MathUtils.degToRad(17.5));
+      const jarak = Math.max(2.4 / t, (lebar / 2 + .4) / (t * cam.aspect));
+      cam.position.set(0, 2.2, jarak); cam.lookAt(0, 2, 0);
+    }
+    new ResizeObserver(ukur).observe(box); ukur();
+
+    let putar = 0, x0 = null;
+    renderer.domElement.addEventListener('pointerdown', e => { x0 = e.clientX; renderer.domElement.setPointerCapture(e.pointerId); });
+    renderer.domElement.addEventListener('pointermove', e => { if (x0 !== null) { putar += (e.clientX - x0) * .008; x0 = e.clientX; } });
+    ['pointerup', 'pointercancel'].forEach(n => renderer.domElement.addEventListener(n, () => x0 = null));
+
+    let terlihat = false, tumbuh = false, lalu = performance.now();
+    new IntersectionObserver(e => { terlihat = e[0].isIntersecting; }, { threshold: .15 }).observe(box);
+    mixer.stopAllAction(); gltf.animations.forEach(c => mixer.clipAction(c).reset().play()); mixer.setTime(0);
+    const v = new THREE.Vector3();
+    renderer.setAnimationLoop(now => {
+      const dt = Math.min(.05, (now - lalu) / 1000); lalu = now;
+      if (!terlihat && tumbuh) return;
+      if (terlihat) tumbuh = true;
+      if (tumbuh) mixer.update(dt);
+      pohon.rotation.y = putar;
+      renderer.render(scene, cam);
+      titik.forEach(t => {
+        v.copy(t.pos).applyMatrix4(pohon.matrixWorld).project(cam);
+        t.el.style.left = (v.x + 1) / 2 * box.clientWidth + 'px';
+        t.el.style.top = (1 - v.y) / 2 * box.clientHeight + 'px';
+        // Label mengikuti bahasa menu atas
+        const teks = document.querySelector('a[href="#' + t.id + '"]')?.textContent.trim() || t.id;
+        const span = t.el.lastElementChild;
+        if (span.textContent !== teks) span.textContent = teks;
+      });
+    });
+  }
+</script>
+<script>
+  // Titik navigasi pohon 3D. Posisi = pecahan ukuran model dari titik tengahnya: [x kiri/kanan, y bawah/atas, z belakang/depan]
+  (function titikPohon() {
+    const mv = document.querySelector('model-viewer#pohon');
+    if (!mv) return;
+    const POSISI = {
+      'hotspot-org':  [ 0.40,  0.46,  0.10],
+      'hotspot-exp':  [-0.11,  0.40, -0.08],
+      'hotspot-proj': [-0.30,  0.31,  0.09],
+      'hotspot-oth':  [ 0.19,  0.06, -0.36]
+    };
+    const NAMA = { 'hotspot-org': '03 Organization', 'hotspot-exp': '04 Experience', 'hotspot-proj': '05 Projects', 'hotspot-oth': '06 Others' };
+    const atur = new URLSearchParams(location.search).has('atur');
+    if (atur) try { Object.assign(POSISI, JSON.parse(localStorage.getItem('pohonFraksi2') || '{}')); } catch (e) {}
+
+    function pasang() {
+      if (!mv.loaded || !mv.getDimensions) return;
+      const d = mv.getDimensions(), c = mv.getBoundingBoxCenter();
+      Object.entries(POSISI).forEach(([name, f]) => {
+        const position = `${c.x + f[0] * d.x}m ${c.y + f[1] * d.y}m ${c.z + f[2] * d.z}m`;
+        const el = mv.querySelector(`[slot="${name}"]`);
+        if (el) el.dataset.position = position;
+        mv.updateHotspot({ name, position });
+      });
+    }
+    mv.addEventListener('load', pasang);
+    customElements.whenDefined('model-viewer').then(pasang);
+
+    if (!atur) {
+      // Berhenti berputar hanya saat kursor di atas titik, supaya mudah diklik
+      mv.querySelectorAll('.pin').forEach(a => {
+        a.addEventListener('pointerenter', () => { mv.autoRotate = false; });
+        a.addEventListener('pointerleave', () => { mv.autoRotate = true; });
+      });
+      return;
+    }
+    mv.removeAttribute('auto-rotate'); mv.removeAttribute('autoplay');
+    const p = document.createElement('div');
+    p.id = 'atur';
+    p.innerHTML = '<b>MODE ATUR</b><br>Pilih titik, lalu geser slider.'
+      + Object.keys(NAMA).map(k => `<button type="button" data-k="${k}">${NAMA[k]}</button>`).join('')
+      + ['Kiri / kanan', 'Bawah / atas', 'Belakang / depan'].map((n, i) => `<label style="display:block;margin-top:6px">${n}<input type="range" data-i="${i}" min="-0.6" max="0.6" step="0.01" style="width:100%"></label>`).join('')
+      + '<textarea readonly></textarea>';
+    document.body.appendChild(p);
+    const geser = [...p.querySelectorAll('input')], hasil = p.querySelector('textarea');
+    let aktif;
+    const tulis = () => { hasil.value = 'const POSISI = ' + JSON.stringify(POSISI) + ';'; };
+    const pilih = k => {
+      aktif = k;
+      geser.forEach((g, i) => { g.value = POSISI[k][i]; });
+      p.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k)));
+    };
+    p.querySelectorAll('button').forEach(b => b.addEventListener('click', () => pilih(b.dataset.k)));
+    geser.forEach(g => g.addEventListener('input', () => {
+      POSISI[aktif][+g.dataset.i] = +g.value;
+      pasang(); tulis();
+      try { localStorage.setItem('pohonFraksi2', JSON.stringify(POSISI)); } catch (e) {}
+    }));
+    mv.addEventListener('click', e => { if (e.target.closest('.pin')) e.preventDefault(); }, true);
+    pilih('hotspot-org'); tulis();
+  })();
+</script>
+  <!-- SLIDE MODEL: blueprint 20 persen, memudar ke slide lain -->
+  <style id="fade-model">
+    body.fade-model { background-color:transparent !important; background-image:linear-gradient(rgba(159,214,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(159,214,255,.13) 1px,transparent 1px),linear-gradient(rgba(159,214,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(159,214,255,.055) 1px,transparent 1px),linear-gradient(to bottom, rgba(10,39,69,var(--luar)) var(--t1), rgba(10,39,69,.2) var(--t2), rgba(10,39,69,.2) var(--t3), rgba(10,39,69,var(--luar)) var(--t4)) !important; background-size:120px 120px,120px 120px,24px 24px,24px 24px,100% 100% !important; background-repeat:repeat,repeat,repeat,repeat,no-repeat !important; }
+    body section.slide-model, body section.slide-model model-viewer { background-color:transparent; }
+    body section.slide-model .glass { background:rgba(9,38,68,.2); }
+    /* Titik navigasi di model: dibuat pekat agar mudah terlihat */
+    body .pin { width:18px; height:18px; opacity:.9 !important; box-shadow:0 0 14px #5fd4ff; }
+    body .pin span { left:26px; font-size:.78rem; font-weight:700; color:#fff; background:rgba(6,28,52,.94); border:1.5px solid #5fd4ff; box-shadow:0 8px 24px rgba(3,18,34,.55); }
+    body .pin:hover span, body .pin:focus-visible span { background:#5fd4ff; color:#06203a; }
+    /* Tanpa angka pada label navigasi */
+    body .pin span { padding:7px 12px; }
+    body .pin span::before { display:none; }
+  </style>
+  <script>
+    (function fadeModel() {
+      const model = document.querySelector('model-viewer#pohon');
+      const sec = model && model.closest('section');
+      if (!sec) return;
+      const body = document.body;
+      // Opasitas slide lain mengikuti nilai blueprint yang sedang dipakai
+      const c = getComputedStyle(body).backgroundColor.match(/[\d.]+/g) || [];
+      body.style.setProperty('--luar', c.length === 4 ? c[3] : '.9');
+      sec.classList.add('slide-model');
+      function ukur() {
+        const r = sec.getBoundingClientRect(), atas = r.top + scrollY, bawah = atas + r.height;
+        const f = innerHeight * .4; // panjang peralihan
+        [atas - f / 2, atas + f / 2, bawah - f / 2, bawah + f / 2].forEach((v, i) => body.style.setProperty('--t' + (i + 1), v + 'px'));
+      }
+      ukur();
+      body.classList.add('fade-model');
+      new ResizeObserver(ukur).observe(body);
+      addEventListener('resize', ukur);
+      addEventListener('load', ukur);
+    })();
+  </script>
+  <!-- ZOOM ke titik Projects lalu pindah ke projects.html -->
+  <style id="zoom-projek">
+    #tirai { position:fixed; inset:0; z-index:300; background:#0a2745; opacity:0; pointer-events:none; transition:opacity .5s ease; }
+    #tirai.on { opacity:1; }
+    #sorot { position:fixed; inset:0; z-index:250; pointer-events:none; opacity:0; transition:opacity 1.2s ease; background:radial-gradient(circle at 50% 50%, transparent 0, transparent 17vmin, rgba(3,14,28,.55) 34vmin, rgba(3,14,28,.88) 75vmin); }
+    #sorot.on { opacity:1; }
+  </style>
+  <script>
+    (function zoomProjek() {
+      const mv = document.querySelector('model-viewer#pohon');
+      const pin = mv && mv.querySelector('[slot="hotspot-proj"]');
+      const pinOrg = mv && mv.querySelector('[slot="hotspot-org"]');
+      if (!pin || new URLSearchParams(location.search).has('atur')) return;
+      const tirai = document.createElement('div');
+      tirai.id = 'tirai';
+      document.body.appendChild(tirai);
+      const TUJUAN = 'projects.html';
+      let jalan = false;
+      const sorot = document.createElement('div');
+      sorot.id = 'sorot';
+      document.body.appendChild(sorot);
+
+      // Titik wajah patung: x/y/z = pecahan ukuran model dari tengahnya, sudut = putar kamera (derajat), jarak = makin kecil makin dekat
+      const WAJAH = { x: -0.6, y: 0.33, z: -0.55, sudut: -23, jarak: 0.16 };
+      try { Object.assign(WAJAH, JSON.parse(localStorage.getItem('wajahPatung') || '{}')); } catch (e) {}
+
+      const halus = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const campur = (a, b, t) => a + (b - a) * t;
+      function keadaan() {
+        const o = mv.getCameraOrbit(), g = mv.getCameraTarget();
+        return { th: o.theta, ph: o.phi, r: o.radius, x: g.x, y: g.y, z: g.z, fov: mv.getFieldOfView() };
+      }
+      function pasang(k) {
+        mv.cameraTarget = `${k.x}m ${k.y}m ${k.z}m`;
+        mv.cameraOrbit = `${k.th}rad ${k.ph}rad ${k.r}m`;
+        mv.fieldOfView = `${k.fov}deg`;
+        mv.jumpCameraToGoal();
+      }
+      function akhir(a) {
+        const d = mv.getDimensions(), c = mv.getBoundingBoxCenter();
+        const x = c.x + WAJAH.x * d.x, y = c.y + WAJAH.y * d.y, z = c.z + WAJAH.z * d.z;
+        let th = Math.atan2(x - c.x, z - c.z) + mv.turntableRotation + WAJAH.sudut * Math.PI / 180;
+        th = a.th + Math.atan2(Math.sin(th - a.th), Math.cos(th - a.th)); // putaran terpendek
+        return { th, ph: Math.PI * .47, r: a.r * WAJAH.jarak, x, y, z, fov: 18 };
+      }
+      function gerak(a, b, lama, saat, balik) {
+        return new Promise(selesai => {
+          const mulai = performance.now();
+          (function bingkai(kini) {
+            const laju = Math.min(1, Math.max(0, (kini - mulai) / lama)), t = balik ? 1 - laju : laju, e = halus(t);
+            const arah = halus(Math.min(1, t * 1.35)); // wajah lebih dulu ke tengah, baru makin dekat
+            pasang({ th: campur(a.th, b.th, arah), ph: campur(a.ph, b.ph, arah), x: campur(a.x, b.x, arah), y: campur(a.y, b.y, arah), z: campur(a.z, b.z, arah), r: a.r * Math.pow(b.r / a.r, e), fov: campur(a.fov, b.fov, e) });
+            if (saat) saat(t);
+            laju < 1 ? requestAnimationFrame(bingkai) : selesai();
+          })(mulai);
+        });
+      }
+      function bebaskan(r) {
+        mv.autoRotate = false;
+        mv.removeAttribute('camera-controls');
+        mv.minCameraOrbit = 'auto auto 0m';
+        mv.maxCameraOrbit = `auto auto ${r * 2}m`;
+        mv.minFieldOfView = '5deg';
+      }
+
+      // Titik tujuan zoom Organization: posisi titiknya di model. sudut = putar kamera (derajat), jarak = makin kecil makin dekat, naik = geser titik fokus ke atas (meter)
+      const ORG = { sudut: 0, jarak: 0.18, naik: 0 };
+      function akhirOrg(a) {
+        const c = mv.getBoundingBoxCenter();
+        const p = (pinOrg.dataset.position || '0m 0m 0m').split(/\s+/).map(parseFloat);
+        const x = p[0], y = p[1] + ORG.naik, z = p[2];
+        let th = Math.atan2(x - c.x, z - c.z) + mv.turntableRotation + ORG.sudut * Math.PI / 180;
+        th = a.th + Math.atan2(Math.sin(th - a.th), Math.cos(th - a.th)); // putaran terpendek
+        return { th, ph: Math.PI * .47, r: a.r * ORG.jarak, x, y, z, fov: 18 };
+      }
+
+      // Titik tujuan zoom Experience (bunga merah tengah), caranya sama dengan Organization
+      const pinExp = mv && mv.querySelector('[slot="hotspot-exp"]');
+      const EXP = { sudut: 0, jarak: 0.18, naik: 0 };
+      function akhirExp(a) {
+        const c = mv.getBoundingBoxCenter();
+        const p = (pinExp.dataset.position || '0m 0m 0m').split(/\s+/).map(parseFloat);
+        const x = p[0], y = p[1] + EXP.naik, z = p[2];
+        let th = Math.atan2(x - c.x, z - c.z) + mv.turntableRotation + EXP.sudut * Math.PI / 180;
+        th = a.th + Math.atan2(Math.sin(th - a.th), Math.cos(th - a.th)); // putaran terpendek
+        return { th, ph: Math.PI * .47, r: a.r * EXP.jarak, x, y, z, fov: 18 };
+      }
+
+      async function zoomKe(e, TUJUAN, titikAkhir) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        if (jalan) return;
+        jalan = true;
+        if (!mv.loaded || matchMedia('(prefers-reduced-motion:reduce)').matches) { location.href = TUJUAN; return; }
+        mv.closest('section').scrollIntoView({ behavior: 'smooth' });
+        const a = keadaan();
+        bebaskan(a.r);
+        try { sessionStorage.setItem('zoomBalik', JSON.stringify({ a, rot: mv.turntableRotation })); } catch (e) {}
+        mv.querySelectorAll('.pin').forEach(el => { el.style.visibility = 'hidden'; });
+        // 1) mundur dulu agar terlihat dari jauh, 2) mendekat pelan ke wajah patung
+        const jauh = { ...a, r: a.r * 1.45, ph: Math.PI * .47 };
+        await gerak(a, jauh, 900);
+        await gerak(jauh, titikAkhir(a), 2600, t => {
+          if (t > .3) sorot.classList.add('on');
+          if (t > .86) tirai.classList.add('on');
+        });
+        setTimeout(() => { location.href = TUJUAN; }, 350);
+      }
+      pin.addEventListener('click', e => zoomKe(e, TUJUAN, akhir), true);
+      if (pinOrg) pinOrg.addEventListener('click', e => zoomKe(e, 'organization.html', akhirOrg), true);
+      if (pinExp) pinExp.addEventListener('click', e => zoomKe(e, 'experience.html', akhirExp), true);
+
+      // Kembali lewat tombol Back browser: muat ulang tampilan model
+      addEventListener('pageshow', e => { if (e.persisted && jalan) location.replace(location.pathname + '?kembali#tree'); });
+
+      // Mode atur wajah: buka tema-blueprint.html?wajah
+      if (new URLSearchParams(location.search).has('wajah')) {
+        const siap = () => {
+          document.getElementById('welcomeBtn')?.click();
+          setTimeout(() => {
+            mv.closest('section').scrollIntoView();
+            const a = keadaan();
+            bebaskan(a.r);
+            mv.querySelectorAll('.pin').forEach(el => { el.style.visibility = 'hidden'; });
+            const p = document.createElement('div');
+            p.id = 'atur';
+            const SL = [['x', 'Kiri / kanan', -.6, .6], ['y', 'Bawah / atas', -.6, .6], ['z', 'Belakang / depan', -.6, .6], ['sudut', 'Sudut pandang', -180, 180], ['jarak', 'Jarak (kecil = dekat)', .15, 1]];
+            p.innerHTML = '<b>ATUR WAJAH PATUNG</b><br>Geser sampai wajah ada di tengah.' + SL.map(([k, n, mn, mx]) => `<label style="display:block;margin-top:6px">${n}<input type="range" data-k="${k}" min="${mn}" max="${mx}" step="${k === 'sudut' ? 1 : .01}" value="${WAJAH[k]}" style="width:100%"></label>`).join('') + '<textarea readonly></textarea>';
+            document.body.appendChild(p);
+            const hasil = p.querySelector('textarea');
+            const tampil = () => { pasang(akhir(a)); hasil.value = 'WAJAH = ' + JSON.stringify(WAJAH); };
+            p.querySelectorAll('input').forEach(i => i.addEventListener('input', () => {
+              WAJAH[i.dataset.k] = +i.value;
+              try { localStorage.setItem('wajahPatung', JSON.stringify(WAJAH)); } catch (e) {}
+              tampil();
+            }));
+            tampil();
+          }, 1400);
+        };
+        mv.loaded ? siap() : mv.addEventListener('load', siap, { once: true });
+      }
+
+      // Kembali dari projects.html: lewati layar Welcome dan langsung ke slide model
+      // Saat kembali, animasi tadi diputar terbalik: dari wajah patung mundur ke tampilan semula
+      const batas = { min: mv.minCameraOrbit, max: mv.maxCameraOrbit, minFov: mv.minFieldOfView };
+      let simpanan = null;
+      try { simpanan = JSON.parse(sessionStorage.getItem('zoomBalik')); } catch (e) {}
+      if (simpanan || new URLSearchParams(location.search).has('kembali')) {
+        jalan = true;
+        tirai.style.transition = 'none';
+        tirai.classList.add('on'); // tutup layar selama halaman disiapkan
+        const balik = () => {
+          document.getElementById('welcomeBtn')?.click();
+          setTimeout(async () => {
+            try { sessionStorage.removeItem('zoomBalik'); } catch (e) {}
+            mv.closest('section').scrollIntoView({ behavior: 'instant' });
+            // Kembali tanpa animasi terbalik: langsung tampilkan slide model
+            tirai.style.transition = ''; tirai.classList.remove('on'); jalan = false;
+            return;
+            mv.autoRotate = false;
+            if (simpanan) mv.resetTurntableRotation(simpanan.rot);
+            const a = simpanan ? simpanan.a : keadaan();
+            bebaskan(a.r);
+            mv.querySelectorAll('.pin').forEach(el => { el.style.visibility = 'hidden'; });
+            const jauh = { ...a, r: a.r * 1.45, ph: Math.PI * .47 };
+            const wajah = akhir(a);
+            sorot.style.transition = 'none';
+            sorot.classList.add('on');
+            pasang(wajah);
+            await new Promise(r => setTimeout(r, 250));
+            tirai.style.transition = '';
+            sorot.style.transition = '';
+            await gerak(jauh, wajah, 2600, t => {
+              if (t < .86) tirai.classList.remove('on');
+              if (t < .3) sorot.classList.remove('on');
+            }, true);
+            await gerak(a, jauh, 900, null, true);
+            mv.minCameraOrbit = batas.min;
+            mv.maxCameraOrbit = batas.max;
+            mv.minFieldOfView = batas.minFov;
+            mv.setAttribute('camera-controls', '');
+            mv.querySelectorAll('.pin').forEach(el => { el.style.visibility = ''; });
+            mv.autoRotate = true;
+            jalan = false;
+          }, 1500);
+        };
+        mv.loaded ? balik() : mv.addEventListener('load', balik, { once: true });
+        // Jika model gagal dimuat, layar tetap dibuka
+        setTimeout(() => { if (!mv.loaded) { document.getElementById('welcomeBtn')?.click(); tirai.style.transition = ''; tirai.classList.remove('on'); jalan = false; } }, 8000);
+      }
+    })();
+  </script>
+  <!-- RED PRINT (nonaktif): hapus atribut media="not all" di bawah ini untuk mengaktifkan tema merah. -->
+  <style id="red-print" media="not all">
+    html { background:#2b0707; }
+    body { background-color:rgba(46,7,7,.90); color:#f3d4cf; background-image:linear-gradient(rgba(255,170,160,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,170,160,.13) 1px,transparent 1px),linear-gradient(rgba(255,170,160,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,170,160,.055) 1px,transparent 1px); }
+    body::after { border-color:rgba(255,205,198,.28); }
+    body .text-neutral-400 { color:#e8b9b2; }
+    body .text-neutral-500, body .text-neutral-600 { color:#c08b85; }
+    body .text-gold { color:#ffc58f; }
+    body .text-red, body [class*="hover:text"].text-red { color:#ff5a47; }
+    body .accent { color:#ff5a47 !important; }
+    body li::marker { color:#ff5a47 !important; }
+    body .bg-red { background:#ff3b2a; box-shadow:0 0 16px rgba(255,59,42,.6); }
+    body .bg-red.text-white { color:#fff !important; }
+    body .bg-red.text-white:hover { background:#fff; color:#2b0707 !important; }
+    #welcomeBtn::before { border-color:rgba(255,90,71,.6); }
+    #welcomeBtn .bg-cream { background:#2b0707; }
+    .eyebrow { color:#e0aaa4; }
+    .eyebrow::before { background:linear-gradient(#ff5a47,#ff5a47) center / 100% 1px no-repeat; border-left:1px solid #ff5a47; border-right:1px solid #ff5a47; }
+    .eyebrow b { color:#ff5a47; }
+    .nav-link { color:#e8b9b2; }
+    body .glass { background:rgba(46,7,7,.76); border-color:rgba(255,170,160,.34); }
+    body [class*="border-white/"] { border-color:rgba(255,170,160,.28); }
+    .tag { border-color:rgba(255,170,160,.35); color:#f7dcd7; }
+    .tag-r { border-color:#ff5a47; color:#ff5a47; }
+    .pill { background:#4a0f0d; color:#fff1ef; box-shadow:0 0 0 1px rgba(255,217,211,.5); }
+    .pill.hot { background:#ff3b2a; color:#fff; box-shadow:0 0 22px rgba(255,90,71,.45); }
+    .outline-text { -webkit-text-stroke:1px rgba(255,170,160,.3); }
+    .wave path { stroke:#ff5a47; }
+    .tl::before { background:linear-gradient(#ff5a47, rgba(255,170,160,.18)); }
+    ::selection { background:#ff5a47; color:#fff; }
+    .pulse-dot { box-shadow:0 0 8px #ff5a47; }
+    #intro { background:rgba(46,7,7,.68); }
+    #introCurtain { background:radial-gradient(circle at 50% 50%, #ff5a47 0%, #8a1d14 45%, #2b0707 80%); }
+    .skema path { stroke:#ffd9d3; }
+    .skema text { fill:#ff5a47; }
+    /* Menu atas dan pilihan bahasa */
+    body header nav.glass, body header .lang.glass, body header #mobileMenu.glass { background:rgba(46,7,7,.25); border:1px solid rgba(255,217,211,.38); box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 8px 24px rgba(30,3,3,.28); }
+    .lang button { color:#e8b9b2; }
+    .lang button[aria-pressed="true"] { background:#ff3b2a; color:#fff; box-shadow:0 0 14px rgba(255,59,42,.45); }
+    @media (min-width:1024px){
+      #portraitWrap::before { border:1px dashed rgba(255,217,211,.45); background:radial-gradient(closest-side, rgba(255,90,71,.34), rgba(255,90,71,.08) 62%, transparent); }
+      #home .hero-kiri, #home .hero-kanan, #statement { text-shadow:0 2px 14px rgba(40,5,5,.95); }
+    }
+    /* Skill puzzle */
+    #pills .pill path { fill:#4a0f0d; stroke:rgba(255,217,211,.75); }
+    #pills .pill.hot path { fill:#ff3b2a; }
+    /* Pohon 3D dan titik navigasi */
+    #pohon { --progress-bar-color:#ff5a47; }
+    .pin { background:#ff5a47; }
+    .pin span { color:#fff1ef; background:rgba(46,7,7,.45); border-color:rgba(255,217,211,.5); box-shadow:0 8px 24px rgba(30,3,3,.35); }
+    .pin span::before { background:#ff5a47; color:#fff; }
+    .pin:hover span, .pin:focus-visible span { background:#ff5a47; color:#fff; }
+    .pin:hover span::before, .pin:focus-visible span::before { background:#2b0707; color:#ff5a47; }
+    @keyframes pinPulse { 0%{ box-shadow:0 0 0 0 rgba(255,90,71,.75); } 70%{ box-shadow:0 0 0 12px rgba(255,90,71,0); } 100%{ box-shadow:0 0 0 0 rgba(255,90,71,0); } }
+    .hs { color:#fff1ef; background:rgba(46,7,7,.45); border-color:rgba(255,217,211,.5); box-shadow:0 8px 24px rgba(30,3,3,.35); }
+    .hs::before { background:#ff5a47; color:#fff; }
+    .hs:hover, .hs:focus-visible { background:#ff5a47; color:#fff; box-shadow:0 0 18px rgba(255,90,71,.55); }
+    .hs:hover::before, .hs:focus-visible::before { background:#2b0707; color:#ff5a47; }
+    body.fade-model { background-image:linear-gradient(rgba(255,170,160,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,170,160,.13) 1px,transparent 1px),linear-gradient(rgba(255,170,160,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,170,160,.055) 1px,transparent 1px),linear-gradient(to bottom, rgba(46,7,7,var(--luar)) var(--t1), rgba(46,7,7,.2) var(--t2), rgba(46,7,7,.2) var(--t3), rgba(46,7,7,var(--luar)) var(--t4)) !important; }
+    body section.slide-model .glass { background:rgba(46,7,7,.2); }
+    body .pin { box-shadow:0 0 14px #ff5a47; }
+    body .pin span { color:#fff; background:rgba(40,6,6,.94); border:1.5px solid #ff5a47; box-shadow:0 8px 24px rgba(30,3,3,.55); }
+    body .pin:hover span, body .pin:focus-visible span { background:#ff5a47; color:#fff; }
+    /* Layar zoom saat pindah halaman */
+    #tirai { background:#2b0707; }
+    #sorot { background:radial-gradient(circle at 50% 50%, transparent 0, transparent 17vmin, rgba(20,2,2,.55) 34vmin, rgba(20,2,2,.88) 75vmin); }
+  </style>
+</body>
+</html>

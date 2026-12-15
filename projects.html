@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projects | Teddy Khairunnas Saputra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    @property --c { syntax:'<color>'; inherits:true; initial-value:#f28c62; }
+    @property --sx { syntax:'<length-percentage>'; inherits:true; initial-value:50%; }
+    @property --sy { syntax:'<length-percentage>'; inherits:true; initial-value:41%; }
+    @property --fy { syntax:'<length-percentage>'; inherits:true; initial-value:63%; }
+    @property --h { syntax:'<length-percentage>'; inherits:true; initial-value:53%; }
+    @property --ang { syntax:'<angle>'; inherits:true; initial-value:-5deg; }
+    html, body { height:100%; overflow:hidden; }
+    /* Latar panggung showcase: warna tema (--c) tetap, tetapi cahaya jatuh ke robot (--sx, --sy) dan tepi layar lebih gelap.
+       --sx/--sy = titik sorot (tengah robot), --fy = tinggi lantai tempat robot berdiri. */
+    body { font-family:'Bricolage Grotesque',sans-serif; color:#2a140c; --c:#f28c62; --sx:50%; --sy:41%; --fy:63%; --h:53%; --ang:-5deg;
+      transition:--c .7s ease, --sx .6s ease, --sy .6s ease, --fy .6s ease, --h .6s ease, --ang 1.1s ease;
+      background:
+        radial-gradient(ellipse 50% 64% at var(--sx) var(--sy), color-mix(in srgb, var(--c) 50%, #fff) 0%, color-mix(in srgb, var(--c) 80%, #fff) 40%, transparent 80%),
+        radial-gradient(ellipse 125% 108% at var(--sx) var(--sy), var(--c) 0%, color-mix(in srgb, var(--c) 76%, #000) 100%); }
+    /* Berkas cahaya dari atas ke robot */
+    body::before { content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+      background:conic-gradient(from 148deg at var(--sx) -6%, transparent 0deg, rgba(255,255,255,.34) 20deg, rgba(255,255,255,.34) 44deg, transparent 64deg);
+      -webkit-mask-image:linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 55%, transparent 92%);
+      mask-image:linear-gradient(180deg, #000 0%, rgba(0,0,0,.55) 55%, transparent 92%); }
+    /* Lantai di bawah robot: cincin tipis, bayangan, dan kolam cahaya */
+    body::after { content:''; position:fixed; inset:0; z-index:0; pointer-events:none; transition:opacity .4s;
+      background:
+        radial-gradient(ellipse 23% 4.6% at var(--sx) var(--fy), transparent 90%, rgba(255,255,255,.75) 95%, transparent 100%),
+        radial-gradient(ellipse 26% 3.4% at var(--sx) var(--fy), rgba(30,10,5,.4) 0%, transparent 100%),
+        radial-gradient(ellipse 34% 8.5% at var(--sx) var(--fy), rgba(255,255,255,.55) 0%, rgba(255,255,255,.16) 55%, transparent 100%); }
+    body.fokus { --sy:50%; --fy:72%; --h:62%; }
+    body.pecah { --sx:calc(50% + 170px); --sy:50%; }
+    body.lanjut { --sx:28%; --sy:50%; --fy:72%; --h:62%; }
+    body.pecah::after { opacity:0; }
+    /* Ruang: tembok di belakang (sampai garis cakrawala --h) dan lantai berperspektif seperti dilihat dari atas */
+    .ruang { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+    .tembok { position:absolute; left:0; right:0; top:0; height:var(--h);
+      background:
+        radial-gradient(ellipse 55% 95% at var(--sx) 62%, color-mix(in srgb, var(--c) 48%, #fff) 0%, color-mix(in srgb, var(--c) 82%, #fff) 42%, transparent 88%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 2px, transparent 2px 180px),
+        linear-gradient(180deg, color-mix(in srgb, var(--c) 70%, #000) 0%, color-mix(in srgb, var(--c) 88%, #000) 100%); }
+    .tembok::after { content:''; position:absolute; left:0; right:0; bottom:0; height:3.4vh; background:linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,.12)); box-shadow:0 -2px 0 rgba(0,0,0,.12); }
+    .lantai { position:absolute; left:0; right:0; top:var(--h); bottom:0; overflow:hidden; perspective:700px; perspective-origin:var(--sx) 0%;
+      background:linear-gradient(180deg, color-mix(in srgb, var(--c) 62%, #000), color-mix(in srgb, var(--c) 80%, #fff)); }
+    .lantai i { position:absolute; left:-60%; width:220%; top:0; height:600px; transform-origin:50% 0; transform:rotateX(68deg);
+      background:linear-gradient(90deg, rgba(255,255,255,.34) 0 3px, transparent 3px), linear-gradient(180deg, rgba(255,255,255,.34) 0 3px, transparent 3px);
+      background-size:150px 120px; }
+    .lantai::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 42% 80% at var(--sx) 24%, rgba(255,255,255,.42), transparent 72%); }
+    .lantai::after { content:''; position:absolute; left:0; right:0; top:0; height:30%; background:linear-gradient(180deg, color-mix(in srgb, var(--c) 62%, #000), transparent); }
+    /* Studio foto dengan backdrop kain: dinding dan lantai dipisah garis pertemuan yang lembut (di --h), lantai sedikit lebih gelap,
+       seluruh latar bertekstur kain (lipatan lebar, bercak, serat halus). Cahaya lembut di belakang objek, sudut layar sedikit gelap,
+       dan bayangan buram di bawah objek yang melayang. */
+    body::before, .lantai, .tembok::after { display:none; }
+    .tembok { height:100%;
+      background:
+        linear-gradient(calc(180deg + var(--ang)), transparent calc(var(--h) - 1.4%), rgba(255,255,255,.26) var(--h), transparent calc(var(--h) + 1.6%)),
+        linear-gradient(calc(180deg + var(--ang)), transparent calc(var(--h) - 3%), rgba(0,0,0,.2) calc(var(--h) + 3%), rgba(0,0,0,.3) 100%),
+        radial-gradient(ellipse 55% 28% at var(--sx) calc(var(--h) + 14%), rgba(255,255,255,.2), transparent 72%),
+        radial-gradient(ellipse 70% 62% at var(--sx) 34%, color-mix(in srgb, var(--c) 74%, #fff) 0%, transparent 72%),
+        radial-gradient(ellipse 130% 115% at 50% 40%, transparent 55%, rgba(0,0,0,.24) 100%),
+        linear-gradient(180deg, color-mix(in srgb, var(--c) 92%, #fff) 0%, var(--c) 100%); }
+    /* Tekstur kain: serat tenun halus + butiran + lipatan memanjang ke bawah, dicampur dengan mode overlay */
+    .ruang::after { content:''; position:absolute; inset:0; mix-blend-mode:overlay; opacity:.6;
+      background:
+        repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 1px, transparent 1px 3px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .0035' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+      background-size:auto, auto, 220px 220px, 900px 900px; }
+    body::after { filter:blur(6px);
+      background:
+        radial-gradient(ellipse 20% 3.4% at var(--sx) var(--fy), rgba(0,0,0,.38) 0%, transparent 100%),
+        radial-gradient(ellipse 32% 7% at var(--sx) var(--fy), rgba(0,0,0,.16) 0%, transparent 100%); }
+    button { font:inherit; color:inherit; cursor:pointer; border:0; background:none; }
+    button:focus-visible, a:focus-visible { outline:3px solid #2a140c; outline-offset:2px; }
+    .hex { flex:none; display:grid; place-items:center; width:52px; height:58px; background:#2a140c; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); position:relative; font-weight:800; font-size:.95rem; }
+    .hex::before { content:''; position:absolute; inset:3px; background:#fff; clip-path:inherit; }
+    .hex i { position:relative; font-style:normal; }
+
+    /* Kiri atas: Back */
+    .kembali { position:fixed; z-index:30; top:1.4rem; left:1.6rem; display:flex; align-items:center; gap:.8rem; text-decoration:none; color:inherit; }
+    .kembali b { display:block; font-size:1.05rem; }
+    .kembali small { display:block; font-size:.78rem; opacity:.8; }
+
+    /* Kanan atas: judul halaman dan info heksagon */
+    .info-kanan { position:fixed; z-index:20; top:1rem; right:1.6rem; }
+    .info-kanan h1 { text-align:right; text-transform:uppercase; color:#fff; font-weight:800; font-size:1.9rem; letter-spacing:.01em; opacity:.85; margin-bottom:.6rem; }
+    .baris { display:flex; align-items:center; gap:.8rem; margin-bottom:.35rem; }
+    .baris b { display:block; font-size:.9rem; }
+    .baris small { display:block; text-transform:uppercase; letter-spacing:.14em; font-size:.6rem; opacity:.75; }
+    .baris.utama b { font-size:1.25rem; }
+    .baris:not(.utama) { margin-left:1.6rem; }
+    .baris:not(.utama) .hex { width:40px; height:45px; font-size:.75rem; }
+
+    /* Tengah: judul raksasa di belakang objek */
+    .nama { position:fixed; z-index:1; left:50%; top:42%; transform:translate(-50%,-50%); white-space:nowrap; color:#fff; font-weight:800; letter-spacing:-.04em; line-height:1; pointer-events:none; }
+    .nama.muncul { animation:naik .6s cubic-bezier(.2,.8,.2,1); }
+    @keyframes naik { from { opacity:0; transform:translate(-50%,-35%); } }
+    .objek { position:fixed; z-index:2; left:50%; top:41%; width:min(62vw, 920px); height:58vh; transform:translate(-50%,-50%); transition:left .6s ease, top .6s ease, width .6s ease, height .6s ease; }
+    .item { position:absolute; inset:0; display:none; }
+    .item.on { display:block; animation:masuk-objek .7s cubic-bezier(.2,.8,.2,1); }
+    @keyframes masuk-objek { from { opacity:0; transform:translateX(60px) scale(.94); } }
+    .item > svg, .item > img { display:block; width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 26px 26px rgba(70,25,10,.3)); }
+    model-viewer { display:block; width:100%; height:100%; --poster-color:transparent; --progress-bar-color:#2a140c; --min-hotspot-opacity:1; cursor:grab; }
+
+    /* Deretan pilihan bulat */
+    .pilihan { position:fixed; z-index:20; left:50%; bottom:6.4rem; transform:translateX(-50%); display:flex; align-items:center; gap:.9rem; }
+    .panah { width:34px; height:34px; border-radius:50%; background:#fff; font-weight:800; font-size:1.1rem; box-shadow:0 4px 12px rgba(70,25,10,.18); }
+    .bulat { position:relative; width:68px; height:68px; border-radius:999px; background:rgba(255,255,255,.75); border:3px solid #fff; padding:6px; box-shadow:0 6px 16px rgba(70,25,10,.2); transition:height .35s ease, transform .35s ease; display:flex; flex-direction:column; align-items:center; gap:.45rem; }
+    .bulat svg, .bulat img { width:100%; height:50px; flex:none; object-fit:contain; }
+    .bulat.on { height:108px; transform:translateY(-12px); background:#fff; }
+    .bulat.on::after { content:''; width:22px; height:22px; flex:none; border-radius:50%; border:6px solid #2a140c; background:var(--c); }
+    .label-pilih { position:absolute; top:calc(100% + .35rem); font-size:.85rem; font-weight:600; white-space:nowrap; display:none; left:50%; transform:translateX(-50%); }
+    .bulat.on .label-pilih { display:block; }
+
+    /* Pilihan berputar tanpa ujung: yang terpilih selalu di tengah */
+    .lintasan { position:relative; height:68px; }
+    .lintasan .bulat { position:absolute; left:50%; bottom:0; margin-left:-34px; transform:translateX(var(--x, 0px)); transition:transform .45s cubic-bezier(.2,.8,.2,1), height .35s ease, opacity .35s ease; }
+    .lintasan .bulat.on { transform:translate(var(--x, 0px), -12px); }
+    @media (max-width:820px) { .lintasan { height:56px; } .lintasan .bulat { margin-left:-28px; } }
+
+    @media (min-width:821px) and (max-width:1300px) { .deskripsi { bottom:15rem !important; } }
+
+    /* Bawah: deskripsi dan tombol */
+    .deskripsi { position:fixed; z-index:20; left:1.6rem; bottom:6.2rem; max-width:min(21rem, 24vw); font-size:.88rem; line-height:1.45; }
+    .deskripsi b { display:block; margin-bottom:.35rem; font-size:.95rem; line-height:1.25; }
+    .bawah { position:fixed; z-index:20; left:1.6rem; right:1.6rem; bottom:1.2rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; pointer-events:none; }
+    .aksi { pointer-events:auto; display:flex; align-items:center; gap:.6rem; font-weight:600; font-size:.9rem; text-decoration:none; color:inherit; }
+    .aksi kbd { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:#fff; font:800 .85rem 'Bricolage Grotesque',sans-serif; box-shadow:0 4px 12px rgba(70,25,10,.18); }
+    .hitung { display:flex; align-items:center; gap:.7rem; font-weight:800; font-size:.8rem; }
+    .garis { width:130px; height:16px; border-radius:99px; background:#fff; padding:3px; }
+    .garis i { display:block; height:100%; border-radius:99px; background:#2a140c; transition:width .5s ease; }
+    [hidden] { display:none !important; }
+
+    /* Mode detail: robot terpecah dan daftar part */
+    body.fokus .pilihan, body.fokus .deskripsi, body.fokus .info-kanan .baris, body.fokus .hitung,
+    body.lanjut .pilihan, body.lanjut .deskripsi, body.lanjut .info-kanan .baris, body.lanjut .hitung { display:none; }
+    body.lanjut .nama { opacity:0; }
+    body.lanjut #detail { visibility:hidden; }
+    body.lanjut .objek { left:27%; top:50%; width:50vw; height:80vh; }
+    body.fokus .objek { top:50%; width:min(80vw, 1200px); height:80vh; }
+    body.fokus .nama { opacity:.35; }
+    body.pecah .nama { opacity:0; }
+    body.pecah .objek { left:calc(50% + 170px); top:50%; width:calc(100vw - 370px); height:96vh; }
+    .parts { position:fixed; z-index:25; left:1.2rem; top:5.8rem; bottom:4.8rem; width:320px; overflow-y:auto; display:none; }
+    body.pecah .parts.on { display:block; }
+    .parts button { display:block; width:100%; text-align:left; margin-bottom:.45rem; padding:.6rem .75rem; border-radius:14px; background:rgba(255,255,255,.72); }
+    .parts button b { display:block; font-size:.88rem; }
+    .parts button span { display:block; margin-top:.15rem; font-size:.75rem; line-height:1.35; opacity:.8; }
+    .parts button.pilih { background:#2a140c; color:#fff; }
+    /* Rincian part: hanya tampil saat part dipilih */
+    .parts button .rinci { display:none; opacity:1; margin-top:.55rem; padding-top:.5rem; border-top:1px solid rgba(255,255,255,.28); }
+    .parts button.pilih .rinci { display:block; }
+    .parts button .poin { position:relative; opacity:1; margin-top:.35rem; padding-left:.9rem; font-size:.74rem; line-height:1.45; }
+    .parts button .poin::before { content:'\2022'; position:absolute; left:0; }
+    .titik { width:26px; height:28px; clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:#2a140c; color:#fff; font-weight:800; font-size:.72rem; opacity:0; pointer-events:none; transition:opacity .3s; }
+    body.pecah.selesai .titik { opacity:1; pointer-events:auto; }
+    .titik.pilih { background:#fff; color:#2a140c; }
+
+    /* Tombol More detail (kanan layar) dan panel penjelasan di kanan; robot pindah ke kiri dalam keadaan utuh */
+    .lebih { position:fixed; z-index:22; right:1.6rem; top:50%; transform:translateY(-50%); display:flex; align-items:center; gap:.6rem; padding:.55rem .6rem .55rem 1.1rem; border-radius:99px; background:#fff; font-weight:700; font-size:.9rem; box-shadow:0 6px 18px rgba(70,25,10,.22); transition:transform .25s ease; }
+    .lebih:hover { transform:translateY(-50%) translateX(-4px); }
+    .lebih kbd { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:#2a140c; color:#fff; font:800 .85rem 'Bricolage Grotesque',sans-serif; }
+    .lebih { display:none; }
+    body.fokus .lebih { display:flex; }
+    .more-panel { position:fixed; z-index:25; right:1.6rem; top:5.2rem; bottom:4.6rem; width:min(46vw, 660px); overflow:hidden; flex-direction:column; border-radius:20px; background:rgba(255,255,255,.84); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:0 14px 44px rgba(40,15,5,.28); display:none; }
+    body.lanjut .more-panel { display:flex; animation:masuk-more .5s cubic-bezier(.2,.8,.2,1); }
+    @keyframes masuk-more { from { opacity:0; transform:translateX(40px); } }
+    .tutup-more { flex:none; padding:.4rem .85rem; border-radius:99px; background:#2a140c; color:#fff; font-weight:700; font-size:.8rem; }
+    .more-kepala { flex:none; display:flex; align-items:center; gap:.6rem; padding:.9rem 1.2rem .7rem; border-bottom:1px solid rgba(42,20,12,.14); }
+    .blank-tab { flex:1; display:flex; flex-wrap:wrap; gap:.4rem; }
+    .btab { display:flex; align-items:center; gap:.4rem; padding:.25rem .75rem .25rem .3rem; border-radius:99px; background:rgba(42,20,12,.09); font-weight:700; font-size:.78rem; }
+    .btab i { display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:#fff; font-style:normal; font-size:.72rem; }
+    .btab.on { background:#2a140c; color:#fff; }
+    .btab.on i { background:var(--c); color:#2a140c; }
+    .more-isi { flex:1; min-height:0; overflow-y:auto; padding:1.2rem 1.6rem 1.4rem; }
+    .more-bawah { flex:none; display:flex; justify-content:space-between; gap:.6rem; padding:.7rem 1.2rem; border-top:1px solid rgba(42,20,12,.14); }
+    .bnav { padding:.4rem .95rem; border-radius:99px; background:#2a140c; color:#fff; font-weight:700; font-size:.8rem; }
+    .bnav:disabled { opacity:.3; cursor:default; }
+    .more-panel h3 { font-size:1.55rem; line-height:1.2; margin-bottom:.8rem; }
+    .more-panel p { font-size:.95rem; line-height:1.55; margin-bottom:.9rem; clear:both; }
+    .more-panel ul { margin:0 0 .5rem 1.15rem; list-style:disc; }
+    .more-panel ul ul { margin-top:.5rem; list-style:circle; }
+    .more-panel ol { margin:0 0 .8rem 1.25rem; list-style:decimal; }
+    .more-panel li { font-size:.9rem; line-height:1.5; margin-bottom:.6rem; }
+    .more-panel code { padding:.05rem .32rem; border-radius:5px; background:rgba(42,20,12,.1); font-size:.86em; }
+    .more-panel .tabel { overflow-x:auto; margin:.4rem 0 .4rem; }
+    .more-panel table { width:100%; border-collapse:collapse; font-size:.85rem; }
+    .more-panel th, .more-panel td { border:1px solid rgba(42,20,12,.28); padding:.4rem .65rem; text-align:left; }
+    .more-panel th { background:#2a140c; color:#fff; font-size:.8rem; }
+    .more-panel td[rowspan] { text-align:center; font-weight:700; background:rgba(42,20,12,.07); }
+    .more-panel h4 { font-size:1.05rem; line-height:1.3; margin:1.1rem 0 .5rem; }
+    .more-panel .cap { font-weight:700; font-size:.85rem; margin:.8rem 0 .4rem; }
+    .more-panel .angka th, .more-panel .angka td { text-align:center; padding:.3rem .45rem; font-size:.8rem; }
+    .more-panel .angka tr.rata td { font-weight:700; background:rgba(42,20,12,.07); }
+
+    @media (max-width:820px) {
+      .kembali { left:1rem; top:1rem; }
+      .kembali small { display:none; }
+      .info-kanan { right:1rem; top:.8rem; }
+      .info-kanan h1 { font-size:1.2rem; }
+      .baris:not(.utama) { display:none; }
+      .baris.utama .hex { width:40px; height:45px; }
+      .baris.utama b { font-size:.95rem; }
+      .objek { width:100vw; height:42vh; top:40%; }
+      body { --sy:40%; --fy:57%; --h:46%; }
+      body.fokus { --sy:50%; --fy:76%; --h:66%; }
+      body.pecah { --sx:50%; --sy:35%; }
+      .nama { top:26%; }
+      .deskripsi { left:1rem; right:1rem; max-width:none; bottom:auto; top:62%; text-align:center; font-size:.78rem; }
+      .pilihan { bottom:5.4rem; gap:.5rem; }
+      .bulat { width:56px; height:56px; }
+      .bulat svg, .bulat img { height:38px; }
+      .bulat.on { height:90px; }
+      .label-pilih { display:none !important; }
+      .bawah { left:1rem; right:1rem; }
+      .hitung { display:none; }
+      body.fokus .objek { width:100vw; height:66vh; }
+      body.pecah .objek { left:50%; top:35%; width:100vw; height:52vh; }
+      .parts { left:.6rem; right:.6rem; width:auto; top:62%; bottom:4.4rem; }
+      body.lanjut { --sx:50%; --sy:27%; --fy:46%; --h:38%; }
+      body.lanjut .objek { left:50%; top:27%; width:100vw; height:40vh; }
+      .lebih { right:.8rem; top:56%; transform:none; padding:.4rem .45rem .4rem .8rem; font-size:.8rem; }
+      .lebih:hover { transform:none; }
+      .more-panel { left:.8rem; right:.8rem; width:auto; top:49%; bottom:4.4rem; }
+      .more-isi { padding:1rem 1.1rem 1.1rem; }
+      .more-kepala { padding:.7rem .8rem .6rem; }
+      .more-panel h3 { font-size:1.2rem; }
+    }
+  </style>
+  <!-- TAMPILAN RAK (mengikuti plush-shelf.html): dinding batu gelap, relung per proyek, tipografi serif, panel detail di kiri.
+       Blok ini menimpa gaya lama di atasnya (latar kain, bulatan pilihan, judul raksasa) yang sudah tidak dipakai. -->
+  <style id="rak-style">
+    :root { --ink:#f8efe4; --muted:rgba(248,239,228,.62); --line:rgba(248,239,228,.16); --bg:#0f0b08; --peach:#f5d09f;
+      --serif:"Newsreader", Georgia, serif; --sans:"DM Sans", system-ui, sans-serif;
+      --n:min(calc(100vw / 1440), calc(100vh / 900)); --e1:cubic-bezier(.55,0,.22,1); }
+    body { background:var(--bg); color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased; }
+    .ruang, body::after { display:none; }
+    button:focus-visible, a:focus-visible { outline:1px solid rgba(248,239,228,.6); outline-offset:3px; }
+    /* Cahaya hangat di belakang model saat mode detail */
+    body::before { display:block; content:''; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0; transition:opacity 1s ease; -webkit-mask-image:none; mask-image:none;
+      background:radial-gradient(ellipse 60% 55% at 55% 50%, rgba(245,190,140,.15), transparent 70%), radial-gradient(ellipse 80% 40% at 50% 110%, rgba(245,190,140,.12), transparent 70%); }
+    body.fokus::before, body.lanjut::before { opacity:1; }
+
+    /* Dinding batu dan relung */
+    .rak { position:fixed; inset:0; z-index:0; overflow:hidden; transform-origin:var(--ox,50%) var(--oy,50%); transition:transform 1.3s var(--e1), opacity .9s ease; }
+    body.fokus .rak, body.lanjut .rak, body:not(.siap) .rak { opacity:0; }
+    body.fokus .rak, body.lanjut .rak { transform:scale(1.9); }
+    .dinding { position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse 75% 62% at 50% 36%, rgba(255,196,140,.2), transparent 72%),
+        radial-gradient(ellipse 120% 100% at 50% 40%, transparent 48%, rgba(0,0,0,.72) 100%),
+        linear-gradient(180deg, transparent 58%, rgba(15,11,8,.55) 78%, rgba(15,11,8,.92) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='172'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.5' stroke-width='2'%3E%3Cpath d='M0 1H320M0 87H320M0 173H320M1 0V86M161 0V86M81 86V172M241 86V172'/%3E%3C/g%3E%3Cg fill='none' stroke='%23ffe0be' stroke-opacity='.06'%3E%3Cpath d='M0 3H320M0 89H320M3 0V86M163 0V86M83 86V172M243 86V172'/%3E%3C/g%3E%3C/svg%3E"),
+        #2a1f18;
+      background-size:auto, auto, auto, 240px 240px, 320px 172px, auto;
+      background-blend-mode:normal, normal, normal, overlay, normal, normal; }
+    .relung { position:absolute; overflow:hidden;
+      background:radial-gradient(ellipse 95% 70% at 50% 60%, #51392a 0%, #2c1e15 46%, #150e0a 100%);
+      box-shadow:inset 0 0 28px 8px rgba(0,0,0,.88), 0 0 0 3px #3a2b20, 0 0 0 5px rgba(0,0,0,.55), 0 24px 60px rgba(0,0,0,.5); }
+    .relung::after { content:''; position:absolute; left:0; right:0; bottom:0; height:7%; background:linear-gradient(180deg, #6a513b, #2a1d14); box-shadow:0 -1px 0 rgba(255,224,190,.18); }
+    .relung .glow { position:absolute; inset:0; border-radius:inherit; opacity:0; transition:opacity .3s ease; mix-blend-mode:screen;
+      box-shadow:inset 0 0 34px 4px rgba(245,190,140,.55); background:radial-gradient(60% 42% at 50% 62%, rgba(255,196,160,.22), transparent 70%); }
+    .relung.sel .glow { opacity:.85; }
+    .relung-layer { position:fixed; inset:0; z-index:4; pointer-events:none; transition:opacity .4s ease; }
+    body.fokus .relung-layer, body.lanjut .relung-layer { opacity:0; visibility:hidden; }
+    .hit { position:absolute; pointer-events:auto; }
+    .label { position:absolute; transform:translateX(-50%); text-align:center; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .25s ease; }
+    .label.sel { opacity:1; }
+    .label b { display:block; font:400 max(15px, calc(19.5 * var(--n)))/1 var(--serif); letter-spacing:-.005em; }
+    .label small { display:block; margin-top:calc(9 * var(--n)); font:400 max(9px, calc(9.6 * var(--n)))/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; }
+    @media (hover:none) { .label { opacity:1; } }
+
+    /* Objek: berdiri di relung; proyek yang dibuka membesar ke tengah layar (animasi merinci tetap sama) */
+    .objek { display:contents; }
+    .item { position:fixed; inset:auto; z-index:3; display:block;
+      --cx:var(--rcx,50%); --cy:var(--rcy,50%); --cw:var(--rw,300px); --ch:var(--rh,300px);
+      left:var(--cx); top:var(--cy); width:var(--cw); height:var(--ch); transform:translate(-50%,-50%); pointer-events:none;
+      transition:left 1.2s var(--e1), top 1.2s var(--e1), width 1.2s var(--e1), height 1.2s var(--e1), opacity .6s ease, filter .3s ease; }
+    .item.on { animation:none; }
+    .item.hov { filter:drop-shadow(0 0 16px rgba(255,190,140,.35)); }
+    body:not(.siap) .item { opacity:0; transition:none; }
+    body.fokus .item:not(.on), body.lanjut .item:not(.on) { opacity:0; }
+    body.fokus .item.on { --cx:50%; --cy:50%; --cw:min(80vw, 1200px); --ch:80vh; pointer-events:auto; }
+    body.pecah .item.on { --cx:calc(50% + 170px); --cy:50%; --cw:calc(100vw - 370px); --ch:96vh; }
+    body.lanjut .item.on { --cx:27%; --cy:50%; --cw:50vw; --ch:80vh; pointer-events:auto; }
+    model-viewer { --progress-bar-color:#f5d09f; }
+
+    /* Teks halaman rak */
+    .copy { position:fixed; left:0; right:0; z-index:5; text-align:center; pointer-events:none; bottom:calc(52 * var(--n)); transition:opacity .6s ease; }
+    body.fokus .copy, body.lanjut .copy, body.fokus .hint, body.lanjut .hint { opacity:0; }
+    .eyebrow { font:400 max(11px, calc(13.4 * var(--n)))/1 var(--serif); letter-spacing:.2em; text-transform:uppercase; }
+    .headline { font:400 max(34px, calc(70.6 * var(--n)))/1 var(--serif); letter-spacing:-.012em; margin-top:calc(25 * var(--n)); }
+    .headline i { font-style:italic; }
+    .sub { font:400 max(12px, calc(15.6 * var(--n)))/1 var(--sans); margin-top:calc(27 * var(--n)); color:rgba(248,239,228,.92); }
+    .hint { position:fixed; left:max(20px, calc(39 * var(--n))); top:calc(94 * var(--n)); z-index:5; font:400 max(9px, calc(8.4 * var(--n)))/1 var(--serif); letter-spacing:.3em; transition:opacity .6s ease; }
+    .kembali { left:max(20px, calc(39 * var(--n))); top:calc(31 * var(--n)); color:var(--ink); gap:calc(14 * var(--n)); }
+    .kembali .hex { width:max(32px, calc(38 * var(--n))); height:max(32px, calc(38 * var(--n))); clip-path:none; background:none; border:1px solid rgba(248,239,228,.35); border-radius:50%; font-weight:400; font-size:.95rem; }
+    .kembali .hex::before { display:none; }
+    .kembali b { font:400 max(13px, calc(18 * var(--n)))/1 var(--serif); letter-spacing:.34em; text-transform:uppercase; }
+    .kembali small { margin-top:calc(6 * var(--n)); font:400 max(8px, calc(9.1 * var(--n)))/1 var(--serif); letter-spacing:.31em; text-transform:uppercase; opacity:1; }
+    .pill { position:fixed; left:50%; top:calc(27 * var(--n)); transform:translateX(-50%); z-index:6; display:flex; align-items:center; height:max(34px, calc(42 * var(--n))); padding:0 calc(10 * var(--n)) 0 calc(22 * var(--n));
+      border:1px solid rgba(248,239,228,.2); border-radius:999px; background:rgba(20,15,11,.42); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); font:400 max(11px, calc(13 * var(--n)))/1 var(--sans); }
+    .pill .dot { margin:0 calc(14 * var(--n)); opacity:.7; }
+    .pill .count { display:grid; place-items:center; width:max(20px, calc(22 * var(--n))); height:max(20px, calc(22 * var(--n))); margin-left:calc(12 * var(--n)); border-radius:50%; background:var(--ink); color:#1b130d; font:500 max(10px, calc(10.5 * var(--n)))/1 var(--sans); }
+
+    /* Panel kiri saat detail: nama, deskripsi, daftar part (penjelasan merinci) */
+    .kiri { position:fixed; z-index:25; left:max(20px, calc(39 * var(--n))); top:calc(100 * var(--n)); bottom:calc(34 * var(--n)); width:min(340px, 30vw); min-width:300px; display:none; flex-direction:column; }
+    body.fokus .kiri { display:flex; animation:kiri-masuk .8s .5s both; }
+    @keyframes kiri-masuk { from { opacity:0; transform:translateY(10px); } }
+    .p-eyebrow { font:400 max(9px, calc(9.6 * var(--n)))/1.3 var(--sans); letter-spacing:.22em; color:var(--muted); text-transform:uppercase; }
+    .p-name { font:400 clamp(30px, calc(46 * var(--n)), 52px)/1 var(--serif); letter-spacing:-.015em; margin-top:14px; }
+    .p-name i { font-style:italic; color:var(--peach); }
+    .p-desc { font:400 13px/1.55 var(--sans); color:rgba(248,239,228,.8); margin-top:12px; }
+    body.pecah .p-desc { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+    .p-rows { margin-top:18px; border-top:1px solid var(--line); }
+    body.pecah .p-rows { display:none; }
+    .p-row { display:flex; gap:14px; padding:9px 0; border-bottom:1px solid var(--line); font:400 12px/1.2 var(--sans); }
+    .p-row span { flex:none; width:100px; color:var(--muted); letter-spacing:.16em; text-transform:uppercase; font-size:9px; padding-top:2px; }
+    .p-row b { font-weight:400; }
+    .p-view { display:inline-block; margin-top:16px; padding-bottom:5px; border-bottom:1px solid var(--peach); font:500 10px/1 var(--sans); letter-spacing:.22em; text-transform:uppercase; color:inherit; text-decoration:none; }
+    .p-parts { flex:1; min-height:0; position:relative; margin-top:14px; }
+    .p-foot { display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font:400 9.6px/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; }
+    .p-back { display:flex; align-items:center; gap:8px; letter-spacing:.2em; text-transform:uppercase; }
+    .p-back svg, .p-nav svg { width:10px; height:10px; stroke:currentColor; fill:none; stroke-width:1.4; }
+    .p-nav { display:flex; align-items:center; gap:10px; }
+    .p-nav button { display:grid; place-items:center; width:26px; height:26px; border:1px solid var(--line); border-radius:50%; }
+    .p-nav button:hover, .p-back:hover { color:var(--peach); }
+    .p-count { min-width:46px; text-align:center; color:var(--muted); }
+    .parts { position:relative; left:auto; top:auto; bottom:auto; width:auto; height:100%; z-index:auto; }
+    .parts button { background:rgba(248,239,228,.05); border:1px solid var(--line); border-radius:4px; color:var(--ink); }
+    .parts button b { font:500 .86rem/1.25 var(--sans); }
+    .parts button.pilih { background:rgba(245,208,159,.14); border-color:rgba(245,208,159,.55); color:var(--ink); }
+    .parts button .rinci { border-top-color:var(--line); }
+    .titik { background:var(--ink); color:#1b130d; }
+    .titik.pilih { background:var(--peach); color:#1b130d; }
+
+    /* Tombol More detail dan panel penjelasan: gaya gelap */
+    .lebih { background:rgba(20,15,11,.55); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); border:1px solid rgba(248,239,228,.28); color:var(--ink); box-shadow:none; font:500 .72rem var(--sans); letter-spacing:.14em; text-transform:uppercase; }
+    .lebih kbd { background:var(--ink); color:#1b130d; }
+    .more-panel { background:rgba(18,13,10,.9); border:1px solid var(--line); color:var(--ink); box-shadow:0 20px 60px rgba(0,0,0,.55); border-radius:6px; }
+    .more-kepala, .more-bawah { border-color:var(--line); }
+    .btab { background:rgba(248,239,228,.08); color:var(--ink); }
+    .btab i { background:var(--ink); color:#1b130d; }
+    .btab.on { background:var(--ink); color:#1b130d; }
+    .btab.on i { background:#1b130d; color:var(--ink); }
+    .tutup-more, .bnav { background:var(--ink); color:#1b130d; }
+    .more-panel h3 { font:400 1.9rem/1.15 var(--serif); }
+    .more-panel h4 { font:400 1.15rem/1.3 var(--serif); }
+    .more-panel p, .more-panel li { color:rgba(248,239,228,.88); }
+    .more-panel code { background:rgba(248,239,228,.1); }
+    .more-panel th { background:rgba(248,239,228,.14); color:var(--ink); }
+    .more-panel th, .more-panel td { border-color:var(--line); }
+    .more-panel td[rowspan], .more-panel .angka tr.rata td { background:rgba(248,239,228,.06); }
+
+    @media (max-width:820px), (max-aspect-ratio:4/5) {
+      body.fokus .item.on { --cx:50%; --cy:26%; --cw:100vw; --ch:46vh; }
+      body.pecah .item.on { --cx:50%; --cy:27%; --cw:100vw; --ch:48vh; }
+      body.lanjut .item.on { --cx:50%; --cy:25%; --cw:100vw; --ch:40vh; }
+      .kiri { left:.8rem; right:.8rem; top:auto; bottom:.8rem; width:auto; min-width:0; height:46vh; }
+      .p-rows, .p-desc, .hint { display:none; }
+      .pill { left:auto; right:16px; transform:none; }
+      .lebih { top:calc(50% - 18px); }
+    }
+  </style>
+  <!-- Rak seperti foto: batu hitam, relung kayu berlampu, lantai mengkilap -->
+  <style id="rak-nyata">
+    .dinding { background:
+        radial-gradient(ellipse 70% 55% at 50% 42%, rgba(255,190,130,.10), transparent 70%),
+        radial-gradient(ellipse 110% 90% at 50% 40%, transparent 45%, rgba(0,0,0,.65) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011 .017' numOctaves='6' seed='8' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='22' lighting-color='%232b2724'%3E%3CfeDistantLight azimuth='250' elevation='38'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+        #0d0b0a;
+      background-size:auto, auto, 700px 700px, auto; background-blend-mode:normal; }
+    .relung { overflow:hidden; background:#120c08; box-shadow:0 0 0 1px rgba(255,205,150,.35), 0 0 22px 2px rgba(255,170,90,.10), 0 30px 60px rgba(0,0,0,.75); }
+    .relung::after { display:none; }
+    .relung i { position:absolute; display:block; }
+    /* dinding belakang batu */
+    .relung .blk { left:13%; right:13%; top:7%; bottom:7%;
+      background:
+        radial-gradient(ellipse 62% 46% at 50% 14%, rgba(255,214,160,.55), transparent 75%),
+        linear-gradient(180deg, transparent 35%, rgba(10,6,3,.55) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.028' numOctaves='5' seed='3' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='9' lighting-color='%23a08673'%3E%3CfeDistantLight azimuth='270' elevation='40'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+      background-size:auto, auto, 400px 400px; box-shadow:inset 0 0 36px 6px rgba(12,7,3,.75); }
+    /* sisi kayu kiri, kanan, atap, dan alas dengan perspektif */
+    .relung .dkr, .relung .dkn { top:0; bottom:0; width:13.3%;
+      background:
+        repeating-linear-gradient(90deg, rgba(60,28,8,.28) 0 1px, transparent 1px 4px, rgba(255,215,160,.08) 4px 5px, transparent 5px 11px),
+        linear-gradient(180deg, rgba(0,0,0,.6) 0%, transparent 30%, transparent 70%, rgba(255,190,120,.18) 100%); }
+    .relung .dkr { left:0; clip-path:polygon(0 0, 100% 7%, 100% 93%, 0 100%);
+      background-color:#8a5830; box-shadow:inset 10px 0 18px rgba(255,185,105,.55), inset -14px 0 18px rgba(20,9,2,.7); }
+    .relung .dkn { right:0; clip-path:polygon(100% 0, 0 7%, 0 93%, 100% 100%);
+      background-color:#74482a; box-shadow:inset -10px 0 18px rgba(255,185,105,.5), inset 14px 0 18px rgba(20,9,2,.7); }
+    .relung .atp { left:0; right:0; top:0; height:7.2%; clip-path:polygon(0 0, 100% 0, 87% 100%, 13% 100%); background:linear-gradient(180deg, #1b100a, #3d2616); }
+    .relung .als { left:0; right:0; bottom:0; height:7.2%; clip-path:polygon(13% 0, 87% 0, 100% 100%, 0 100%);
+      background:radial-gradient(ellipse 45% 130% at 50% 0%, rgba(255,230,190,.55), transparent 75%), linear-gradient(180deg, #7a5436, #c08c5c); }
+    /* lampu dan sorotan */
+    .relung .lmp { left:40%; width:20%; top:2.4%; height:1.9%; border-radius:50%; background:#fff6e4;
+      box-shadow:0 0 0 3px #1a100a, 0 2px 14px 6px rgba(255,214,160,.85), 0 8px 34px 12px rgba(255,190,120,.45); }
+    .relung .srt { left:0; right:0; top:3%; bottom:5%; mix-blend-mode:screen;
+      background:conic-gradient(from 154deg at 50% 0%, transparent 0deg, rgba(255,214,165,.20) 16deg, rgba(255,224,185,.30) 26deg, rgba(255,214,165,.20) 36deg, transparent 52deg);
+      -webkit-mask-image:linear-gradient(180deg, #000 0%, rgba(0,0,0,.45) 60%, transparent 96%); mask-image:linear-gradient(180deg, #000 0%, rgba(0,0,0,.45) 60%, transparent 96%); }
+    .relung .glow { z-index:2; }
+    /* lantai mengkilap dengan pantulan relung */
+    .kaca { position:absolute; left:0; right:0; bottom:0; overflow:hidden; background:linear-gradient(180deg, #171009 0%, #0a0705 60%, #060403 100%); border-top:1px solid rgba(255,205,150,.10); }
+    .kaca .relung { transform:scaleY(-1); opacity:.34; filter:blur(3px); box-shadow:none;
+      -webkit-mask-image:linear-gradient(0deg, #000 0%, transparent 42%); mask-image:linear-gradient(0deg, #000 0%, transparent 42%); }
+    /* model diberi warna hangat seperti diterangi lampu */
+    .item model-viewer { filter:sepia(.14) brightness(1.04) drop-shadow(0 6px 5px rgba(0,0,0,.55)); }
+    /* Relung dari gambar referensi (dipasang oleh pasangFoto); gambar kode di atas jadi cadangan */
+    .relung.foto { box-shadow:none; background-size:100% 100%; }
+    .relung.foto i { display:none; }
+    /* Saat proyek dibuka, kamera maju ke relungnya; dinding tetap terlihat redup */
+    .rak { transform-origin:0 0; transition:transform 1.4s var(--e1), filter 1.4s ease, opacity .9s ease; }
+    body.fokus .rak, body.lanjut .rak { opacity:1; transform:translate(var(--tx,0px), var(--ty,0px)) scale(var(--s,1)); filter:brightness(.42) blur(2px); }
+    body.pecah .rak { filter:brightness(.24) blur(4px); }
+    .kiri { text-shadow:0 1px 8px rgba(0,0,0,.9); }
+    .headline { font-size:max(34px, calc(80 * var(--n))); margin-top:calc(20 * var(--n)); }
+    .sub { margin-top:calc(20 * var(--n)); }
+  </style>
+  <!-- Rak mengikuti kode referensi plush-shelf.html: satu gambar rak utuh (boneka ditutup batu), kamera maju ke relung yang dipilih,
+       relung lain meredup dan buram, relung terpilih tetap tajam (gambar .focus yang dipotong). Di HP dipakai susunan relung terpisah. -->
+  <style id="rak-plate">
+    .frame { position:absolute; display:none; }
+    body.plate-ok:not(.hp) .frame { display:block; }
+    .frame img { position:absolute; inset:0; width:100%; height:100%; display:block; user-select:none; -webkit-user-drag:none; }
+    .frame .base { transition:filter 1.4s ease; }
+    .frame .focus { opacity:0; transition:opacity .3s ease; }
+    .floorfade { position:absolute; left:0; right:0; top:69%; bottom:0; pointer-events:none; background:linear-gradient(180deg, rgba(15,11,8,0) 0%, rgba(15,11,8,.35) 40%, rgba(15,11,8,.72) 100%); }
+    body.plate-ok:not(.hp) .relung { background:none !important; box-shadow:none !important; }
+    body.plate-ok:not(.hp) .relung > i, body.plate-ok:not(.hp) .dinding, body.plate-ok:not(.hp) .kaca { display:none; }
+    body.plate-ok:not(.hp).fokus .rak, body.plate-ok:not(.hp).lanjut .rak, body.plate-ok:not(.hp).pecah .rak { filter:none !important; }
+    body.plate-ok:not(.hp).fokus .frame .focus, body.plate-ok:not(.hp).lanjut .frame .focus { opacity:1; }
+    body.plate-ok:not(.hp).fokus .frame .base, body.plate-ok:not(.hp).lanjut .frame .base { filter:brightness(.34); }
+    body.plate-ok:not(.hp).pecah .frame .base { filter:brightness(.2); }
+    /* Ringan: tanpa filter CSS di atas kanvas 3D (itu memaksa digambar ulang tiap bingkai), dan lapisan rak dipisah ke GPU */
+    .item model-viewer, .item.hov { filter:none !important; }
+    .rak { will-change:transform; }
+    /* Saat diukur: tersembunyi dan tanpa animasi, supaya model baru terlihat setelah posisinya final (tidak bergerak di halaman rak) */
+    .item.mengukur { opacity:0 !important; transition:none !important; }
+    .frame .base, .frame .focus { will-change:filter, opacity; }
+  </style>
+  <!-- Mulus: gerakan hanya memakai transform/opacity (dikerjakan GPU). Ukuran kotak model langsung final, lalu dianimasikan dengan FLIP (lihat flipItem). -->
+  <style id="mulus">
+    .item { translate:-50% -50%; transform:none; transition:transform 1.2s var(--e1), opacity .6s ease; backface-visibility:hidden; }
+    .item.on { will-change:transform; }
+    .item.hov { filter:none !important; }
+    /* gelapkan rak dengan lapisan hitam (opacity) menggantikan filter brightness yang berat */
+    .frame .base { transition:none !important; filter:none !important; will-change:auto; }
+    .frame .focus { will-change:opacity; z-index:2; }
+    .frame .floorfade { z-index:3; }
+    .frame::after { content:''; position:absolute; inset:0; z-index:1; background:#000; opacity:0; pointer-events:none; transition:opacity 1.4s ease; }
+    body.plate-ok:not(.hp).fokus .frame .base, body.plate-ok:not(.hp).lanjut .frame .base, body.plate-ok:not(.hp).pecah .frame .base { filter:none !important; }
+    body.plate-ok:not(.hp).fokus .frame::after, body.plate-ok:not(.hp).lanjut .frame::after { opacity:.66; }
+    body.plate-ok:not(.hp).pecah .frame::after { opacity:.8; }
+    /* backdrop-filter di atas area animasi memaksa blur ulang tiap bingkai (berat, terutama di Firefox) */
+    .pill, .lebih, .more-panel { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+    .pill { background:rgba(20,15,11,.7); }
+    .lebih { background:rgba(20,15,11,.8); }
+    .more-panel { background:rgba(18,13,10,.96); }
+    @media (prefers-reduced-motion:reduce) { .item, .rak { transition-duration:.01s !important; } }
+  </style>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</head>
+<body>
+  <div class="rak" id="rak" aria-hidden="true"><div class="dinding"></div><div class="frame" id="frame"><img class="base" id="base" alt=""><img class="focus" id="focus" alt=""><div class="floorfade"></div></div></div>
+  <div class="relung-layer" id="relung"></div>
+  <a class="kembali" href="tema-blueprint.html?kembali#tree"><span class="hex"><i>&larr;</i></span><span><b>Back</b><small>Teddy Khairunnas Saputra</small></span></a>
+
+  <div class="copy" id="copy">
+    <p class="eyebrow">Selected Works · 2023 — 2026</p>
+    <h1 class="headline">Hardware that <i>moves</i></h1>
+    <p class="sub">Three projects in robotics, electronics, and IoT.</p>
+  </div>
+  <p class="hint" id="hint">SELECT A PROJECT TO ENTER</p>
+  <nav class="pill" aria-label="Projects"><span>Projects</span><span class="dot">·</span><span>Robotics &amp; IoT</span><span class="count" id="cnt">3</span></nav>
+
+  <div class="objek" id="objek"></div>
+
+  <!-- Panel kiri saat sebuah proyek dibuka -->
+  <aside class="kiri" id="kiri" aria-live="polite">
+    <div class="p-head">
+      <p class="p-eyebrow" id="pEyebrow"></p>
+      <h2 class="p-name" id="pName"></h2>
+      <p class="p-desc" id="pDesc"></p>
+      <div class="p-rows" id="pRows"></div>
+      <a class="p-view" id="lihat" target="_blank" rel="noopener" hidden>View project &rarr;</a>
+    </div>
+    <div class="p-parts" id="pParts"></div>
+    <div class="p-foot">
+      <button type="button" class="p-back" id="pBack"><svg viewBox="0 0 10 10"><path d="M9 5H1M4.5 1.5 1 5l3.5 3.5"/></svg>Back to shelf</button>
+      <div class="p-nav">
+        <button type="button" id="pPrev" aria-label="Previous project"><svg viewBox="0 0 10 10"><path d="M6.5 1.5 3 5l3.5 3.5"/></svg></button>
+        <span class="p-count" id="pCount"></span>
+        <button type="button" id="pNext" aria-label="Next project"><svg viewBox="0 0 10 10"><path d="M3.5 1.5 7 5 3.5 8.5"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <button type="button" class="lebih" id="lebih" hidden><span>More detail</span><kbd>&rarr;</kbd></button>
+  <aside class="more-panel" id="morePanel" aria-label="More detail">
+    <div class="more-kepala">
+      <div class="blank-tab" id="blankTab"></div>
+      <button type="button" class="tutup-more" id="tutupMore">&times; Close</button>
+    </div>
+    <div class="more-isi" id="isiMore"></div>
+    <div class="more-bawah" id="blankNav">
+      <button type="button" class="bnav" id="blankSebelum">&larr; Previous</button>
+      <button type="button" class="bnav" id="blankBerikut">Next &rarr;</button>
+    </div>
+  </aside>
+
+
+
+  <!-- DATA PROYEK. SALIN blok <article> ini untuk menambah proyek.
+       - data-nama: tulisan raksasa di belakang gambar (singkat).
+       - data-warna: warna latar halaman untuk proyek itu.
+       - data-fitur: tiga info heksagon, format "Judul|keterangan" dipisah titik koma.
+       - data-href (opsional): alamat tombol "View project".
+       - data-model (opsional): file GLB yang tampil dan bisa diputar.
+       - Gambar: ganti tulisan "Image" dengan <img src="images/nama-file.png" alt="nama proyek">. -->
+  <div id="sumber" hidden>
+    <article class="kartu" data-art="2" data-nama="Line Follower" data-model="Models/line-follower.glb" data-warna="#6aa9dd" data-fitur="Photodiodes|Sensing;4–6 inputs|Signals">
+      <div class="gambar">Image</div>
+      <small>2025 · Robotics · Electronics</small>
+      <h2>Automatic Navigation System for Photodiode-Based Line Follower Robot</h2>
+      <p>Photodiode sensors detect the line path and generate directional control signals, with 4–6 sensor inputs.</p>
+      <div class="more" hidden>
+        <section data-tab="Gambaran">
+          <h3>Gambaran Sistem</h3>
+          <p>Line follower adalah robot yang mengikuti garis di lantai secara otomatis, tanpa dikendalikan manusia. Pada proyek ini, sensor berbasis fotodioda membaca perbedaan pantulan cahaya antara garis dan lantai, lalu menghasilkan sinyal arah yang dipakai untuk mengatur motor penggerak.</p>
+          <p>Sistem terdiri dari modul sensor garis, mikrokontroler Arduino Uno, driver motor L298N, dan dua motor DC bergearbox pada sasis akrilik. Robot bergerak dengan dua roda penggerak di belakang dan satu roda bola di depan, dan berbelok dengan mengatur selisih kecepatan kedua roda.</p>
+          <p>Sistem memiliki 4–6 masukan sensor. Model 3D pada halaman ini menampilkan konfigurasi dua sensor, satu di tiap sisi garis.</p>
+        </section>
+        <section data-tab="Hardware">
+          <h3>Perangkat Keras</h3>
+          <ul>
+            <li><strong>Sasis akrilik:</strong> pelat dasar yang menopang seluruh komponen. Akrilik ringan, mudah dibor, dan tidak menghantarkan listrik.</li>
+            <li><strong>Motor DC bergearbox (2 unit) dan roda:</strong> satu motor di tiap sisi. Gearbox menurunkan kecepatan dan menaikkan torsi, sehingga robot bergerak halus dan mudah dikendalikan.</li>
+            <li><strong>Roda bola (ball caster):</strong> penopang bebas di depan agar sasis tetap rata dan tidak menghambat belokan.</li>
+            <li><strong>Arduino Uno:</strong> otak sistem. Membaca kedua sensor dan menentukan gerak tiap motor.</li>
+            <li><strong>Driver motor L298N:</strong> berisi dua H-bridge, satu untuk tiap motor, sehingga arah dan kecepatan bisa diatur. Terminal dayanya juga menjadi titik masuk baterai.</li>
+            <li><strong>Sensor garis IR (2 unit, modul MH-B):</strong> masing-masing memiliki LED inframerah sebagai pemancar, fotodioda sebagai penerima, komparator LM393, dan trimpot untuk mengatur ambang. LED kecil pada modul menunjukkan daya dan keluaran sensor.</li>
+            <li><strong>Baterai:</strong> sumber daya untuk motor dan elektronik.</li>
+            <li><strong>Mini breadboard:</strong> titik bersama untuk 5 V dan ground bagi kedua sensor, sehingga kabel tidak perlu disolder.</li>
+          </ul>
+        </section>
+        <section data-tab="Alasan Komponen">
+          <h3>Mengapa Memakai Komponen Ini</h3>
+          <h4>Sensor IR dengan komparator LM393</h4>
+          <ul>
+            <li><strong>Keluaran digital.</strong> Komparator mengubah pantulan cahaya menjadi sinyal hidup atau mati, sehingga program cukup membaca dua pin tanpa perhitungan analog.</li>
+            <li><strong>Ambang bisa diatur.</strong> Trimpot pada modul dipakai menyesuaikan sensitivitas dengan warna lantai dan cahaya ruangan.</li>
+            <li><strong>Murah dan sederhana.</strong> Satu modul hanya butuh tiga kabel: VCC, GND, dan OUT.</li>
+          </ul>
+          <h4>Driver motor L298N</h4>
+          <ul>
+            <li><strong>Pin Arduino terlalu lemah untuk motor.</strong> Satu pin hanya mampu mengalirkan arus kecil, sedangkan motor menarik arus jauh lebih besar. L298N bertugas menyuplai arus itu dari baterai.</li>
+            <li><strong>Bisa membalik arah.</strong> H-bridge mengatur arus agar motor bisa maju dan mundur, dan kecepatannya bisa diatur dengan PWM.</li>
+            <li><strong>Dua motor dalam satu modul.</strong> Cukup satu driver untuk sisi kiri dan kanan.</li>
+          </ul>
+          <h4>Motor DC bergearbox dan dua roda penggerak</h4>
+          <ul>
+            <li><strong>Torsi cukup.</strong> Gearbox memberi tenaga untuk menggerakkan robot pada kecepatan yang mudah dikendalikan.</li>
+            <li><strong>Belok tanpa mekanisme kemudi.</strong> Dua motor yang terpisah cukup untuk berbelok, sehingga mekaniknya sederhana.</li>
+          </ul>
+          <h4>Arduino Uno</h4>
+          <ul>
+            <li>Logika 5 V cocok dengan modul sensor dan masukan driver.</li>
+            <li>Memiliki pin PWM yang cukup untuk empat masukan driver, dan mudah diprogram.</li>
+          </ul>
+        </section>
+        <section data-tab="Pin &amp; Wiring">
+          <h3>Pin dan Wiring</h3>
+          <h4>Sensor garis</h4>
+          <div class="tabel">
+            <table>
+              <thead><tr><th>Dari</th><th>Ke</th><th>Fungsi</th></tr></thead>
+              <tbody>
+                <tr><td>Sensor kiri <code>OUT</code></td><td>Arduino <code>D2</code></td><td>Sinyal sensor kiri</td></tr>
+                <tr><td>Sensor kanan <code>OUT</code></td><td>Arduino <code>D4</code></td><td>Sinyal sensor kanan</td></tr>
+                <tr><td>Sensor kiri dan kanan <code>VCC</code></td><td>Rel 5 V breadboard</td><td>Daya sensor</td></tr>
+                <tr><td>Sensor kiri dan kanan <code>GND</code></td><td>Rel GND breadboard</td><td>Ground sensor</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>Driver motor</h4>
+          <div class="tabel">
+            <table>
+              <thead><tr><th>Dari</th><th>Ke</th><th>Fungsi</th></tr></thead>
+              <tbody>
+                <tr><td>Arduino <code>D5</code></td><td>L298N <code>IN1</code></td><td>Kontrol motor kiri</td></tr>
+                <tr><td>Arduino <code>D6</code></td><td>L298N <code>IN2</code></td><td>Kontrol motor kiri</td></tr>
+                <tr><td>Arduino <code>D9</code></td><td>L298N <code>IN3</code></td><td>Kontrol motor kanan</td></tr>
+                <tr><td>Arduino <code>D10</code></td><td>L298N <code>IN4</code></td><td>Kontrol motor kanan</td></tr>
+                <tr><td>Motor kiri</td><td>L298N <code>OUT1</code> dan <code>OUT2</code></td><td>Daya ke motor kiri</td></tr>
+                <tr><td>Motor kanan</td><td>L298N <code>OUT3</code> dan <code>OUT4</code></td><td>Daya ke motor kanan</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Pin <code>D5</code>, <code>D6</code>, <code>D9</code>, dan <code>D10</code> dipilih karena semuanya mendukung PWM pada Arduino Uno, sehingga program dapat mengatur kecepatan motor, bukan hanya arahnya.</p>
+          <h4>Daya dan ground</h4>
+          <div class="tabel">
+            <table>
+              <thead><tr><th>Dari</th><th>Ke</th><th>Fungsi</th></tr></thead>
+              <tbody>
+                <tr><td>Baterai</td><td>Terminal daya L298N</td><td>Sumber daya motor dan elektronik</td></tr>
+                <tr><td>L298N <code>+12V</code></td><td>Arduino <code>Vin</code></td><td>Arduino ikut mendapat daya dari baterai</td></tr>
+                <tr><td>Arduino <code>5V</code> dan <code>5V</code> driver</td><td>Rel 5 V breadboard</td><td>Daya untuk modul sensor</td></tr>
+                <tr><td>GND L298N, GND Arduino, rel GND</td><td>Disatukan</td><td>Ground bersama agar sinyal terbaca benar</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section data-tab="Prinsip Kerja">
+          <h3>Prinsip Kerja</h3>
+          <p>Satu sensor dipasang di tiap sisi garis. Saat robot berada tepat di atas garis, kedua sensor membaca lantai dan robot melaju lurus.</p>
+          <ol>
+            <li>Setiap sensor memancarkan cahaya inframerah ke lantai. Garis gelap memantulkan cahaya lebih sedikit daripada lantai yang terang.</li>
+            <li>Fotodioda menerima pantulan itu, dan komparator LM393 mengubahnya menjadi sinyal digital pada pin <code>OUT</code>.</li>
+            <li>Arduino membaca pin <code>D2</code> (sensor kiri) dan <code>D4</code> (sensor kanan), lalu memilih salah satu keadaan di tabel di bawah.</li>
+            <li>Arduino mengatur pin <code>D5</code>, <code>D6</code>, <code>D9</code>, dan <code>D10</code> sehingga L298N menyalurkan daya ke motor sesuai keputusan.</li>
+            <li>Putaran kedua roda yang berbeda membuat robot berbelok kembali ke arah garis. Proses ini berulang terus-menerus.</li>
+          </ol>
+          <div class="tabel">
+            <table>
+              <thead><tr><th>Sensor kiri</th><th>Sensor kanan</th><th>Posisi robot</th><th>Tindakan</th></tr></thead>
+              <tbody>
+                <tr><td>Lantai</td><td>Lantai</td><td>Garis di tengah</td><td>Kedua roda maju</td></tr>
+                <tr><td>Garis</td><td>Lantai</td><td>Bergeser ke kanan</td><td>Belok kiri</td></tr>
+                <tr><td>Lantai</td><td>Garis</td><td>Bergeser ke kiri</td><td>Belok kanan</td></tr>
+                <tr><td>Garis</td><td>Garis</td><td>Persimpangan atau garis melebar</td><td>Sesuai program: lurus atau berhenti</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </article>
+    <article class="kartu" data-art="1" data-nama="BLDC Robot" data-model="Models/robot.glb" data-warna="#f28c62" data-fitur="4WD BLDC|Drive;ROS 2|Architecture">
+      <div class="gambar">Image</div>
+      <small>2026 · Robotics · Hardware</small>
+      <h2>BLDC Motor Control System for 4WD Mobile Robot Based on ROS 2</h2>
+      <p>Led hardware development as Research Assistant, integrating BLDC motor control with a ROS 2-based architecture and about 4 motor-drive channels.</p>
+      <!-- Isi panel "More detail" (kanan layar). Tiap <section> = satu blank dengan judul <h3> sendiri; pengunjung berpindah lewat tab di atas panel.
+           Tambah blank baru dengan menyalin satu <section>. -->
+      <div class="more" hidden>
+        <section>
+          <h3>Pengenalan</h3>
+          <p>Saat ini, robot mobile berkonfigurasi empat roda (Four Wheel Drive / 4WD) banyak digunakan karena mampu memberikan kestabilan mekanis dan traksi yang kuat (Delgado-Oleas et al., 2023). Untuk mendukung mobilitas yang tinggi tersebut, aktuator berjenis motor Brushless Direct Current (BLDC) umumnya dipilih sebagai penggerak utama karena memiliki tingkat efisiensi daya yang tinggi serta torsi mekanis yang tangguh. Namun, pengoperasian motor BLDC dalam sistem robotika tidak semudah motor DC konvensional karena memerlukan driver khusus yang mampu melakukan komutasi fasa agar motor dapat berputar dengan stabil.</p>
+          <p>Penerapan sistem 4WD sering kali dihadapkan pada kendala teknis karena sulitnya menemukan unit kontroler di pasaran yang mampu menangani empat saluran motor BLDC sekaligus secara ekonomis. Sebagian besar driver yang tersedia hanya mendukung kendali untuk dua saluran, sementara penggunaan kontroler industri yang lebih kompleks sering kali dibanderol dengan harga yang sangat mahal. Pada tingkat aktuator, karakteristik fisik bawaan motor sering kali berbeda, sehingga pemberian nilai kecepatan Pulse Width Modulation (PWM) yang sama belum tentu menghasilkan putaran roda Rotation Per Minute (RPM) yang sama persis. Selain itu, jika instruksi dari komputer utama mengalami penundaan (latensi), respon motor akan menjadi tidak serentak. Ketidaksinkronan arah dan kecepatan antar roda ini sangat berisiko menyebabkan selip (slip) dan membuat robot menyimpang dari jalurnya (Ye et al., 2023).</p>
+          <p>Berdasarkan keterbatasan dan permasalahan tersebut pada penelitian ini menawarkan sistem kendali motor BLDC untuk penggerak robot mobile berbasis ROS 2, sistem ini mampu menggerakkan motor BLDC 4 Channel secara simultan dan compatible dengan middleware ROS 2. Pada sistem ini dilakukan pemisahan beban komputasi antara kendali perangkat keras dan perangkat lunak. Pada tingkat bawah (low-level), sebuah mikrokontroler (RP2040) digunakan secara khusus untuk mengeksekusi sinyal PWM, mengatur arah (DIR), dan melakukan pengereman (brake) pada driver motor. Selanjutnya, agar mikrokontroler dapat menerima perintah tanpa hambatan komunikasi, Robot Operating System 2 (ROS 2) digunakan sebagai solusi tingkat atas (high-level). ROS 2 dipilih karena memiliki protokol Data Distribution Service (DDS) yang menjamin pengiriman data secara real-time dan latensi sangat rendah. Pada penelitian ini, pengujian difokuskan pada pengaplikasian instruksi ROS 2 terhadap respon mikrokontroler dalam menjalankan fitur aktuator secara presisi. Diharapkan sistem yang ditawarkan ini mampu memberikan solusi murah dan mudah dikembangkan.</p>
+        </section>
+        <section>
+          <h3>Perancangan Sistem</h3>
+          <p>Perancangan sistem dilakukan untuk menggambarkan hubungan antar komponen utama dalam sistem kendali penggerak motor BLDC. Sistem terdiri dari mikrokontroler RP2040 sebagai pusat kendali, driver BLDC sebagai penguat daya, dan motor BLDC hoverboard sebagai aktuator.</p>
+          <p>RP2040 menghasilkan sinyal PWM yang dikirimkan ke driver motor. Driver kemudian mengatur arus dan tegangan yang diberikan ke motor BLDC sehingga kecepatan putaran motor dapat dikendalikan sesuai dengan nilai Duty Cycle PWM.</p>
+          <p>Sistem kendali dibagi menjadi dua bagian utama, yaitu sistem kendali tingkat tinggi dan sistem kendali tingkat rendah. Sistem kendali tingkat tinggi direpresentasikan oleh PC yang berfungsi sebagai pusat pemrosesan perintah dan antarmuka pengguna. Sementara itu, sistem kendali tingkat rendah direpresentasikan oleh mikrokontroler RP2040 yang bertugas menghasilkan sinyal kendali untuk motor.</p>
+          <p>Perintah kendali dari PC dikirimkan ke mikrokontroler RP2040 melalui komunikasi USB. Selanjutnya, RP2040 memproses perintah tersebut dan menghasilkan sinyal PWM yang dikirimkan ke masing-masing driver motor BLDC. Driver motor kemudian mengatur suplai daya ke motor BLDC sehingga kecepatan dan arah putaran motor dapat dikendalikan sesuai perintah.</p>
+          <p>Perancangan perangkat keras pada sistem ini berfokus pada integrasi mikrokontroler Raspberry Pi Pico (RP2040) dengan empat unit driver motor BLDC ZS-X11H untuk menggerakkan robot berkonfigurasi Four Wheel Drive (4WD).</p>
+          <div class="tabel">
+            <table>
+              <thead><tr><th>No</th><th>Unit Driver</th><th>Nama Pin RP2040</th><th>Fungsi Sinyal</th></tr></thead>
+              <tbody>
+                <tr><td rowspan="4">1</td><td rowspan="4">Motor 1</td><td>GP22</td><td>PWM (Speed)</td></tr>
+                <tr><td>GP23</td><td>Stop (STP)</td></tr>
+                <tr><td>GP24</td><td>Brake (BRK)</td></tr>
+                <tr><td>GP25</td><td>Rotation (DIR)</td></tr>
+                <tr><td rowspan="4">2</td><td rowspan="4">Motor 2</td><td>GP18</td><td>PWM (Speed)</td></tr>
+                <tr><td>GP19</td><td>Stop (STP)</td></tr>
+                <tr><td>GP20</td><td>Brake (BRK)</td></tr>
+                <tr><td>GP21</td><td>Rotation (DIR)</td></tr>
+                <tr><td rowspan="4">3</td><td rowspan="4">Motor 3</td><td>GP9</td><td>PWM (Speed)</td></tr>
+                <tr><td>GP10</td><td>Stop (STP)</td></tr>
+                <tr><td>GP11</td><td>Brake (BRK)</td></tr>
+                <tr><td>GP12</td><td>Rotation (DIR)</td></tr>
+                <tr><td rowspan="4">4</td><td rowspan="4">Motor 4</td><td>GP13</td><td>PWM (Speed)</td></tr>
+                <tr><td>GP14</td><td>Stop (STP)</td></tr>
+                <tr><td>GP15</td><td>Brake (BRK)</td></tr>
+                <tr><td>GP16</td><td>Rotation (DIR)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section data-tab="Software">
+          <h3>Perangkat Lunak (Software)</h3>
+          <p>Perancangan perangkat lunak pada sistem ini menggunakan ekosistem Robot Operating System 2 (ROS 2) Humble. Perancangan dibagi menjadi dua bagian utama: sisi mikrokontroler (RP2040) sebagai eksekutor tingkat rendah dan sisi komputer pusat (PC) sebagai pengendali tingkat tinggi.</p>
+          <p>Pada sisi mikrokontroler, pemrograman dilakukan menggunakan framework Arduino dengan pustaka <code>micro_ros_platformio</code>. Struktur program dirancang untuk mengelola tiga buah langganan topik (subscription) secara simultan:</p>
+          <ol>
+            <li>Topik <code>/cmd_4wd</code> (<code>Float32MultiArray</code>): Menerima array berisi empat nilai kecepatan untuk masing-masing roda.</li>
+            <li>Topik <code>/cmd_brake</code> (<code>Bool</code>): Menerima status pengereman aktif atau non-aktif.</li>
+            <li>Topik <code>/cmd_ignition</code> (<code>Bool</code>): Menerima status sistem kontak (mesin) on atau off.</li>
+          </ol>
+          <p>Logika kendali pada RP2040 juga menyertakan fungsi penanganan atomic error khusus untuk arsitektur Dual-Core ARM Cortex-M0+ agar komunikasi data tetap stabil. Selain itu, frekuensi PWM diatur pada 20 kHz untuk meminimalkan suara bising pada motor BLDC dan memberikan respon yang halus.</p>
+          <p>Pengendali tingkat tinggi dikembangkan menggunakan bahasa pemrograman Python dengan memanfaatkan pustaka <code>pynput</code> untuk menangkap input keyboard secara real-time. Node ini memiliki beberapa fitur kendali utama:</p>
+          <ul>
+            <li><strong>Sistem Toggle Kontak:</strong> Tombol <code>K</code> berfungsi sebagai kunci kontak digital untuk mengaktifkan atau mematikan seluruh sistem penggerak.</li>
+            <li><strong>Pengaturan Duty Cycle:</strong> Tombol panah atas dan bawah digunakan untuk mengatur level kecepatan (gas) dengan inkrementasi 25%.</li>
+            <li><strong>Kendali Aktuator Individual:</strong> Sistem dirancang untuk dapat menggerakkan setiap roda secara mandiri. Penekanan tombol <code>1</code>, <code>2</code>, <code>3</code>, dan <code>4</code> akan menginstruksikan masing-masing roda untuk bergerak maju (forward), sedangkan tombol <code>q</code>, <code>w</code>, <code>e</code>, dan <code>r</code> akan menginstruksikan gerak mundur (reverse).</li>
+          </ul>
+        </section>
+        <section data-tab="Prinsip Kerja">
+          <h3>Prinsip Kerja Alat</h3>
+          <p>Prinsip kerja sistem kendali penggerak robot mobile 4WD berbasis motor BLDC diawali dengan proses komunikasi antara komputer (PC) dan mikrokontroler RP2040. PC berfungsi sebagai pusat pengendali dan media pemrograman, di mana perintah kendali diberikan dalam bentuk data digital yang dikirimkan ke mikrokontroler melalui antarmuka USB. Perintah tersebut merepresentasikan nilai kecepatan dan arah gerak robot yang akan dieksekusi oleh sistem.</p>
+          <p>Setelah menerima data dari PC, mikrokontroler RP2040 melakukan pemrosesan terhadap perintah yang masuk. Data kendali yang diterima kemudian diterjemahkan menjadi sinyal Pulse Width Modulation (PWM) pada pin keluaran yang telah ditentukan. Sinyal PWM ini berfungsi sebagai sinyal kendali utama untuk mengatur kecepatan putaran motor BLDC. Besarnya nilai Duty Cycle pada sinyal PWM menentukan besar kecilnya daya yang akan diberikan ke motor.</p>
+          <p>Sinyal PWM yang dihasilkan oleh RP2040 selanjutnya dikirimkan ke masing-masing driver motor BLDC. Driver motor berfungsi sebagai penguat daya yang menjembatani sinyal kendali berdaya rendah dari mikrokontroler dengan kebutuhan daya tinggi motor BLDC. Driver akan mengatur besar arus dan tegangan yang disuplai ke motor berdasarkan nilai Duty Cycle PWM yang diterimanya.</p>
+          <p>Motor BLDC hoverboard menerima daya dari driver dan berputar sesuai dengan sinyal kendali yang diberikan. Pada sistem ini digunakan empat motor BLDC yang masing-masing dikendalikan secara independen oleh satu driver motor. Konfigurasi ini memungkinkan pengaturan kecepatan setiap roda secara terpisah, sehingga sistem dapat beroperasi sebagai robot mobile dengan penggerak empat roda (4WD).</p>
+          <p>Perubahan nilai Duty Cycle PWM yang diberikan oleh mikrokontroler akan menyebabkan perubahan kecepatan putaran motor BLDC. Dengan demikian, sistem mampu mengatur pergerakan robot secara fleksibel, baik untuk bergerak maju, mundur, maupun berbelok, sesuai dengan perintah yang diberikan dari PC. Seluruh komponen sistem bekerja secara terintegrasi dengan referensi ground yang sama untuk menjaga kestabilan dan keandalan sistem kendali.</p>
+        </section>
+        <section data-tab="Koneksi ROS 2">
+          <h3>Pengujian koneksi ROS 2 terhadap sistem kendali</h3>
+          <p>Pengujian awal dilakukan untuk memastikan jalur komunikasi antara komputer pusat (PC Device) yang menjalankan ROS 2 Humble dan mikrokontroler RP2040 berjalan dengan baik. Komunikasi ini dijembatani oleh micro-ROS agent melalui antarmuka serial.</p>
+          <p>Berdasarkan hasil pengujian pada terminal Ubuntu, awalnya muncul kendala <em>permission denied</em> saat mengakses perangkat <code>/dev/ttyACM0</code>. Masalah ini diselesaikan dengan memberikan izin akses menggunakan perintah <code>sudo chmod 666</code> dan menambahkan user ke dalam grup <code>dialout</code>. Setelah izin diberikan, micro-ROS agent dijalankan dengan parameter baudrate 115200.</p>
+          <p>Hasil pengujian menunjukkan bahwa koneksi berhasil terbentuk dengan indikasi sebagai berikut:</p>
+          <ol>
+            <li><strong>Session established:</strong> Mikrokontroler berhasil berjabat tangan (handshake) dengan agent.</li>
+            <li><strong>Topic Created:</strong> Sistem berhasil membuat topic <code>cmd_vel</code> (atau topic relevan lainnya) yang akan digunakan untuk menerima instruksi pergerakan.</li>
+            <li><strong>Publisher/Subscriber Created:</strong> Entitas komunikasi pada sisi mikrokontroler telah terdaftar di dalam ekosistem ROS 2 secara keseluruhan.</li>
+          </ol>
+        </section>
+        <section data-tab="Sinyal PWM">
+          <h3>Pengujian Sinyal Kendali PWM</h3>
+          <p>Pengujian sinyal PWM dilakukan untuk memastikan mikrokontroler RP2040 mampu menghasilkan luaran Duty Cycle yang linier dan sesuai dengan instruksi program. Pengukuran dilakukan menggunakan osiloskop yang dihubungkan pada pin keluaran PWM menuju driver motor. Pengujian dilakukan secara bertahap pada Duty Cycle 20%, 40%, 60%, 80%, dan 100%.</p>
+          <p>Berdasarkan data pada observasi visual pada layar osiloskop, dapat disimpulkan bahwa mikrokontroler RP2040 berhasil membangkitkan sinyal kendali PWM dengan tingkat presisi yang sangat tinggi. Nilai Duty Cycle aktual yang terukur oleh osiloskop menunjukkan angka yang sangat identik dengan nilai target yang diprogramkan (error kurang dari 1%).</p>
+          <p>Selain itu, frekuensi sinyal PWM terukur sangat stabil pada angka 20.01 kHz di seluruh variasi Duty Cycle. Tingkat tegangan puncak-ke-puncak (Vpp) juga berada pada kisaran 3.44 V, yang mana sesuai dengan standar tegangan level logika mikrokontroler RP2040 (3.3V nominal). Kestabilan bentuk gelombang kotak (square wave) tanpa adanya noise atau distorsi yang berarti membuktikan bahwa jalur komunikasi sinyal kendali tingkat rendah (low-level control) dari mikrokontroler menuju driver motor berada dalam kondisi yang sangat ideal untuk mengatur kecepatan motor BLDC secara proporsional.</p>
+        </section>
+        <section data-tab="DIR &amp; Brake">
+          <h3>Pengujian Arah Putaran (DIR) dan Pengereman (Brake)</h3>
+          <h4>A. Arah Putaran (DIR)</h4>
+          <p>Pada pengujian statis, sistem mampu mengubah arah putaran sesuai dengan logika yang diberikan tanpa kendala. Selanjutnya, dilakukan pengujian dinamis dengan memberikan instruksi perubahan arah pada saat roda sedang berputar.</p>
+          <ul>
+            <li><strong>Hasil:</strong> Sistem mampu mengeksekusi perubahan arah putaran secara langsung. Namun, pada pengujian dinamis, ditemukan adanya sedikit hentakan mekanis pada saat roda melakukan transisi arah secara tiba-tiba. Hal ini menunjukkan bahwa sistem memiliki respon yang sangat cepat terhadap perubahan logika DIR, meskipun transisi tersebut menimbulkan beban inersia sesaat pada mekanik roda.</li>
+          </ul>
+          <h4>B. Pengereman (Brake)</h4>
+          <p>Pengujian fitur pengereman dilakukan dengan mengaktifkan pin brake pada saat motor berputar dalam kecepatan konstan. Pengujian ini sangat penting untuk memastikan keamanan operasional robot saat menghadapi rintangan.</p>
+          <ul>
+            <li><strong>Hasil:</strong> Fitur brake berfungsi dengan sempurna. Berdasarkan observasi, pada saat pin brake aktif, roda seketika berhenti berputar secara halus tanpa adanya hentakan mekanis yang berarti. Kondisi pengereman yang halus ini sangat menguntungkan bagi kestabilan struktur robot, karena meminimalisir risiko slip atau guncangan berlebih pada komponen elektronik saat robot berhenti mendadak.</li>
+          </ul>
+        </section>
+        <section data-tab="Kecepatan RPM">
+          <h3>Pengujian Kecepatan Putaran Motor (RPM)</h3>
+          <p>Pengukuran kecepatan putaran roda dilakukan menggunakan instrumen tachometer. Pengujian dilakukan pada variasi PWM 25%, 50%, 75%, dan 100% dengan kondisi arah putar seragam. Pengambilan data dilakukan sebanyak 3 kali percobaan untuk setiap motor guna mendapatkan nilai rata-rata yang presisi. Pengukuran dibagi menjadi dua kondisi untuk mengamati pengaruh pembagian beban daya.</p>
+          <h4>Kondisi Individual (Hanya Motor Uji yang Menyala)</h4>
+          <p class="cap">Hasil Pengukuran Rata-rata RPM Kondisi Individual</p>
+          <div class="tabel angka">
+            <table>
+              <thead>
+                <tr><th rowspan="2">Motor/ Driver</th><th rowspan="2">Percobaan</th><th colspan="4">RPM</th></tr>
+                <tr><th>PWM 25%</th><th>PWM 50%</th><th>PWM 75%</th><th>PWM 100%</th></tr>
+              </thead>
+              <tbody>
+                <tr><td rowspan="4">Motor 1</td><td>1</td><td>842</td><td>1436</td><td>1968</td><td>2280</td></tr>
+                <tr><td>2</td><td>840</td><td>1437</td><td>1962</td><td>2278</td></tr>
+                <tr><td>3</td><td>837</td><td>1430</td><td>1963</td><td>2282</td></tr>
+                <tr class="rata"><td>Average</td><td>839,67</td><td>1434,33</td><td>1964,33</td><td>2280,00</td></tr>
+                <tr><td rowspan="4">Motor 2</td><td>1</td><td>924</td><td>1593</td><td>2190</td><td>2542</td></tr>
+                <tr><td>2</td><td>926</td><td>1594</td><td>2189</td><td>2537</td></tr>
+                <tr><td>3</td><td>923</td><td>1590</td><td>2192</td><td>2543</td></tr>
+                <tr class="rata"><td>Average</td><td>924,33</td><td>1592,33</td><td>2190,33</td><td>2540,67</td></tr>
+                <tr><td rowspan="4">Motor 3</td><td>1</td><td>940</td><td>1594</td><td>2171</td><td>2519</td></tr>
+                <tr><td>2</td><td>937</td><td>1595</td><td>2172</td><td>2514</td></tr>
+                <tr><td>3</td><td>936</td><td>1591</td><td>2158</td><td>2516</td></tr>
+                <tr class="rata"><td>Average</td><td>937,67</td><td>1593,33</td><td>2167,00</td><td>2516,33</td></tr>
+                <tr><td rowspan="4">Motor 4</td><td>1</td><td>853</td><td>1452</td><td>1990</td><td>2304</td></tr>
+                <tr><td>2</td><td>851</td><td>1450</td><td>1988</td><td>2306</td></tr>
+                <tr><td>3</td><td>854</td><td>1454</td><td>1991</td><td>2312</td></tr>
+                <tr class="rata"><td>Average</td><td>852,67</td><td>1452,00</td><td>1989,67</td><td>2307,33</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>Kondisi Terintegrasi (Semua Motor Menyala)</h4>
+          <p>Pengujian ini merepresentasikan kondisi aktual saat robot beroperasi, di mana keempat motor dihidupkan secara bersamaan, namun pengukuran tachometer tetap dilakukan per roda.</p>
+          <p class="cap">Pengujian Kondisi Terintegrasi (Semua Motor Menyala)</p>
+          <div class="tabel angka">
+            <table>
+              <thead>
+                <tr><th rowspan="2">Motor/ Driver</th><th rowspan="2">Percobaan</th><th colspan="4">RPM</th></tr>
+                <tr><th>PWM 25%</th><th>PWM 50%</th><th>PWM 75%</th><th>PWM 100%</th></tr>
+              </thead>
+              <tbody>
+                <tr><td rowspan="4">Motor 1</td><td>1</td><td>828</td><td>1410</td><td>1932</td><td>2232</td></tr>
+                <tr><td>2</td><td>829</td><td>1411</td><td>1929</td><td>2238</td></tr>
+                <tr><td>3</td><td>825</td><td>1408</td><td>1930</td><td>2234</td></tr>
+                <tr class="rata"><td>Average</td><td>827,33</td><td>1409,67</td><td>1930,33</td><td>2234,67</td></tr>
+                <tr><td rowspan="4">Motor 2</td><td>1</td><td>893</td><td>1565</td><td>2149</td><td>2483</td></tr>
+                <tr><td>2</td><td>912</td><td>1567</td><td>2147</td><td>2480</td></tr>
+                <tr><td>3</td><td>913</td><td>1553</td><td>2145</td><td>2475</td></tr>
+                <tr class="rata"><td>Average</td><td>906,00</td><td>1561,67</td><td>2147,00</td><td>2479,33</td></tr>
+                <tr><td rowspan="4">Motor 3</td><td>1</td><td>933</td><td>1576</td><td>2133</td><td>2446</td></tr>
+                <tr><td>2</td><td>934</td><td>1578</td><td>2137</td><td>2460</td></tr>
+                <tr><td>3</td><td>925</td><td>1565</td><td>2138</td><td>2463</td></tr>
+                <tr class="rata"><td>Average</td><td>930,67</td><td>1573,00</td><td>2136,00</td><td>2456,33</td></tr>
+                <tr><td rowspan="4">Motor 4</td><td>1</td><td>830</td><td>1425</td><td>1957</td><td>2258</td></tr>
+                <tr><td>2</td><td>841</td><td>1429</td><td>1955</td><td>2261</td></tr>
+                <tr><td>3</td><td>840</td><td>1431</td><td>1956</td><td>2263</td></tr>
+                <tr class="rata"><td>Average</td><td>837,00</td><td>1428,33</td><td>1956,00</td><td>2260,67</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Berdasarkan data pengujian di atas, peningkatan persentase Duty Cycle PWM berbanding lurus dengan peningkatan kecepatan (RPM) secara linier pada seluruh motor. Terdapat dua temuan penting dari hasil pengujian ini:</p>
+          <ul>
+            <li><strong>Pengaruh Beban Arus:</strong> Terdapat penurunan nilai RPM yang konsisten (sekitar 1% hingga 2%) pada saat kondisi terintegrasi (semua motor menyala) dibandingkan dengan kondisi individual. Penurunan ini merupakan hal yang wajar dan diakibatkan oleh terbaginya suplai arus dari catu daya utama ke empat beban driver secara bersamaan. Meskipun demikian, penurunan ini tergolong sangat kecil dan membuktikan bahwa spesifikasi catu daya yang digunakan cukup tangguh untuk menahan beban operasional keempat motor BLDC.</li>
+            <li><strong>Karakteristik Mekanis Motor:</strong> Ditemukan adanya disparitas (perbedaan) performa bawaan antar motor. Pada nilai PWM yang sama, Motor 2 dan Motor 3 menghasilkan RPM yang lebih tinggi secara signifikan dibandingkan Motor 1 dan Motor 4 (selisih berkisar antara 100 hingga 200 RPM pada kecepatan maksimal). Perbedaan ini umumnya disebabkan oleh toleransi pabrikasi pada magnet atau kumparan motor hoverboard bekas. Data ini sangat krusial, karena mengindikasikan bahwa untuk menjaga robot 4WD agar bergerak lurus sempurna, sistem kendali tingkat tinggi (seperti node navigasi di ROS 2) harus mengimplementasikan algoritma kompensasi kecepatan atau kontrol PID tunggal (berbasis encoder/odometry) guna menyamakan putaran aktual keempat roda tersebut.</li>
+          </ul>
+        </section>
+        <section data-tab="Analisis RPM">
+          <h3>Analisis Perbedaan RPM dan Tantangan Sinkronisasi Roda</h3>
+          <p>Pengujian karakteristik elektrikal dan mekanikal pada sistem penggerak robot mobile 4WD ini dilakukan menggunakan catu daya DC Power Supply Lodester 8102 dengan regulasi tegangan kerja konstan pada 20V. Guna mendapatkan data parameter yang objektif, pengujian dilakukan dalam kondisi tanpa beban mekanis langsung dari lantai (no-load condition), di mana bodi robot ditopang sehingga keempat roda berada dalam posisi mengambang.</p>
+          <p>Berdasarkan nilai arus yang terukur pada power supply, diperoleh data konsumsi arus sebagai berikut:</p>
+          <ul>
+            <li><strong>Kondisi Individual:</strong> Saat hanya satu motor yang diaktifkan secara mandiri, arus rata-rata yang ditarik oleh satu unit driver motor ZS-X11H berada pada kisaran 2A.</li>
+            <li><strong>Kondisi Terintegrasi:</strong> Ketika keempat motor diaktifkan secara simultan melalui perintah ROS 2, total penarikan arus global pada power supply mengalami kenaikan menjadi kurang lebih 2,5A. Peningkatan total arus yang tidak linear dikali empat ini dipengaruhi oleh karakteristik pengujian no-load (mengambang), di mana motor tidak membutuhkan torsi besar untuk mempertahankan kecepatan putarannya setelah berhasil mengatasi inersia awal.</li>
+          </ul>
+          <p>Berdasarkan pengujian kecepatan (RPM), ditemukan adanya disparitas kecepatan bawaan antar aktuator. Pada nilai Duty Cycle yang identik, Motor 2 dan Motor 3 berputar secara konsisten lebih cepat dibandingkan Motor 1 dan Motor 4, dengan selisih yang semakin melebar pada kecepatan maksimal (selisih hingga ~200 RPM pada PWM 100%).</p>
+          <p>Fenomena perbedaan RPM ini merupakan hal yang wajar dan normal pada pengujian tingkat perangkat keras yang bersifat open-loop (tanpa umpan balik koreksi). Data ini menunjukkan bahwa putaran keempat roda belum sinkron karena sistem kendali pada tahap ini masih bersifat open-loop, sehingga tidak ada mekanisme penyesuaian otomatis terhadap kecepatan aktual motor. Disparitas ini umumnya disebabkan oleh toleransi pabrikasi mekanis dan elektris pada motor BLDC hoverboard, seperti sedikit perbedaan pada ketebalan lilitan kumparan (nilai resistansi R), fluks magnet permanen (Ke), maupun gesekan pada bantalan poros (bearing).</p>
+          <p>Meskipun wajar secara perangkat keras, perbedaan RPM ini menjadi tantangan kritis dalam sistem kendali navigasi robot mobile berkonfigurasi 4WD. Konfigurasi 4WD memiliki sensitivitas yang sangat tinggi terhadap ketidaksinkronan putaran roda. Perbedaan kecepatan yang kecil antar roda pada sisi yang sama maupun sisi yang berlawanan dapat memicu terjadinya gaya gesek lateral, selip (slip), dan penyimpangan arah gerak lintasan robot dari yang diinstruksikan.</p>
+          <p>Dalam arsitektur sistem ini, perbedaan RPM tersebut nantinya akan disinkronisasi oleh node pengendali di ROS 2 (seperti PID controller pada hardware interface) yang memanfaatkan umpan balik pembacaan sensor Hall untuk secara dinamis mengoreksi nilai PWM masing-masing roda secara real-time, sehingga keempat roda berputar dengan kecepatan aktual yang benar-benar seragam.</p>
+        </section>
+      </div>
+    </article>
+    <article class="kartu" data-art="3" data-nama="Smart Socket" data-model="Models/smart-socket.glb" data-warna="#6fba98" data-fitur="2 channels|Output;IoT control|Connectivity">
+      <div class="gambar">Image</div>
+      <small>2023 · IoT · Hardware</small>
+      <h2>Smart Socket Dual Channels IoT</h2>
+      <p>Individual project: a dual-channel smart socket prototype combining electrical switching with IoT-based control, with 2 independent outputs.</p>
+      <div class="more" hidden>
+        <section data-tab="Gambaran">
+          <h3>Gambaran Sistem</h3>
+          <p>Smart Socket adalah prototipe stop kontak pintar dua kanal yang dikendalikan lewat internet. Mikrokontroler ESP (Wemos D1 mini) terhubung ke layanan IoT Blynk, dan pengguna menyalakan atau mematikan stop kontak dari aplikasi Blynk di smartphone.</p>
+          <p>Terminal stop kontak memiliki dua colokan, sehingga sistem memiliki dua kontrol terpisah di aplikasi: satu untuk tiap colokan. Keduanya bisa dihidupkan dan dimatikan sendiri-sendiri. Proyek ini adalah proyek individu dengan 2 keluaran independen.</p>
+        </section>
+        <section data-tab="Hardware">
+          <h3>Perangkat Keras</h3>
+          <ul>
+            <li><strong>Wemos D1 mini (ESP8266):</strong> mikrokontroler dengan Wi-Fi. Ia terhubung ke Blynk, menerima perintah dari aplikasi, dan mengatur kedua relay lewat dua pin keluarannya.</li>
+            <li><strong>Relay dua kanal:</strong> dua saklar yang digerakkan elektrik, satu untuk tiap colokan.</li>
+            <li><strong>Charger 5 V dan kabel USB:</strong> menyuplai D1 mini. Relay mendapat 5 V dari pin 5V pada D1 mini.</li>
+            <li><strong>Kabel jumper:</strong> empat kabel menghubungkan D1 mini ke relay: 5 V, ground, serta sinyal <code>IN1</code> dan <code>IN2</code>.</li>
+            <li><strong>Steker, kabel COM, dan kabel daya:</strong> membawa tegangan jala-jala dari steker ke relay, lalu ke terminal stop kontak melalui kabel tiga inti (coklat, biru, hijau-kuning).</li>
+            <li><strong>Terminal stop kontak dengan busbar kuningan:</strong> dua colokan dengan kontak kuningan yang disentuh kaki steker perangkat. Di sini juga terpasang LED indikator beserta resistornya.</li>
+            <li><strong>Kotak hitam:</strong> rumah bagi D1 mini, relay, dan charger, sehingga bagian jala-jala terisolasi dari luar.</li>
+          </ul>
+        </section>
+        <section data-tab="Alasan Komponen">
+          <h3>Mengapa Memakai Charger dan Relay Dua Kanal</h3>
+          <h4>Charger 5 V</h4>
+          <p>Mikrokontroler dan modul relay bekerja dengan tegangan rendah DC sebesar 5 V, sedangkan stop kontak mendapat tegangan jala-jala AC. Keduanya tidak boleh dihubungkan langsung, sehingga dibutuhkan penurun tegangan.</p>
+          <ul>
+            <li><strong>Sudah berupa catu daya jadi.</strong> Charger berisi konverter AC ke DC sehingga tidak perlu merancang rangkaian penurun tegangan sendiri. Merancangnya dari nol pada tegangan jala-jala lebih rumit dan berisiko.</li>
+            <li><strong>Terpisah dari jala-jala.</strong> Pada umumnya charger memisahkan sisi jala-jala dari sisi keluaran 5 V, dan dilengkapi proteksi dasar seperti pembatas arus. Sisi elektronik jadi lebih aman disentuh dan diprogram.</li>
+            <li><strong>Tegangan stabil.</strong> Keluarannya cukup rata untuk Wi-Fi ESP, yang menarik arus lebih besar sesaat saat mengirim data.</li>
+            <li><strong>Praktis.</strong> Kabel USB langsung cocok dengan konektor Wemos D1 mini, murah, dan mudah diganti jika rusak.</li>
+            <li><strong>Kapasitas cukup.</strong> Wemos D1 mini dan dua koil relay hanya membutuhkan arus kecil, jauh di bawah kemampuan charger 5 V yang umum dijual. Pastikan arus maksimum charger di atas kebutuhan total.</li>
+          </ul>
+          <h4>Modul relay 2 kanal</h4>
+          <p>Pin ESP hanya mengeluarkan tegangan 3,3 V dengan arus kecil, jadi tidak bisa menyalakan beban jala-jala secara langsung. Relay menjembatani keduanya: sisi kontrolnya diberi sinyal kecil, sedangkan kontaknya menyakelar tegangan jala-jala.</p>
+          <ul>
+            <li><strong>Terpisah secara listrik.</strong> Kontak relay tidak tersambung ke sisi kontrol. Pada modul yang dipakai juga terdapat optocoupler PC817, sehingga ESP terpisah dari jala-jala.</li>
+            <li><strong>Sudah dilengkapi rangkaian pendukung.</strong> Modul berisi transistor penggerak, dioda pelindung dari lonjakan tegangan koil, dan LED yang menyala saat kanal aktif. LED itu berguna untuk pengujian tanpa komputer.</li>
+            <li><strong>Cocok untuk beban AC.</strong> Relay mekanis mampu menyakelar tegangan AC sampai batas yang tertulis pada badan relay (relay jenis yang umum pada modul seperti ini biasanya sekitar 10 A, 250 V AC). Cek nilai pada relay yang dipakai dan sesuaikan dengan beban.</li>
+            <li><strong>Dua kanal, satu modul.</strong> Terminal memiliki dua colokan yang harus bisa dikendalikan sendiri-sendiri. Satu modul dua kanal memberi dua saklar independen dengan hanya dua pin sinyal (<code>IN1</code> dan <code>IN2</code>) ditambah daya, lebih ringkas daripada dua modul satu kanal.</li>
+          </ul>
+        </section>
+        <section data-tab="Pin &amp; Wiring">
+          <h3>Pin dan Wiring</h3>
+          <p>Rangkaian dibagi dua bagian: sisi kontrol bertegangan rendah (5 V) dan sisi jala-jala yang disaklar oleh relay.</p>
+          <h4>Sisi kontrol (5 V)</h4>
+          <div class="tabel">
+            <table>
+              <thead><tr><th>Dari</th><th>Ke</th><th>Fungsi</th></tr></thead>
+              <tbody>
+                <tr><td>Charger 5 V (kabel USB)</td><td>Konektor USB D1 mini</td><td>Daya untuk D1 mini</td></tr>
+                <tr><td>D1 mini <code>5V</code></td><td>Relay <code>VCC</code></td><td>Daya modul relay</td></tr>
+                <tr><td>D1 mini <code>G</code></td><td>Relay <code>GND</code></td><td>Ground bersama</td></tr>
+                <tr><td>D1 mini <code>D1</code></td><td>Relay <code>IN1</code></td><td>Kontrol kanal 1, untuk colokan 1</td></tr>
+                <tr><td>D1 mini <code>D2</code></td><td>Relay <code>IN2</code></td><td>Kontrol kanal 2, untuk colokan 2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>Sisi jala-jala</h4>
+          <div class="tabel">
+            <table>
+              <thead><tr><th>Dari</th><th>Ke</th><th>Fungsi</th></tr></thead>
+              <tbody>
+                <tr><td>Steker (fasa)</td><td>Relay <code>COM</code> kanal 1</td><td>Masukan daya ke relay</td></tr>
+                <tr><td>Relay <code>COM</code> kanal 1</td><td>Relay <code>COM</code> kanal 2</td><td>Kabel penghubung: kedua kanal berbagi fasa yang sama</td></tr>
+                <tr><td>Kontak keluaran relay</td><td>Kabel daya ke terminal</td><td>Fasa yang sudah disaklar menuju colokan</td></tr>
+                <tr><td>Kabel tiga inti</td><td>Terminal stop kontak</td><td>Coklat (L), biru (N), hijau-kuning (PE)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Hanya kabel fasa (L) yang disaklar relay. Netral (N) dan pembumian (PE) tidak melewati relay. Bagian jala-jala bertegangan tinggi, sehingga seluruhnya ditempatkan di dalam kotak.</p>
+        </section>
+        <section data-tab="Prinsip Kerja">
+          <h3>Prinsip Kerja</h3>
+          <ol>
+            <li>Saat dinyalakan, ESP terhubung ke jaringan Wi-Fi lalu ke server Blynk menggunakan token perangkatnya.</li>
+            <li>Di aplikasi Blynk pada smartphone, ada dua tombol: satu untuk colokan 1 dan satu untuk colokan 2.</li>
+            <li>Saat sebuah tombol ditekan, aplikasi mengirim perintah ON atau OFF melalui server Blynk ke ESP.</li>
+            <li>ESP menerima perintah itu dan mengubah tegangan pada pin keluarannya: <code>D1</code> untuk colokan 1 dan <code>D2</code> untuk colokan 2.</li>
+            <li>Sinyal tersebut masuk ke <code>IN1</code> atau <code>IN2</code> pada relay, sehingga relay menutup atau membuka kontaknya.</li>
+            <li>Ketika kontak relay tertutup, tegangan jala-jala mengalir ke colokan yang sesuai. Ketika terbuka, colokan itu mati.</li>
+            <li>Kedua kanal bekerja sendiri-sendiri, jadi menyalakan satu colokan tidak mengubah colokan lainnya. LED indikator pada terminal menyala selama tegangan ada.</li>
+          </ol>
+        </section>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    (function () {
+      const $ = id => document.getElementById(id);
+      const body = document.body;
+      const frame = $('frame'), base = $('base'), focus = $('focus');
+
+      // Ilustrasi skema bawaan (dipakai kalau proyek belum punya gambar)
+      const NAVY = '#e8d8c4', MERAH = '#f5a06a', PUTIH = 'rgba(248,239,228,.14)';
+      const bungkus = isi => `<svg viewBox="0 0 300 300" aria-hidden="true"><g fill="none" stroke="${NAVY}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${isi}</g></svg>`;
+      const ART = {
+        1() {
+          const roda = [[62, 78], [216, 78], [62, 176], [216, 176]].map(([x, y]) => `<rect x="${x}" y="${y}" width="22" height="48" rx="5" fill="${NAVY}"/>`).join('');
+          return bungkus(`<rect x="94" y="66" width="112" height="168" rx="12" fill="${PUTIH}"/>${roda}<path d="M84 102H94M84 200H94M206 102H216M206 200H216"/><circle cx="150" cy="150" r="40"/><circle cx="150" cy="150" r="8" fill="${MERAH}" stroke="none"/><path d="M150 54V28M140 40L150 26L160 40" stroke="${MERAH}" stroke-width="4"/>`);
+        },
+        2() {
+          const sensor = [-10, -5, 0, 5, 10].map(y => `<circle cx="22" cy="${y}" r="2.8" fill="${MERAH}" stroke="none"/>`).join('');
+          return bungkus(`<path d="M14 240C86 240 82 134 150 134S216 62 288 70" stroke-width="16" opacity=".22"/><path d="M14 240C86 240 82 134 150 134S216 62 288 70" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 8"/><g transform="translate(150 134) rotate(-18)"><rect x="-20" y="-16" width="40" height="32" rx="6" fill="${PUTIH}"/><rect x="-14" y="-22" width="14" height="6" fill="${NAVY}"/><rect x="-14" y="16" width="14" height="6" fill="${NAVY}"/>${sensor}<path d="M32 -16Q46 0 32 16" stroke="${MERAH}" stroke-width="2"/></g>`);
+        },
+        3() {
+          const pin = cy => `<path d="M138 ${cy - 8}v16M162 ${cy - 8}v16" stroke-width="5"/>`;
+          return bungkus(`<rect x="66" y="60" width="168" height="190" rx="22" fill="${PUTIH}"/><circle cx="150" cy="122" r="32"/>${pin(122)}<circle cx="150" cy="198" r="32"/>${pin(198)}<circle cx="212" cy="82" r="5" fill="#2fae6d" stroke="none"/><path d="M130 40Q150 22 170 40M138 47Q150 36 162 47" stroke="${MERAH}" stroke-width="4"/>`);
+        }
+      };
+
+      // Baca data dari blok <article>
+      const data = [...document.querySelectorAll('#sumber .kartu')].map((a, i) => {
+        const bagian = a.querySelector('small').textContent.split('·').map(s => s.trim());
+        const img = a.querySelector('.gambar img');
+        const judul = a.querySelector('h2').textContent.trim();
+        return {
+          tahun: bagian[0] || '', kategori: bagian.slice(1).join(' · '), judul,
+          nama: a.dataset.nama || judul.split(/\s+/).slice(0, 2).join(' '),
+          deskripsi: a.querySelector('p').textContent.trim(),
+          gambar: img ? img.getAttribute('src') : null,
+          href: a.dataset.href || '', model: a.dataset.model || '',
+          more: (a.querySelector('.more') || {}).innerHTML || '',
+          art: Number(a.dataset.art) || (i % 3 + 1),
+          warna: a.dataset.warna || '#f28c62',
+          fitur: (a.dataset.fitur || '').split(';').filter(Boolean).map(s => s.split('|'))
+        };
+      });
+      if (!data.length) return;
+      const total = data.length;
+      let aktif = 0;
+
+      const gambarKecil = d => d.gambar ? Object.assign(document.createElement('img'), { src: d.gambar, alt: '' }).outerHTML : (ART[d.art] || ART[1])();
+
+      // Objek besar (satu per proyek) dan tombol bulat
+      const item = data.map(d => {
+        const el = document.createElement('div');
+        el.className = 'item';
+        el.innerHTML = gambarKecil(d);
+        $('objek').appendChild(el);
+        return el;
+      });
+      // RAK: satu relung per proyek. Relung di belakang model, tombol dan nama di depannya.
+      const relung = [], tombolRak = [], label = [];
+      data.forEach((d, i) => {
+        const r = document.createElement('div');
+        r.className = 'relung';
+        r.innerHTML = '<i class="blk"></i><i class="atp"></i><i class="dkr"></i><i class="dkn"></i><i class="als"></i><i class="srt"></i><i class="lmp"></i><div class="glow"></div>';
+        $('rak').appendChild(r); relung.push(r);
+
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'hit';
+        b.setAttribute('aria-label', d.judul);
+        b.addEventListener('mouseenter', () => sorotRak(i));
+        b.addEventListener('mouseleave', () => sorotRak(-1));
+        b.addEventListener('focus', () => sorotRak(i));
+        b.addEventListener('blur', () => sorotRak(-1));
+        b.addEventListener('click', () => { pilih(i); bukaDetail(); });
+        $('relung').appendChild(b); tombolRak.push(b);
+
+        const l = document.createElement('div');
+        l.className = 'label';
+        l.innerHTML = '<b></b><small></small>';
+        l.querySelector('b').textContent = d.nama;
+        l.querySelector('small').textContent = 'N°' + String(i + 1).padStart(2, '0') + ' · ' + d.tahun;
+        $('relung').appendChild(l); label.push(l);
+      });
+      $('cnt').textContent = total;
+
+      let disorot = -1;
+      function sorotRak(n) {
+        disorot = n;
+        [relung, label].forEach(daftar => daftar.forEach((el, k) => el.classList.toggle('sel', k === n)));
+        item.forEach((el, k) => el.classList.toggle('hov', k === n && !body.classList.contains('fokus')));
+      }
+
+      // Lantai mengkilap: salinan relung yang dibalik sebagai pantulan
+      const kaca = document.createElement('div');
+      kaca.className = 'kaca';
+      $('rak').appendChild(kaca);
+      const pantul = relung.map(r => kaca.appendChild(r.cloneNode(true)));
+
+      // Letak model di relung. 'pas' diisi setelah model diukur (ukurModel): skala dan titik tengah-bawahnya.
+      const pas = [], alas = [];
+      const NAIK = .015; // model diangkat dari alas relung (pecahan tinggi relung); naikkan jika ingin lebih ke tengah relung
+      function letakItem(i) {
+        const a = alas[i];
+        if (!a) return;
+        // Kanvas model = relung (dikecilkan sedikit dari dinding), dipusatkan di relung. Penampil 3D otomatis membingkai model agar muat penuh di dalamnya.
+        const cyRelung = a.cy !== undefined ? a.cy : a.y - a.t * .462;
+        item[i].style.setProperty('--rcx', a.cx + 'px');
+        item[i].style.setProperty('--rcy', cyRelung + 'px');
+        item[i].style.setProperty('--rw', (a.l * .9) + 'px');
+        item[i].style.setProperty('--rh', (a.t * .9) + 'px');
+      }
+      // Ambil gambar model, cari batas pikselnya, lalu besarkan dan dudukkan tepat di alas relung
+      // Potret model (tanpa bayangan) untuk mengukur batas pikselnya
+      async function ambilPotret(v) {
+        try { const s = v.toDataURL('image/png'); if (typeof s === 'string' && s.length > 3000) return s; } catch (e) {}
+        try { const b = await v.toBlob({ mimeType: 'image/png', idealAspect: false }); if (b) return URL.createObjectURL(b); } catch (e) {}
+        return null;
+      }
+      // Ukur model sekali saat masih tersembunyi (tanpa animasi), pusatkan di relungnya, dudukkan di alas, lalu tampilkan. Setelah itu tidak ada gerakan.
+      function ukurModel(i, v, ulang = 0) {
+        const tampil = () => { void item[i].offsetWidth; item[i].classList.remove('mengukur'); };
+        tampil(); return; // posisi kini ditetapkan dari ukuran relung (letakItem), tanpa pengukuran
+        if (!alas[i]) { setTimeout(() => ukurModel(i, v, ulang), 400); return; }
+        if (body.classList.contains('fokus') || body.classList.contains('lanjut')) { setTimeout(() => ukurModel(i, v, ulang), 1500); return; }
+        const ulangi = () => { if (ulang < 8) setTimeout(() => ukurModel(i, v, ulang + 1), 700); else tampil(); };
+        const bayangan = v.shadowIntensity;
+        v.shadowIntensity = 0;
+        v.jumpCameraToGoal();
+        requestAnimationFrame(() => requestAnimationFrame(async () => {
+          const url = await ambilPotret(v);
+          v.shadowIntensity = bayangan;
+          if (!url) { ulangi(); return; }
+          const sisiKini = v.clientWidth || 1, img = new Image();
+          img.onerror = ulangi;
+          img.onload = () => {
+            const c = document.createElement('canvas'), W = c.width = 240, H = c.height = Math.round(240 * img.height / img.width);
+            const x = c.getContext('2d', { willReadFrequently: true });
+            x.drawImage(img, 0, 0, W, H);
+            const px = x.getImageData(0, 0, W, H).data;
+            let x0 = W, x1 = -1, y0 = H, y1 = -1;
+            for (let y = 0; y < H; y++) for (let k = 0; k < W; k++) if (px[(y * W + k) * 4 + 3] > 40) {
+              if (k < x0) x0 = k; if (k > x1) x1 = k; if (y < y0) y0 = y; if (y > y1) y1 = y;
+            }
+            if (x1 < 0 || x1 - x0 < 8) { ulangi(); return; }
+            const a = alas[i], lebar = (x1 - x0) / W, tinggi = (y1 - y0) / H;
+            // lebar model maks 88% dan tinggi maks 58% relung
+            const f = Math.min(.88 * a.l / (lebar * sisiKini), .58 * a.t / (tinggi * sisiKini));
+            const sisiBaru = Math.min(sisiKini * f, a.l * 1.1 * 3);
+            pas[i] = { s: sisiBaru / (a.l * 1.1), dx: (x0 + x1) / 2 / W - .5, dy: y1 / H - .5 + NAIK * a.t / sisiBaru };
+            letakItem(i);
+            tampil();
+          };
+          img.src = url;
+        }));
+      }
+      function ukurModelLama(i, v, ulang = 0) {
+        if (body.classList.contains('fokus') || body.classList.contains('lanjut') || !alas[i]) { setTimeout(() => ukurModel(i, v, ulang), 1500); return; }
+        v.jumpCameraToGoal();
+        const sisiKini = v.clientWidth || 1;
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas'), W = c.width = 240, H = c.height = Math.round(240 * img.height / img.width);
+          const x = c.getContext('2d', { willReadFrequently: true });
+          x.drawImage(img, 0, 0, W, H);
+          const px = x.getImageData(0, 0, W, H).data;
+          let x0 = W, x1 = -1, y0 = H, y1 = -1;
+          for (let y = 0; y < H; y++) for (let k = 0; k < W; k++) if (px[(y * W + k) * 4 + 3] > 190) {
+            if (k < x0) x0 = k; if (k > x1) x1 = k; if (y < y0) y0 = y; if (y > y1) y1 = y;
+          }
+          if (x1 < 0) return;
+          const a = alas[i], lebar = (x1 - x0) / W, tinggi = (y1 - y0) / H;
+          // ukuran kanvas agar model muat di relung (lebar maks 88%, tinggi maks 58% relung), dihitung dari gambar model yang benar-benar tampil
+          const f = Math.min(.88 * a.l / (lebar * sisiKini), .58 * a.t / (tinggi * sisiKini));
+          const sisiBaru = Math.min(sisiKini * f, a.l * 1.1 * 3);
+          pas[i] = { s: sisiBaru / (a.l * 1.1), dx: (x0 + x1) / 2 / W - .5, dy: y1 / H - .5 + NAIK * a.t / sisiBaru };
+          letakItem(i);
+          // ukur ulang setelah kanvas selesai berubah ukuran, sampai ukurannya pas
+          if (ulang < 4 && Math.abs(f - 1) > .04) setTimeout(() => ukurModel(i, v, ulang + 1), 1500);
+        };
+        img.src = v.toDataURL();
+      }
+
+      // Ukuran dan posisi relung mengikuti ukuran layar. HP: dua kolom.
+      // Layar lebar: satu gambar rak utuh (frame 1440 x 960 satuan, lantainya dipotong dulu seperti referensi); relung proyek = relung 2, 3, 4 gambar itu
+      function susunPlat(W, H) {
+        const u = Math.max(W / 1440, H / 960), n = Math.min(W / 1440, H / 900);
+        const ft = Math.max((H - 960 * u) / 2, 110 * n - 155 * u), fl = (W - 1440 * u) / 2;
+        Object.assign(frame.style, { left: fl + 'px', top: ft + 'px', width: 1440 * u + 'px', height: 960 * u + 'px' });
+        data.forEach((d, i) => {
+          const [x0, y0, x1, y1] = RELUNG_FOTO[PILIH_RELUNG[i % 5]];
+          const x = fl + x0 * u, y = ft + y0 * u, l = (x1 - x0) * u, t = (y1 - y0) * u;
+          Object.assign(relung[i].style, { left: x + 'px', top: y + 'px', width: l + 'px', height: t + 'px' });
+          Object.assign(tombolRak[i].style, { left: x + 'px', top: y + 'px', width: l + 'px', height: t + 'px' });
+          Object.assign(label[i].style, { left: (x + l / 2) + 'px', top: (y + t + 9 * u) + 'px' });
+          alas[i] = { cx: x + l / 2, y: y + t * .95, l, t, cy: y + t / 2 };
+          letakItem(i);
+        });
+        klipFokus();
+        asalZoom();
+      }
+      // Relung yang dibuka tetap tajam: gambar .focus dipotong sebesar relungnya
+      function klipFokus() {
+        const [x0, y0, x1, y1] = RELUNG_FOTO[PILIH_RELUNG[aktif % 5]], m = 6;
+        focus.style.clipPath = 'inset(' + ((y0 - m) / 960 * 100) + '% ' + ((1440 - x1 - m) / 1440 * 100) + '% ' + ((960 - y1 - m) / 960 * 100) + '% ' + ((x0 - m) / 1440 * 100) + '%)';
+      }
+      function susunRak() {
+        const W = innerWidth, H = innerHeight;
+        const hp = W <= 820 || W / H < .8;
+        body.classList.toggle('hp', hp);
+        if (!hp) { susunPlat(W, H); return; }
+        const n = Math.min(W / 1440, H / 900);
+        const kolom = hp ? Math.min(2, total) : total;
+        const baris = Math.ceil(total / kolom);
+        const atas = hp ? 88 : Math.max(96, H * .12);
+        const bawah = hp ? H - 150 : H * .73;
+        const namaT = hp ? 46 : 0;
+        const t = Math.max(90, (bawah - atas) / baris - namaT);
+        const l = Math.min(t * (hp ? .7 : .49), (W * .9 - (kolom - 1) * 16) / kolom);
+        const celah = hp ? 16 : Math.min(l * .8, (W * .92 - kolom * l) / Math.max(1, kolom - 1));
+        const lantai = hp ? atas + baris * (t + namaT) : atas + t * 1.2;
+        kaca.style.top = lantai + 'px';
+        data.forEach((d, i) => {
+          const br = Math.floor(i / kolom), isi = Math.min(kolom, total - br * kolom);
+          const x = (W - (isi * l + (isi - 1) * celah)) / 2 + (i % kolom) * (l + celah);
+          const y = atas + br * (t + namaT);
+          Object.assign(relung[i].style, { left: x + 'px', top: y + 'px', width: l + 'px', height: t + 'px' });
+          Object.assign(tombolRak[i].style, { left: x + 'px', top: y + 'px', width: l + 'px', height: t + 'px' });
+          Object.assign(label[i].style, { left: (x + l / 2) + 'px', top: (y + t + (hp ? 8 : 16)) + 'px' });
+          Object.assign(pantul[i].style, { left: x + 'px', top: '0px', width: l + 'px', height: t + 'px', display: br === baris - 1 ? '' : 'none' });
+          alas[i] = { cx: x + l / 2, y: y + t * .962, l, t };
+          letakItem(i);
+        });
+        asalZoom();
+      }
+      // Latar rak membesar ke arah relung proyek yang dibuka
+      function asalZoom() {
+        const a = alas[aktif];
+        if (!a) return;
+        const W = innerWidth, H = innerHeight, hp = W <= 820 || W / H < .8;
+        const s = hp ? Math.min(W * .9 / a.l, H * .5 / a.t) : Math.min(W * .34 / a.l, H * .92 / a.t);
+        const cy = a.cy !== undefined ? a.cy : a.y - a.t * .462; // tengah relung
+        body.style.setProperty('--s', s);
+        body.style.setProperty('--tx', (W * .5 - a.cx * s) + 'px');
+        body.style.setProperty('--ty', (H * (hp ? .3 : .5) - cy * s) + 'px');
+      }
+
+      // Gambar rak dari referensi (plush-shelf.html). Boneka ditutup dengan batu dari bagian atas relung itu sendiri.
+      const FOTO = 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261212_185510_d09bc7e5-d285-4112-83dc-a3fbd05602c3.png') + '&w=3504&q=85';
+      // letak kelima relung pada gambar (ukuran gambar dianggap 1440 x 960)
+      // lima relung pada gambar, kiri ke kanan (ukuran gambar dianggap 1440 x 960); proyek 1 sampai 3 memakai relung 2, 3, dan 4
+      const RELUNG_FOTO = [[61, 155, 262, 582], [347, 155, 553, 582], [625, 155, 818, 582], [895, 155, 1095, 582], [1182, 155, 1383, 582]];
+      const PILIH_RELUNG = [1, 2, 3, 0, 4];
+      function kanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+      function relungKosong(img, r, keKanvas) {
+        const k = img.naturalWidth / 1440;
+        const [x0, y0, x1, y1] = r;
+        const w = Math.round((x1 - x0) * k), h = Math.round((y1 - y0) * k);
+        const asli = kanvas(w, h);
+        asli.getContext('2d').drawImage(img, x0 * k, y0 * k, (x1 - x0) * k, (y1 - y0) * k, 0, 0, w, h);
+        const c = kanvas(w, h), x = c.getContext('2d');
+        x.drawImage(asli, 0, 0);
+        // bagian bawah (tempat boneka) diisi pita batu di atasnya, dicerminkan bergantian agar tanpa garis sambung
+        const potong = Math.round(h * .5), pita = Math.round(h * .24);
+        for (let n = 0; potong + n * pita < h; n++) {
+          x.save();
+          x.translate(0, potong + n * pita);
+          if (n % 2 === 0) { x.translate(0, pita); x.scale(1, -1); }
+          x.drawImage(asli, 0, potong - pita, w, pita, 0, 0, w, pita);
+          x.restore();
+        }
+        const gelap = x.createLinearGradient(0, potong, 0, h);
+        gelap.addColorStop(0, 'rgba(12,6,2,0)'); gelap.addColorStop(.55, 'rgba(12,6,2,.3)'); gelap.addColorStop(1, 'rgba(12,6,2,.05)');
+        x.fillStyle = gelap; x.fillRect(w * .1, potong, w * .8, h - potong);
+        // alas kayu
+        const atas = h * .925, bawah = h * .985;
+        const kayu = x.createLinearGradient(0, atas, 0, bawah);
+        kayu.addColorStop(0, '#6e4527'); kayu.addColorStop(1, '#d49a62');
+        x.fillStyle = kayu;
+        x.beginPath(); x.moveTo(w * .14, atas); x.lineTo(w * .86, atas); x.lineTo(w * .99, bawah); x.lineTo(w * .01, bawah); x.closePath(); x.fill();
+        const terang = x.createRadialGradient(w / 2, atas, 0, w / 2, atas, w * .45);
+        terang.addColorStop(0, 'rgba(255,225,180,.5)'); terang.addColorStop(1, 'rgba(255,225,180,0)');
+        x.fillStyle = terang; x.fillRect(w * .1, atas, w * .8, bawah - atas);
+        x.fillStyle = '#f0c08a'; x.fillRect(0, bawah, w, Math.max(2, h * .006));
+        x.fillStyle = '#2a190d'; x.fillRect(0, bawah + Math.max(2, h * .006), w, h);
+        return keKanvas ? c : c.toDataURL('image/jpeg', .92);
+      }
+      // dinding batu: pita polos di bagian atas gambar, ditumpuk bergantian cermin
+      function dindingFoto(img) {
+        const k = img.naturalWidth / 1440, w = 1440, h = 136;
+        const c = kanvas(w, h * 8), x = c.getContext('2d');
+        for (let n = 0; n < 8; n++) {
+          x.save();
+          x.translate(0, n * h);
+          if (n % 2) { x.translate(0, h); x.scale(1, -1); }
+          x.drawImage(img, 0, 0, img.naturalWidth, h * k, 0, 0, w, h);
+          x.restore();
+        }
+        return c.toDataURL('image/jpeg', .9);
+      }
+      function pasangFoto() {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          try {
+            // seluruh gambar rak dengan kelima relungnya dikosongkan dari boneka
+            const k = img.naturalWidth / 1440;
+            const full = kanvas(img.naturalWidth, img.naturalHeight), fx = full.getContext('2d');
+            fx.drawImage(img, 0, 0);
+            const kosong = RELUNG_FOTO.map(r => { const c = relungKosong(img, r, true); fx.drawImage(c, r[0] * k, r[1] * k); return c; });
+            // HP: tiap relung berdiri sendiri dengan latar potongan relungnya
+            relung.forEach((r, i) => {
+              const url = 'url(' + kosong[PILIH_RELUNG[i % 5]].toDataURL('image/jpeg', .92) + ')';
+              [r, pantul[i]].forEach(el => { el.classList.add('foto'); el.style.backgroundImage = url; });
+            });
+            const d = document.querySelector('.dinding');
+            d.style.background = 'radial-gradient(ellipse 110% 90% at 50% 40%, transparent 50%, rgba(0,0,0,.6) 100%), url(' + dindingFoto(img) + ') 50% 0 / 100% auto';
+            base.src = focus.src = full.toDataURL('image/jpeg', .9);
+            body.classList.add('plate-ok');
+            // decode gambar besar sekarang (saat diam), bukan pada klik pertama di tengah animasi zoom
+            [base, focus].forEach(g => g.decode && g.decode().catch(() => {}));
+          } catch (e) { /* gambar tidak bisa diolah: tampilan relung kode tetap dipakai */ }
+        };
+        img.src = FOTO; // gagal dimuat (offline) = tampilan cadangan tetap dipakai
+      }
+
+      // Penampil 3D dibuat saat proyeknya pertama kali dipilih
+      function pasangModel(i) {
+        const d = data[i];
+        if (!d.model || item[i].querySelector('model-viewer')) return;
+        const v = document.createElement('model-viewer');
+        item[i].classList.add('mengukur');
+        setTimeout(() => item[i].classList.remove('mengukur'), 20000); // pengaman: tampilkan juga jika pengukuran gagal
+        v.addEventListener('load', () => setTimeout(() => ukurModel(i, v), 900), { once: true });
+        Object.entries({ src: d.model, alt: d.judul, loading: 'eager', 'camera-controls': '', 'auto-rotate': '', 'auto-rotate-delay': '800', 'rotation-per-second': '18deg', 'camera-orbit': '35deg 62deg 105%', 'interaction-prompt': 'none', 'shadow-intensity': '1', exposure: '1.1', 'environment-image': 'neutral', 'touch-action': 'pan-y' }).forEach(([k, x]) => v.setAttribute(k, x));
+        const gambar = item[i].innerHTML;
+        v.addEventListener('error', () => { item[i].classList.remove('mengukur'); item[i].innerHTML = gambar; });
+        item[i].innerHTML = '';
+        item[i].appendChild(v);
+      }
+
+      function pilih(i) {
+        aktif = (i + total) % total;
+        const d = data[aktif];
+        item.forEach((el, k) => el.classList.toggle('on', k === aktif));
+        pasangModel(aktif);
+        asalZoom();
+
+        const nomor = String(aktif + 1).padStart(2, '0');
+        const kata = d.nama.split(/\s+/);
+        $('pEyebrow').textContent = 'N°' + nomor + ' · ' + d.kategori;
+        $('pName').textContent = kata[0] + ' ';
+        $('pName').appendChild(document.createElement('i')).textContent = kata.slice(1).join(' ');
+        $('pDesc').textContent = d.judul + '. ' + d.deskripsi;
+        $('pRows').innerHTML = '';
+        [['Year', d.tahun], ...d.fitur.map(([judul, ket]) => [ket || '', judul])].forEach(([k, v]) => {
+          const r = document.createElement('div');
+          r.className = 'p-row';
+          r.innerHTML = '<span></span><b></b>';
+          r.querySelector('span').textContent = k;
+          r.querySelector('b').textContent = v;
+          $('pRows').appendChild(r);
+        });
+        $('pCount').textContent = nomor + ' / ' + String(total).padStart(2, '0');
+        $('lihat').hidden = !d.href;
+        if (d.href) $('lihat').href = d.href;
+        $('lebih').hidden = !d.more;
+        klipFokus();
+      }
+
+      // FLIP: kotak model langsung berukuran final (kanvas 3D tidak diubah ukurannya tiap bingkai), lalu digeser dan diskalakan
+      // seragam (tanpa distorsi) dari posisi lama ke posisi baru memakai transform saja. Aman jika dipotong di tengah jalan.
+      function flipItem(fn) {
+        const it = document.querySelector('.item.on');
+        if (!it || matchMedia('(prefers-reduced-motion: reduce)').matches) return fn();
+        const a = it.getBoundingClientRect();
+        it.style.transition = 'none'; it.style.transform = '';
+        const hasil = fn();
+        const b = it.getBoundingClientRect();
+        if (!a.width || !b.width || !b.height) { it.style.transition = ''; return hasil; }
+        const s = Math.min(a.width, a.height) / Math.min(b.width, b.height);
+        const dx = a.left + a.width / 2 - (b.left + b.width / 2), dy = a.top + a.height / 2 - (b.top + b.height / 2);
+        it.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
+        void it.offsetWidth;
+        it.style.transition = ''; it.style.transform = '';
+        return hasil;
+      }
+      (() => {
+        const cl = document.body.classList;
+        ['add', 'remove', 'toggle'].forEach(m => {
+          const asli = cl[m].bind(cl);
+          cl[m] = (...arg) => ['fokus', 'pecah', 'lanjut'].includes(arg[0]) ? flipItem(() => asli(...arg)) : asli(...arg);
+        });
+      })();
+      // Muat semua model lebih dulu saat halaman diam, supaya berkas besar tidak dimuat di tengah animasi zoom
+      addEventListener('load', () => { for (let k = 0; k < total; k++) setTimeout(() => { if (!document.body.classList.contains('fokus')) pasangModel(k); }, 2500 + k * 3500); });
+
+      // Part robot yang disorot (hanya yang penting). [nama, ringkasan, letak titik saat terpecah (satuan model), rincian]
+      // Rincian muncul saat part dipilih. Spesifikasi di rincian adalah umum untuk komponen jenis itu; cek dengan komponen yang dipakai.
+      const PART_BLDC = [
+        ['BLDC hub motors and wheels (4x)',
+          'Hoverboard hub motors: the motor sits inside each wheel. Four independent wheels give the robot 4WD.',
+          [557, 35, 50],
+          ['A brushless DC outer-rotor motor: permanent magnets on the rotating outer shell, fixed copper coils on the axle. With no brushes there is little wear and little noise.',
+           'Direct drive: torque goes straight to the tyre with no gearbox or chain, which gives strong low-speed torque but also makes each wheel heavy.',
+           'Three thick phase wires (U, V, W) carry the switched motor current. A thin cable with three Hall sensors, 5 V and GND tells the driver the rotor position.',
+           'The Hall pulses also show how fast the wheel turns, so they can be used as speed feedback and for odometry.',
+           'Each wheel has its own driver, so the left and right sides can run at different speeds to steer, or in opposite directions to turn on the spot.']],
+        ['Raspberry Pi Pico',
+          'The microcontroller that turns speed commands into signals for the four drivers.',
+          [190, 461, -220],
+          ['It uses the RP2040 chip: two Arm Cortex-M0+ cores at up to 133 MHz, 264 KB of RAM and 26 usable GPIO pins.',
+           'Its hardware PWM generates a stable speed signal for every driver without loading the processor cores. Separate GPIO pins set the direction of each wheel.',
+           'Its pins work at 3.3 V logic, so each driver input must accept that level.',
+           'In this design it sits between the ROS 2 side, which decides how the robot should move, and the drivers, which switch the motor current. It can also count the speed pulses coming back from the drivers.']],
+        ['ZS-X11H BLDC drivers (4x)',
+          'One driver per motor. It switches the motor current and keeps it commutating in step with the rotor.',
+          [200, 377, -220],
+          ['A BLDC motor has no brushes, so something else must switch its three phases in the right order. The driver does this with MOSFETs, timed by the Hall sensor signals.',
+           'Control inputs: speed (a PWM signal or an analogue voltage), direction, brake and enable/stop. It also gives back a speed pulse output.',
+           'This board type is commonly rated for roughly 6 to 60 V and around 20 A, with over-current protection. Check the datasheet of the exact board for the real limits.',
+           'Using one driver per motor keeps the four wheels fully independent, and a fault on one channel does not stop the others.',
+           'Wiring: the motor phases go to the U, V and W terminals, the Hall cable to the Hall connector, and the battery power through the terminal block and fuse.']],
+        ['Terminals and fuse',
+          'Share the battery power between the four drivers and protect the wiring from a short circuit.',
+          [244, 182, -220],
+          ['The terminals form a common positive and negative bus, so the battery feeds all four drivers from one point instead of four separate leads.',
+           'The fuse sits in series with the battery positive. If a short circuit or a failed driver pulls too much current, it blows before the wires overheat.',
+           'Choose a rating above the normal running current of the whole robot, but below the current the thinnest wire can safely carry. Hub motors draw a large current when stalled or starting, so check the rating printed on the fuse.',
+           'Keep it close to the battery so that as much of the wiring as possible is protected.']]
+      ];
+      const PANDANG_BLDC = { orbit: '35deg 75deg 150%', target: '200m 193m -220m' };
+
+      // Line follower. Letak titik = pusat tiap part saat terpecah (satuan model, sumbu y = atas).
+      // Spesifikasi di rincian adalah umum untuk komponen jenis itu; cek dengan komponen dan pengkabelan yang dipakai.
+      const PART_LF = [
+        ['Acrylic chassis',
+          'The flat base plate that carries every other part.',
+          [0, 6, 100],
+          ['A rigid, light acrylic plate. It is easy to cut and drill, which makes it popular for small robots.',
+           'Its holes and slots line up with the motor brackets, the caster, the Arduino and the driver board, so each part sits in a fixed place.',
+           'Acrylic does not conduct electricity, so boards can be mounted straight onto it without shorting.']],
+        ['Gearbox DC motors (2x)',
+          'One motor per side. The gearbox slows the motor down and gives it more torque.',
+          [131, -40, 106],
+          ['A small DC motor spins fast but weakly. The gearbox in front of it lowers the speed and raises the torque so the robot can move itself smoothly.',
+           'Yellow TT-style gear motors usually run on about 3 to 6 V with a reduction of around 1:48. Check the ratio and voltage of the motors you actually use.',
+           'Each motor has its own driver channel, so the two sides can run at different speeds. This is how the robot steers.',
+           'A metal bracket, bolts and nuts hold each motor under the chassis.']],
+        ['Wheels (2x)',
+          'Rubber tyres on plastic hubs, pushed onto the output shaft of each gearbox.',
+          [213, -46, 132],
+          ['The shaft has flat sides, so the hub turns with the shaft instead of slipping.',
+           'The rubber tread gives grip on the floor. Too little grip makes the robot slide in curves and lose the line.',
+           'Steering is done by speed difference alone: the faster side turns the robot toward the slower side. If one wheel stops, the robot pivots around it.']],
+        ['Arduino Uno',
+          'The brain. It reads the two line sensors and decides how each motor should run.',
+          [0, 86, 155],
+          ['It is built around the ATmega328P chip at 16 MHz. Its pins work at 5 V logic, which matches the sensor modules and the driver inputs.',
+           'As wired in this model: the left sensor output goes to D2 and the right sensor output to D4. The four driver inputs IN1 to IN4 go to D5, D6, D9 and D10.',
+           'D5, D6, D9 and D10 all support PWM on an Uno, so the program can change motor speed and not only direction.',
+           'The program loop is short: read both sensors, pick one of a few cases (straight, left, right, off the line) and set the four outputs.']],
+        ['L298N motor driver',
+          'Switches the motor current. The Arduino pins are too weak to drive motors directly.',
+          [0, 92, 29],
+          ['It contains two H-bridges, one for each motor. An H-bridge can reverse the current, so it controls the direction as well as the power.',
+           'Each channel has two direction inputs (IN1/IN2 and IN3/IN4) and one enable input (ENA, ENB). The motors connect to the OUT1/OUT2 and OUT3/OUT4 screw terminals.',
+           'The board has a heatsink on the L298N chip and a 78M05 regulator that can make 5 V from the supply. Flyback diodes protect it from the voltage spikes of the motor coils.',
+           'The L298N is an older bipolar design and drops roughly 2 V. The motors get a little less than the battery voltage, so keep that in mind when choosing the supply.']],
+        ['IR line sensors (2x)',
+          'Two small modules at the front that tell the robot whether it is over the line.',
+          [61, -41, -72],
+          ['Each module has an infrared LED that lights the floor and a photodiode that measures how much light comes back. A dark line and a light floor reflect differently.',
+           'An LM393 comparator turns that analog level into a clean digital output. A small trimpot sets the switching threshold, so the sensor can be tuned to the floor and the lighting.',
+           'Each module has three pins: VCC, GND and OUT. It also has a power LED and an output LED that make testing easy without a computer.',
+           'One sensor sits on each side of the line. Whichever one sees the line decides which way the robot turns back.']],
+        ['Battery pack',
+          'The power source for the motors and the electronics.',
+          [3, -52, 214],
+          ['A battery holder with red (positive) and black (negative) leads. The pack voltage is whatever cells you load into it.',
+           'In this model the pack feeds the power terminal of the L298N and the Vin pin of the Arduino. A Vin supply of about 7 to 12 V is the usual range for an Uno.',
+           'Motors cause current spikes that can make the voltage dip. A weak battery is a common reason for the Arduino to reset during turns.']],
+        ['Mini breadboard',
+          'A shared connection point for 5 V and ground.',
+          [0, -100, 47],
+          ['The model marks 5V and GND on it. The two sensors and the Arduino connect to the same rails, so they all share one common ground.',
+           'A common ground matters: without it, the sensor output voltages mean nothing to the Arduino.',
+           'No soldering is needed, so wires can be moved when the circuit is changed or repaired.']],
+        ['Ball caster',
+          'A free-rolling ball at the front that holds the chassis level.',
+          [0, -68, -49],
+          ['The two driven wheels carry the robot at the back and the ball caster is the third support point at the front.',
+           'The ball rolls in every direction, so the caster never fights the steering.',
+           'A bolt, spacer and nuts set its height. The chassis should sit level, because a tilted robot points its sensors at the wrong spot on the floor.']]
+      ];
+      const PANDANG_LF = { orbit: '35deg 70deg 210%', target: '0m 28m 82m', zoom: '35deg 70deg 55%' };
+
+      // Smart socket. Letak titik = pusat tiap part saat terpecah. Spesifikasi di rincian bersifat umum; cek dengan komponen yang dipakai.
+      const PART_SS = [
+        ['Wemos D1 mini (ESP8266)',
+          'The Wi-Fi microcontroller that receives commands and switches the two outputs.',
+          [0, 191, -45],
+          ['It is built around the ESP8266 chip with built-in Wi-Fi, so no extra network module is needed.',
+           'Its pins work at 3.3 V logic. Pins D1 and D2 drive the two relay inputs.',
+           'It is powered through its USB port from the small charger inside the box.']],
+        ['Control jumper wires',
+          'Carry power and the two switching signals from the D1 mini to the relay board.',
+          [-4, 137, -34],
+          ['Four Dupont jumpers: supply, ground, IN1 and IN2.',
+           'They only carry low-voltage signals and should stay away from the mains wires.']],
+        ['2-channel relay module',
+          'Two electrically operated switches, one for each socket outlet.',
+          [0, 109, -30],
+          ['Each relay switches one output independently, which is what makes the socket dual channel.',
+           'Optocouplers separate the control signal from the relay driver.',
+           'The screw terminals connect the mains wires: COM is the common input and NO or NC goes to the outlet.']],
+        ['Common (COM) wires',
+          'Feed mains power to the common contact of both relays.',
+          [80, 73, 2],
+          ['A jumper links the two COM terminals, so one incoming wire supplies both channels.',
+           'These wires carry mains voltage, so they need insulated, firmly tightened connections.']],
+        ['USB cable',
+          'Brings 5 V from the charger to the D1 mini.',
+          [0, 93, -221],
+          ['A short cable inside the enclosure, used for power only during normal operation.']],
+        ['5 V charger',
+          'Turns mains voltage into low-voltage DC for the electronics.',
+          [0, 14, -185],
+          ['A USB phone charger used as an isolated power supply.',
+           'It is plugged into the internal plug, so the whole device needs only one cable to the wall.']],
+        ['Internal plug adapter',
+          'Shares the incoming mains power inside the box.',
+          [-100, 24, -26],
+          ['The charger plugs into it, and the wires for the relays are taken from it.']],
+        ['Socket base and busbars',
+          'Holds the brass contacts that the appliance plugs touch.',
+          [0, 25, 296],
+          ['Brass busbars carry the current to both outlets.',
+           'The indicator LED and its resistor sit here and show that power is present.']]
+      ];
+      const PANDANG_SS = { orbit: '80deg 72deg 130%', target: '0m 115m 40m', zoom: '80deg 70deg 50%' };
+
+      // Tiap proyek yang punya model 'pecah' didaftarkan di sini (kunci = alamat file GLB pada data-model)
+      const CFG = {
+        'Models/robot.glb': { PART: PART_BLDC, PANDANG: PANDANG_BLDC },
+        'Models/line-follower.glb': { PART: PART_LF, PANDANG: PANDANG_LF },
+        'Models/smart-socket.glb': { PART: PART_SS, PANDANG: PANDANG_SS }
+      };
+      const m = pos => pos.map(x => x + 'm').join(' ');
+
+      function siapkanPecah(v) {
+        if (v.daftar) return;
+        const { PART, PANDANG } = CFG[data[aktif].model];
+        const daftar = v.daftar = document.createElement('div');
+        daftar.className = 'parts';
+        const tombol = [], titik = [];
+        let terpilih = -1;
+        function tandai(n) {
+          terpilih = n;
+          tombol.forEach((t, k) => t.classList.toggle('pilih', k === n));
+          titik.forEach((t, k) => t.classList.toggle('pilih', k === n));
+        }
+        function sorot(n) {
+          tandai(n === terpilih ? -1 : n);
+          v.cameraTarget = terpilih < 0 ? PANDANG.target : m(PART[terpilih][2]);
+          v.cameraOrbit = terpilih < 0 ? PANDANG.orbit : (PANDANG.zoom || '35deg 70deg 65%');
+          if (terpilih >= 0) daftar.scrollTo({ top: tombol[terpilih].offsetTop - 8, behavior: 'smooth' });
+        }
+        v.hapusTanda = () => tandai(-1);
+        PART.forEach(([nama, teks, pos, rinci], n) => {
+          const t = document.createElement('button');
+          t.type = 'button';
+          t.innerHTML = '<b></b><span></span><span class="rinci"></span>';
+          t.querySelector('b').textContent = (n + 1) + '. ' + nama;
+          t.querySelector('span').textContent = teks;
+          (rinci || []).forEach(p => {
+            const s = document.createElement('span');
+            s.className = 'poin'; s.textContent = p;
+            t.querySelector('.rinci').appendChild(s);
+          });
+          t.addEventListener('click', () => sorot(n));
+          daftar.appendChild(t); tombol.push(t);
+          const h = document.createElement('button');
+          h.type = 'button'; h.className = 'titik'; h.slot = 'hotspot-' + n; h.textContent = n + 1; h.title = nama;
+          h.dataset.position = m(pos);
+          h.addEventListener('click', () => sorot(n));
+          v.appendChild(h); titik.push(h);
+        });
+        $('pParts').appendChild(daftar);
+      }
+
+      // Menggerakkan animasi 'pecah' maju (terpecah) atau mundur (menyatu)
+      function gerakkan(v, tujuan) {
+        cancelAnimationFrame(v.bingkai);
+        const dari = v.maju || 0, mulai = performance.now(), lama = 2000 * Math.abs(tujuan - dari);
+        (function langkah(kini) {
+          const t = lama ? Math.min(1, Math.max(0, (kini - mulai) / lama)) : 1;
+          v.maju = dari + (tujuan - dari) * t;
+          v.currentTime = Math.min(v.duration - .001, v.maju * v.duration);
+          if (t < 1) v.bingkai = requestAnimationFrame(langkah);
+          else if (tujuan === 1) body.classList.add('selesai');
+        })(mulai);
+      }
+
+      function aturPecah(ya) {
+        const v = item[aktif].querySelector('model-viewer');
+        body.classList.remove('selesai');
+        if (!v) { body.classList.remove('pecah'); return; }
+        const jalankan = () => {
+          const cfg = CFG[data[aktif].model];
+          if (!cfg || !v.availableAnimations.includes('pecah')) return;
+          if (!v.siapAnimasi) { v.animationName = 'pecah'; v.play(); v.pause(); v.currentTime = 0; v.siapAnimasi = true; }
+          if (ya) {
+            siapkanPecah(v);
+            v.daftar.classList.add('on');
+            body.classList.add('pecah');
+            v.removeAttribute('auto-rotate');
+            v.maxCameraOrbit = 'auto auto 500%';
+            v.cameraTarget = cfg.PANDANG.target;
+            v.cameraOrbit = cfg.PANDANG.orbit;
+            gerakkan(v, 1);
+          } else {
+            body.classList.remove('pecah');
+            v.daftar?.classList.remove('on');
+            v.hapusTanda?.();
+            v.cameraTarget = 'auto auto auto';
+            v.cameraOrbit = '35deg 62deg 105%';
+            gerakkan(v, 0);
+          }
+        };
+        if (v.loaded) jalankan();
+        else if (ya) v.addEventListener('load', () => { if (body.classList.contains('fokus')) jalankan(); }, { once: true });
+        else body.classList.remove('pecah');
+      }
+
+      // Model maju dulu ke tengah layar, baru terpecah
+      let tunda = 0;
+      function aturFokus(ya) {
+        clearTimeout(tunda);
+        body.classList.toggle('fokus', ya);
+        // Di rak model diam menghadap depan; berputar hanya saat dibuka
+        const v = item[aktif].querySelector('model-viewer');
+        if (v) {
+          v.setAttribute('auto-rotate', ''); // model berputar juga saat di rak
+          if (!ya) { v.resetTurntableRotation?.(); v.cameraOrbit = '35deg 62deg 105%'; v.fieldOfView = 'auto'; }
+        }
+        if (ya) { sorotRak(-1); tunda = setTimeout(() => aturPecah(true), 1300); }
+        else aturPecah(false);
+      }
+      // Panah di panel kiri: ganti proyek tanpa kembali ke rak
+      function langkahProyek(arah) {
+        if (!body.classList.contains('fokus')) return;
+        aturFokus(false);
+        pilih(aktif + arah);
+        aturFokus(true);
+      }
+      function bukaDetail() {
+        if (body.classList.contains('fokus') || body.classList.contains('lanjut')) return;
+        aturFokus(true);
+        history.pushState({ detail: true }, '');
+      }
+      // Panel "More detail": robot pindah ke kiri (tetap utuh), penjelasan di kanan. Tiap <section> di .more = satu blank dengan tab sendiri.
+      let blank = [], blankAktif = 0;
+      function tampilBlank(n) {
+        if (!blank.length) return;
+        blankAktif = Math.max(0, Math.min(blank.length - 1, n));
+        [...$('blankTab').children].forEach((t, i) => { t.classList.toggle('on', i === blankAktif); t.setAttribute('aria-pressed', String(i === blankAktif)); });
+        $('isiMore').innerHTML = blank[blankAktif].html;
+        $('isiMore').scrollTop = 0;
+        $('blankSebelum').disabled = blankAktif === 0;
+        $('blankBerikut').disabled = blankAktif === blank.length - 1;
+      }
+      function aturLanjut(ya) {
+        body.classList.toggle('lanjut', ya);
+        if (!ya) return;
+        const tmp = document.createElement('div');
+        tmp.innerHTML = data[aktif].more;
+        blank = [...tmp.querySelectorAll('section')].map(s => ({ judul: (s.querySelector('h3') || {}).textContent || '', tab: s.dataset.tab || '', html: s.innerHTML }));
+        if (!blank.length) blank = [{ judul: '', html: tmp.innerHTML }];
+        $('blankTab').innerHTML = '';
+        blank.forEach((b, i) => {
+          const t = document.createElement('button');
+          t.type = 'button'; t.className = 'btab';
+          t.innerHTML = '<i></i><span></span>';
+          t.querySelector('i').textContent = i + 1;
+          t.querySelector('span').textContent = b.tab || b.judul || ('Part ' + (i + 1));
+          t.addEventListener('click', () => tampilBlank(i));
+          $('blankTab').appendChild(t);
+        });
+        $('blankNav').hidden = blank.length < 2;
+        tampilBlank(0);
+      }
+      // Dari mode Detail (robot terpecah) robot menyatu lagi, pindah ke kiri, dan penjelasan muncul di kanan
+      function bukaLanjut() {
+        if (!body.classList.contains('fokus') || !data[aktif].more) return;
+        aturFokus(false);
+        aturLanjut(true);
+        history.pushState({ lanjut: true }, '');
+      }
+      // Kembali bertahap: dari detail/More detail ke daftar proyek dulu, baru ke halaman utama
+      function tutupDetail() {
+        if (history.state && (history.state.detail || history.state.lanjut)) history.back(); // ditangani oleh popstate
+        else { aturFokus(false); aturLanjut(false); }
+      }
+
+      $('pBack').addEventListener('click', tutupDetail);
+      $('pPrev').addEventListener('click', () => langkahProyek(-1));
+      $('pNext').addEventListener('click', () => langkahProyek(1));
+      $('lebih').addEventListener('click', bukaLanjut);
+      $('blankSebelum').addEventListener('click', () => tampilBlank(blankAktif - 1));
+      $('blankBerikut').addEventListener('click', () => tampilBlank(blankAktif + 1));
+      $('tutupMore').addEventListener('click', tutupDetail);
+      document.querySelector('.kembali').addEventListener('click', e => {
+        if (!body.classList.contains('fokus') && !body.classList.contains('lanjut')) return;
+        e.preventDefault();
+        tutupDetail();
+      });
+      addEventListener('popstate', e => {
+        const ya = !!(e.state && e.state.detail);
+        if (ya !== body.classList.contains('fokus')) aturFokus(ya);
+        const lj = !!(e.state && e.state.lanjut);
+        if (lj !== body.classList.contains('lanjut')) aturLanjut(lj);
+      });
+      addEventListener('keydown', e => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const fokus = body.classList.contains('fokus'), lanjut = body.classList.contains('lanjut');
+        if (e.key === 'Escape' && (fokus || lanjut)) tutupDetail();
+        else if (lanjut) { if (e.key === 'ArrowRight') tampilBlank(blankAktif + 1); else if (e.key === 'ArrowLeft') tampilBlank(blankAktif - 1); return; }
+        else if (e.key.toLowerCase() === 'd') fokus ? tutupDetail() : bukaDetail();
+        else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          const arah = e.key === 'ArrowRight' ? 1 : -1;
+          if (fokus) langkahProyek(arah);
+          else { const n = disorot < 0 ? aktif : (disorot + arah + total) % total; tombolRak[n].focus(); pilih(n); }
+        }
+      });
+
+      if (history.state && (history.state.detail || history.state.lanjut)) history.replaceState(null, ''); // muat ulang saat di detail
+      addEventListener('resize', susunRak);
+      data.forEach((d, i) => pasangModel(i)); // semua model tampil di rak
+      susunRak();
+      pilih(0);
+      pasangFoto();
+      requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('siap')));
+    })();
+  </script>
+</body>
+</html>
