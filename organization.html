@@ -929,7 +929,8 @@
         // Isi buku: halaman judul, satu halaman per butir, lalu halaman penutup. Setiap lembar punya depan (kanan) dan belakang (kiri).
         const sebagian = (cls, ...anak) => { const e = buat('div', 'isi ' + cls); e.append(...anak); return e; };
         const faces = [() => sebagian('', buat('p', 'masa', d.tahun), buat('h2', '', d.nama), buat('p', 'jabatan', d.peran), buat('p', 'orn', '\u25C6'))];
-        const adaSertif = b => b.isi.some(n => n.matches && (n.matches('.sertif') || n.querySelector('.sertif')));
+        const SERTIF = '.sertif:not([href^="http"])'; // hanya berkas lokal (PDF atau surat), bukan tautan Instagram
+        const adaSertif = b => b.isi.some(n => n.matches && (n.matches(SERTIF) || n.querySelector(SERTIF)));
         // Sertifikat selalu di halaman paling belakang buku
         if (d.bagian.length) [...d.bagian.filter(b => !adaSertif(b)), ...d.bagian.filter(adaSertif)].forEach(b => faces.push(() => { const e = sebagian('isi-teks'); if (b.judul) e.append(buat('h4', '', b.judul)); b.isi.forEach(n => e.append(n.classList && n.classList.contains('poster-set') ? buatPoster(n) : n.cloneNode(true))); if (b.isi.filter(n => /^(IMG|VIDEO)$/.test(n.tagName)).length > 2) e.classList.add('isi-galeri'); else if (b.isi.filter(n => /^(IMG|VIDEO)$/.test(n.tagName)).length > 1) e.classList.add('isi-foto'); return e; }));
         else d.butir.forEach((t, i) => faces.push(() => sebagian('tengah', buat('p', 'masa', 'No. ' + String(i + 1).padStart(2, '0')), buat('p', 'kutip', t))));
