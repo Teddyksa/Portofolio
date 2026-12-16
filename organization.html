@@ -175,9 +175,10 @@
     /* Lembar buku yang bisa dibalik satu per satu */
     .buku { touch-action:none; cursor:grab; }
     .halaman { overflow:hidden; }
+    .isi.isi-teks:not(:has(img, video, .poster-baris)) { height:91%; } /* sisakan ruang untuk nomor halaman */
     .muka.depan.halaman { background:linear-gradient(90deg,#e2d2ad,#f8efd9 12%,#f6ecd3); }
     .muka.kiri { transform:rotateY(180deg) translateZ(1px); border-radius:8px 0 0 8px; background:linear-gradient(270deg,#e2d2ad,#f8efd9 12%,#f6ecd3); box-shadow:-6px 8px 0 -2px var(--w); }
-    .isi { height:100%; display:flex; flex-direction:column; justify-content:center; justify-content:safe center; color:#2a1d10; font-size:calc(var(--D) * .037); line-height:1.5; text-shadow:none; }
+    .isi { height:100%; display:flex; flex-direction:column; justify-content:center; justify-content:safe center; color:#2a1d10; font-size:calc(var(--D) * .037 * var(--sk, 1)); line-height:1.5; text-shadow:none; }
     .isi.tengah { align-items:center; text-align:center; }
     .isi h2 { font:400 calc(var(--D) * .08)/1.15 'Newsreader',serif; margin:.4em 0; }
     .isi h3 { font:italic 400 calc(var(--D) * .09) 'Newsreader',serif; }
@@ -200,8 +201,15 @@
     .isi.isi-galeri > h4, .isi.isi-galeri > p { grid-column:1 / -1; }
     .isi.isi-galeri img { height:auto; max-height:none; aspect-ratio:4 / 3; margin:0; }
     .isi.isi-galeri video { grid-column:1 / -1; height:auto; max-height:none; aspect-ratio:16 / 9; margin:0; }
+    .isi:has(.daftar-isi) { justify-content:flex-start; }
+    .daftar-isi { list-style:none; padding:0; margin:0; }
+    .daftar-isi li { display:flex; align-items:baseline; gap:.4em; margin:.32em 0; font-size:.9em; line-height:1.3; }
+    .daftar-isi li.sub { margin:.12em 0 .12em 1.3em; font-size:.82em; opacity:.8; }
+    .daftar-isi .titik { flex:1; min-width:1em; border-bottom:1px dotted #b89a64; transform:translateY(-.25em); }
+    .daftar-isi .n { font-weight:600; color:#8a5a1d; font-variant-numeric:tabular-nums; }
     .isi img { cursor:zoom-in; }
     .isi .sertif img, .isi .pk img { cursor:pointer; }
+    .isi h4.judul-foto { font:600 calc(var(--D) * .036)/1.3 'Inter Tight',sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#8a5a1d; margin:0 0 .8em; padding-bottom:.5em; text-align:center; }
     .isi .foto { font-style:italic; font-size:.9em; opacity:.75; margin:.1em 0 .4em; }
     /* Kartu poster (4 kartu berjejer, ketuk untuk melihat semua) */
     .poster-baris { display:flex; justify-content:center; padding:.7em 0 .5em; cursor:pointer; outline:none; }
@@ -571,7 +579,6 @@
       <section>
         <h4>Moments: Isra Mikraj</h4>
         <img src="images/Isra.jpeg" alt="Isra Mikraj commemoration and committee inauguration">
-        <p class="foto">Isra Mikraj commemoration and the inauguration of the new committee.</p>
       </section>
       <section>
         <h4>Weekly Silaturahmi</h4>
@@ -601,7 +608,6 @@
       <section>
         <h4>Moments: Inauguration &amp; Handover</h4>
         <img src="images/Sertijab.jpeg" alt="Inauguration and handover ceremony">
-        <p class="foto">The inauguration and handover ceremony.</p>
       </section>
       <section>
         <h4>What I Learned</h4>
@@ -985,12 +991,21 @@
         dalam.append(logo, buat('h3', '', d.singkat), buat('p', 'masa', d.tahun));
         // Isi buku: halaman judul, satu halaman per butir, lalu halaman penutup. Setiap lembar punya depan (kanan) dan belakang (kiri).
         const sebagian = (cls, ...anak) => { const e = buat('div', 'isi ' + cls); e.append(...anak); return e; };
-        const faces = [() => sebagian('', buat('p', 'masa', d.tahun), buat('h2', '', d.nama), buat('p', 'jabatan', d.peran), buat('p', 'orn', '\u25C6'))];
+        const faces = [() => sebagian('', buat('p', 'masa', d.tahun), buat('h2', '', d.nama), buat('p', 'jabatan', d.peran))]; // halaman judul tanpa titik hiasan. Sisa baris ini komentar: '\u25C6'))];
         const SERTIF = '.sertif:not([href^="http"])'; // hanya berkas lokal (PDF atau surat), bukan tautan Instagram
         const adaSertif = b => b.isi.some(n => n.matches && (n.matches(SERTIF) || n.querySelector(SERTIF)));
         // Sertifikat selalu di halaman paling belakang buku
         if (d.bagian.length) [...d.bagian.filter(b => !adaSertif(b)), ...d.bagian.filter(adaSertif)].forEach(b => faces.push(() => { const e = sebagian('isi-teks'); if (b.judul) e.append(buat('h4', '', b.judul)); b.isi.forEach(n => e.append(n.classList && n.classList.contains('poster-set') ? buatPoster(n) : n.cloneNode(true))); if (b.isi.filter(n => /^(IMG|VIDEO)$/.test(n.tagName)).length > 2) e.classList.add('isi-galeri'); else if (b.isi.filter(n => /^(IMG|VIDEO)$/.test(n.tagName)).length > 1) e.classList.add('isi-foto'); return e; }));
         else d.butir.forEach((t, i) => faces.push(() => sebagian('tengah', buat('p', 'masa', 'No. ' + String(i + 1).padStart(2, '0')), buat('p', 'kutip', t))));
+        // Halaman 2-3: daftar isi (judul tiap halaman beserta nomornya), tidak untuk diketuk
+        const urut = d.bagian.length ? [...d.bagian.filter(b => !adaSertif(b)), ...d.bagian.filter(adaSertif)].map(b => b.judul) : d.butir.map((t, i) => 'No. ' + String(i + 1).padStart(2, '0'));
+        const bagi = Math.ceil(urut.length / 2);
+        const daftar = (dari, ke, kepala) => () => {
+          const ol = buat('ol', 'daftar-isi');
+          urut.slice(dari, ke).forEach((t, i) => { const li = buat('li', /^(Moments|Other Moments)/.test(t || '') ? 'sub' : ''); li.append(buat('span', 't', t || 'Page'), buat('i', 'titik'), buat('b', 'n', String(4 + dari + i))); ol.appendChild(li); });
+          return sebagian('isi-teks', buat('h4', '', kepala), ol);
+        };
+        faces.splice(1, 0, daftar(0, urut.length, 'Daftar isi'), () => sebagian('tengah')); // semua daftar dipadatkan di halaman 2, halaman 3 dibiarkan kosong
         if (faces.length % 2) faces.push(() => sebagian('tengah')); // halaman penutup dibiarkan kosong (tanpa logo dan tulisan)
         const S = faces.length / 2, T = S + 1; // T = jumlah lembar termasuk sampul
         let nomorHal = 0;
@@ -1056,6 +1071,16 @@
         const tutup = buat('button', 'tutup', '\u2715 Close'); tutup.type = 'button';
         layar.append(buku, tutup, navBaca); layar.setAttribute('role', 'dialog'); layar.setAttribute('aria-label', d.nama);
         document.body.appendChild(layar);
+        // Teks yang kepanjangan: kecilkan sedikit hurufnya sampai muat di atas nomor halaman (tidak dipaksa mentok ke bawah)
+        // Keterangan foto yang hanya mengulang judul halaman dibuang (tidak dobel informasi)
+        layar.querySelectorAll('.isi .foto').forEach(p => { if (/^(Moments (with|from)\b|Other moments from\b|A moment from\b|International Women)/i.test(p.textContent.trim())) p.remove(); });
+        layar.querySelectorAll('.isi h4').forEach(h => { if (/^(Moments|Other Moments)/.test(h.textContent)) h.classList.add('judul-foto'); }); // judul halaman foto: kecil dan sederhana
+        layar.querySelectorAll('.isi.isi-teks').forEach(el => {
+          let sk = 1;
+          el.style.setProperty('--sk', sk);
+          while (el.scrollHeight > el.clientHeight + 1 && sk > .7) { sk = Math.round((sk - .03) * 100) / 100; el.style.setProperty('--sk', sk); }
+          if (el.scrollHeight > el.clientHeight + 1) el.style.setProperty('--sk', 1); // tetap meluber (karena foto): jangan kecilkan huruf percuma
+        });
         const awal = `translateY(${72 + 46 + H / 2 - innerHeight / 2}px) scale(${H / h})`;
         buku.style.transform = awal;
         void buku.offsetWidth;
