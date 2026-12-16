@@ -200,6 +200,8 @@
     .isi.isi-galeri > h4, .isi.isi-galeri > p { grid-column:1 / -1; }
     .isi.isi-galeri img { height:auto; max-height:none; aspect-ratio:4 / 3; margin:0; }
     .isi.isi-galeri video { grid-column:1 / -1; height:auto; max-height:none; aspect-ratio:16 / 9; margin:0; }
+    .isi img { cursor:zoom-in; }
+    .isi .sertif img, .isi .pk img { cursor:pointer; }
     .isi .foto { font-style:italic; font-size:.9em; opacity:.75; margin:.1em 0 .4em; }
     /* Kartu poster (4 kartu berjejer, ketuk untuk melihat semua) */
     .poster-baris { display:flex; justify-content:center; padding:.7em 0 .5em; cursor:pointer; outline:none; }
@@ -209,6 +211,14 @@
     .poster-baris .pk:nth-child(3) { transform:rotate(-2deg) translateY(-2px); }
     .poster-baris .pk:nth-child(4) { transform:rotate(5deg); }
     .poster-baris:hover .pk, .poster-baris:focus-visible .pk { transform:translateY(-6px) rotate(0deg); }
+    /* Tiga kartu foto yang berhimpitan seperti photocard: lebih besar dan saling menumpuk */
+    .poster-baris.tiga .pk { width:33%; margin:0 -3.5%; }
+    .poster-baris.tiga .pk:nth-child(1) { transform:rotate(-7deg) translateY(3px); z-index:1; }
+    .poster-baris.tiga .pk:nth-child(2) { transform:rotate(1deg) translateY(-5px); z-index:3; }
+    .poster-baris.tiga .pk:nth-child(3) { transform:rotate(7deg) translateY(3px); z-index:2; }
+    .poster-baris.tiga:hover .pk:nth-child(1), .poster-baris.tiga:focus-visible .pk:nth-child(1) { transform:translate(-4px, -4px) rotate(-9deg); }
+    .poster-baris.tiga:hover .pk:nth-child(2), .poster-baris.tiga:focus-visible .pk:nth-child(2) { transform:translateY(-10px) rotate(0deg); }
+    .poster-baris.tiga:hover .pk:nth-child(3), .poster-baris.tiga:focus-visible .pk:nth-child(3) { transform:translate(4px, -4px) rotate(9deg); }
     .isi .pk img { display:block; width:100%; height:100%; max-height:none; margin:0; border-radius:0; box-shadow:none; object-fit:cover; }
     /* Sertifikat (halaman pertama PDF digambar menjadi foto) */
     .isi .sertif { display:block; margin:.6em 0; color:#8a5a1d; font-weight:700; text-align:center; cursor:pointer; }
@@ -228,7 +238,22 @@
     .gp-besar img { max-width:92vw; max-height:84vh; object-fit:contain; box-shadow:0 20px 50px rgba(0,0,0,.6); }
     .gp-nav { position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%; border:1.5px solid #e3b45c; background:rgba(20,10,4,.75); color:#f6e9d0; font-size:1.5rem; line-height:1; }
     .gp-sblm { left:1rem; } .gp-sdh { right:1rem; }
-    .gp-kembali { position:absolute; top:1rem; left:1rem; }
+    .gp-judul { margin-right:auto; }
+    .gp-atas .gp-kembali { margin-right:.6rem; }
+    /* Penampil foto: satu foto penuh di tengah, tetangganya mengintip */
+    .gp-car { --w:min(64vw, 62vh); position:relative; flex:1; overflow:hidden; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+    .galeri-poster.mode-grid .gp-car { display:none; }
+    .galeri-poster:not(.mode-grid) .gp-grid { display:none; }
+    .gp-slide { position:absolute; left:50%; top:50%; width:var(--w); height:min(74vh, calc(var(--w) * 1.35)); margin:calc(min(74vh, var(--w) * 1.35) / -2) 0 0 calc(var(--w) / -2);
+      transform:translateX(calc(var(--o, 0) * var(--w) * .42)) scale(.85); z-index:1; opacity:0; pointer-events:none; filter:brightness(.45);
+      transition:transform .5s cubic-bezier(.3,.7,.2,1), opacity .4s, filter .4s; }
+    .gp-slide img { width:100%; height:100%; object-fit:contain; display:block; background:#1a110a; border-radius:4px; box-shadow:0 20px 50px rgba(0,0,0,.6); }
+    .gp-slide.sisi { opacity:1; pointer-events:auto; cursor:pointer; z-index:2; }
+    .gp-slide.tengah { transform:translateX(0) scale(1); opacity:1; filter:none; z-index:3; pointer-events:auto; }
+    .gp-slide.jauh { transform:translateX(calc(var(--o, 0) * var(--w) * .1)) scale(.7); }
+    .gp-hitung { position:absolute; bottom:1.1rem; left:0; right:0; text-align:center; font-size:.8rem; letter-spacing:.1em; opacity:.8; pointer-events:none; }
+    .gp-car .gp-nav { z-index:5; }
+    @media (prefers-reduced-motion:reduce) { .gp-slide { transition:none; } }
   </style>
 </head>
 <body>
@@ -509,6 +534,19 @@
         </ul>
       </section>
       <section>
+        <h4>Moments: Committee Upgrading</h4>
+        <div class="poster-set" data-judul="Committee Upgrading" data-kartu="3" data-satuan="photos">
+          <a href="images/CU.jpeg"></a>
+          <a href="images/CU1.jpeg"></a>
+          <a href="images/CU2.jpeg"></a>
+          <a href="images/CU3.jpeg"></a>
+          <a href="images/CU4.jpeg"></a>
+          <a href="images/CU5.jpeg"></a>
+          <a href="images/CU6.jpeg"></a>
+          <a href="images/CU7.jpeg"></a>
+        </div>
+      </section>
+      <section>
         <h4>Visit to PYI Wirobrajan Orphanage</h4>
         <p class="masa">Community outreach · Yogyakarta</p>
         <p>We made a social visit to the PYI Wirobrajan Orphanage to meet the children and spend meaningful time together. It began with a warm icebreaking session so the children felt comfortable and welcome.</p>
@@ -531,6 +569,11 @@
         <p>The event marked a formal change of roles, and it also brought members together around shared values and a renewed commitment to stay active despite busy university schedules.</p>
       </section>
       <section>
+        <h4>Moments: Isra Mikraj</h4>
+        <img src="images/Isra.jpeg" alt="Isra Mikraj commemoration and committee inauguration">
+        <p class="foto">Isra Mikraj commemoration and the inauguration of the new committee.</p>
+      </section>
+      <section>
         <h4>Weekly Silaturahmi</h4>
         <p class="masa">Weekly gathering · Cross-campus connection</p>
         <p>Members studied at different universities across Yogyakarta, so staying connected needed a regular place to meet. We kept a weekly silaturahmi gathering open to every member.</p>
@@ -541,10 +584,24 @@
         </ul>
       </section>
       <section>
+        <h4>Moments: Weekly Silaturahmi</h4>
+        <div class="poster-set" data-judul="Weekly Silaturahmi" data-kartu="3" data-satuan="photos">
+          <a href="images/weekly.jpeg"></a>
+          <a href="images/weekly1.jpeg"></a>
+          <a href="images/weekly2.jpeg"></a>
+          <a href="images/weekly3.jpeg"></a>
+        </div>
+      </section>
+      <section>
         <h4>Inauguration &amp; Handover (Sertijab)</h4>
         <p class="masa">Leadership transition · Organizational continuity</p>
         <p>Near the end of the term, I helped prepare the inauguration and handover ceremony (sertijab) for the incoming committee. The aim was a transfer of responsibilities that was smooth, clear, and on schedule.</p>
         <p>A structured handover let the momentum, lessons, and sense of belonging built during the term pass cleanly to the next generation of leaders.</p>
+      </section>
+      <section>
+        <h4>Moments: Inauguration &amp; Handover</h4>
+        <img src="images/Sertijab.jpeg" alt="Inauguration and handover ceremony">
+        <p class="foto">The inauguration and handover ceremony.</p>
       </section>
       <section>
         <h4>What I Learned</h4>
@@ -971,7 +1028,7 @@
         terapkan();
 
         let ts = null;
-        buku.addEventListener('pointerdown', e => { if (!terbalik || e.target.closest('video, .poster-baris, .sertif')) return; ts = { x: e.clientX, gerak: false, arah: 0, k: -1, p: 0 }; buku.setPointerCapture(e.pointerId); });
+        buku.addEventListener('pointerdown', e => { if (!terbalik || e.target.closest('video, .poster-baris, .sertif')) return; ts = { x: e.clientX, gerak: false, arah: 0, k: -1, p: 0, foto: fotoBuku(e.target) }; buku.setPointerCapture(e.pointerId); });
         buku.addEventListener('pointermove', e => {
           if (!ts) return;
           const dx = e.clientX - ts.x;
@@ -988,7 +1045,7 @@
         const selesaiSeret = (e, batal) => {
           if (!ts) return;
           const s = ts; ts = null;
-          if (!s.gerak) { if (!batal) { const r = buku.getBoundingClientRect(); balik(e.clientX < r.left ? -1 : 1); } return; }
+          if (!s.gerak) { if (!batal) { if (s.foto) bukaFoto(s.foto); else { const r = buku.getBoundingClientRect(); balik(e.clientX < r.left ? -1 : 1); } } return; }
           if (s.k < 0) return;
           lembar[s.k].style.transition = ''; void lembar[s.k].offsetWidth;
           if (!batal && s.p > .3) terbalik += s.arah;
@@ -1011,44 +1068,69 @@
         tutup.focus({ preventScroll: true });
         dibaca = { layar, buku, awal, balik, tutupLembar: () => { terbalik = 0; terapkan(); } };
       }
+      // Foto di halaman buku: diketuk membuka penampil layar penuh (semua foto di halaman itu, mulai dari yang diketuk)
+      const fotoBuku = el => { const im = el && el.closest ? el.closest('.isi img') : null; return im && !im.closest('.poster-baris, .sertif') ? im : null; };
+      function bukaFoto(im) {
+        const hal = im.closest('.isi'), semua = [...hal.querySelectorAll('img')].filter(x => !x.closest('.poster-baris, .sertif'));
+        const h = hal.querySelector('h4');
+        bukaGaleri(semua.map(x => x.getAttribute('src')), h ? h.textContent : 'Photos', 'photos', Math.max(0, semua.indexOf(im)));
+      }
       // Kartu poster di halaman buku: 4 kartu pertama berjejer, diketuk untuk membuka semua poster
       function buatPoster(n) {
         const daftar = [...n.querySelectorAll('a')].map(a => a.getAttribute('href'));
         const baris = buat('div', 'poster-baris');
-        baris.tabIndex = 0; baris.setAttribute('role', 'button'); baris.setAttribute('aria-label', 'Open all ' + daftar.length + ' posters');
-        daftar.slice(0, 4).forEach(src => { const k = buat('div', 'pk'); const im = document.createElement('img'); im.src = src; im.alt = ''; im.draggable = false; k.appendChild(im); baris.appendChild(k); });
-        const buka = () => bukaGaleri(daftar, n.dataset.judul || 'Posters');
+        const satuan = n.dataset.satuan || 'posters', jumlah = Math.max(1, +n.dataset.kartu || 4); // data-kartu="3": tiga kartu berhimpitan; data-satuan="photos" untuk foto
+        if (jumlah === 3) baris.classList.add('tiga');
+        baris.tabIndex = 0; baris.setAttribute('role', 'button'); baris.setAttribute('aria-label', 'Open all ' + daftar.length + ' ' + satuan);
+        daftar.slice(0, jumlah).forEach(src => { const k = buat('div', 'pk'); const im = document.createElement('img'); im.src = src; im.alt = ''; im.draggable = false; k.appendChild(im); baris.appendChild(k); });
+        const buka = () => bukaGaleri(daftar, n.dataset.judul || 'Posters', satuan);
         baris.addEventListener('click', buka);
         baris.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); buka(); } });
         const bungkus = buat('div', '');
-        bungkus.append(baris, buat('p', 'foto', 'Tap the cards to see all ' + daftar.length + ' posters.'));
+        bungkus.append(baris, buat('p', 'foto', 'Tap the cards to see all ' + daftar.length + ' ' + satuan + '.'));
         return bungkus;
       }
-      function bukaGaleri(daftar, judul) {
+      function bukaGaleri(daftar, judul, satuan = 'posters', mulai = 0) {
         const lay = buat('div', 'galeri-poster'); lay.setAttribute('role', 'dialog'); lay.setAttribute('aria-label', judul);
         const tutup = buat('button', 'gp-tutup', 'Close'); tutup.type = 'button';
         lay.append(Object.assign(buat('div', 'gp-atas'), {}));
         lay.firstChild.append(buat('span', 'gp-judul', judul + ' \u00b7 ' + daftar.length), tutup);
         const grid = buat('div', 'gp-grid');
-        const besar = buat('div', 'gp-besar'), gb = document.createElement('img');
-        const sb = buat('button', 'gp-nav gp-sblm', '\u2039'), sd = buat('button', 'gp-nav gp-sdh', '\u203A'), kembali = buat('button', 'gp-kembali', 'All posters');
+        const besar = buat('div', 'gp-car'), hitung = buat('div', 'gp-hitung'); // carousel: satu foto penuh di tengah, tetangganya mengintip
+        const sb = buat('button', 'gp-nav gp-sblm', '\u2039'), sd = buat('button', 'gp-nav gp-sdh', '\u203A'), kembali = buat('button', 'gp-kembali', 'All ' + satuan);
         sb.type = sd.type = kembali.type = 'button';
-        besar.append(gb, sb, sd, kembali);
+        sb.setAttribute('aria-label', 'Previous'); sd.setAttribute('aria-label', 'Next');
+        const jml = daftar.length;
+        const slide = daftar.map(src => { const s = buat('div', 'gp-slide'); const im = document.createElement('img'); im.src = src; im.alt = ''; im.draggable = false; s.appendChild(im); besar.appendChild(s); return s; });
+        besar.append(sb, sd, hitung);
         let kini = 0;
-        const lihat = i => { kini = (i + daftar.length) % daftar.length; gb.src = daftar[kini]; lay.classList.add('besar-aktif'); };
-        const kegrid = () => lay.classList.remove('besar-aktif');
+        const lihat = i => {
+          kini = (i + jml) % jml;
+          slide.forEach((s, j) => {
+            let o = j - kini; if (o > jml / 2) o -= jml; if (o < -jml / 2) o += jml; // putaran tak berujung
+            s.style.setProperty('--o', o); s.classList.toggle('tengah', o === 0); s.classList.toggle('sisi', Math.abs(o) === 1); s.classList.toggle('jauh', Math.abs(o) > 1);
+          });
+          hitung.textContent = (kini + 1) + ' / ' + jml;
+          lay.classList.remove('mode-grid'); kembali.textContent = 'All ' + satuan;
+        };
+        slide.forEach((s, j) => s.addEventListener('click', () => { if (j !== kini) lihat(j); }));
+        let sx = null; // geser dengan jari/mouse
+        besar.addEventListener('pointerdown', e => { if (!e.target.closest('button')) sx = e.clientX; });
+        besar.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) lihat(kini + (dx < 0 ? 1 : -1)); });
+        besar.addEventListener('pointercancel', () => { sx = null; });
         daftar.forEach((src, i) => { const t = document.createElement('img'); t.src = src; t.alt = ''; t.loading = 'lazy'; t.decoding = 'async'; t.addEventListener('click', () => lihat(i)); grid.appendChild(t); });
         function tutupG() { window.removeEventListener('keydown', tombol, true); lay.remove(); }
         function tombol(e) {
-          if (e.key === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); if (lay.classList.contains('besar-aktif')) kegrid(); else tutupG(); }
-          else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.stopImmediatePropagation(); e.preventDefault(); if (lay.classList.contains('besar-aktif')) lihat(kini + (e.key === 'ArrowRight' ? 1 : -1)); }
+          if (e.key === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); tutupG(); }
+          else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.stopImmediatePropagation(); e.preventDefault(); if (!lay.classList.contains('mode-grid')) lihat(kini + (e.key === 'ArrowRight' ? 1 : -1)); }
         }
         sb.addEventListener('click', () => lihat(kini - 1)); sd.addEventListener('click', () => lihat(kini + 1));
-        kembali.addEventListener('click', kegrid); tutup.addEventListener('click', tutupG);
-        besar.addEventListener('click', e => { if (e.target === besar) kegrid(); });
+        kembali.addEventListener('click', () => { if (lay.classList.contains('mode-grid')) lihat(kini); else { lay.classList.add('mode-grid'); kembali.textContent = 'Back to viewer'; } });
+        tutup.addEventListener('click', tutupG);
         lay.addEventListener('wheel', e => e.stopPropagation(), { passive: true });
         window.addEventListener('keydown', tombol, true);
-        lay.append(grid, besar); document.body.appendChild(lay); tutup.focus({ preventScroll: true });
+        lay.firstChild.insertBefore(kembali, tutup);
+        lay.append(besar, grid); lihat(mulai); document.body.appendChild(lay); tutup.focus({ preventScroll: true });
       }
 
       function tutupBuku() {

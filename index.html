@@ -304,6 +304,18 @@
     .tree-links { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; margin-top:1.25rem; }
     @media (max-width:640px){ .hs { font-size:.62rem; padding:5px 9px 5px 26px; } .hs::before { width:19px; } .pin span { font-size:.6rem; padding:5px 8px 5px 25px; } .pin span::before { width:18px; } }
   </style>
+  <!-- DETAIL PENDIDIKAN S1: panel yang terbuka ke bawah -->
+  <style id="detail-edu">
+    /* margin negatif saat tertutup meniadakan jarak antar baris kartu, jadi tidak ada ruang kosong di bawah tombol */
+    .detail-wrap { display:grid; grid-template-rows:0fr; opacity:0; margin-top:-1.5rem; transition:grid-template-rows .55s cubic-bezier(.22,1,.36,1), opacity .4s ease, margin-top .55s cubic-bezier(.22,1,.36,1); }
+    .detail-wrap.buka { grid-template-rows:1fr; opacity:1; margin-top:0; }
+    .detail-isi { overflow:hidden; min-height:0; }
+    .detail-btn .d-tutup { display:none; }
+    .detail-btn[aria-expanded="true"] .d-buka { display:none; }
+    .detail-btn[aria-expanded="true"] .d-tutup { display:inline; }
+    .detail-chevron { transition:transform .4s cubic-bezier(.3,1.4,.5,1); }
+    .detail-btn[aria-expanded="true"] .detail-chevron { transform:rotate(180deg); }
+  </style>
 </head>
 
 <body class="antialiased intro-locked">
@@ -507,7 +519,7 @@
 
     <!-- EDUCATION -->
     <section id="education" class="relative py-24">
-      <div class="max-w-6xl mx-auto px-5">
+      <div class="max-w-[88rem] mx-auto px-5 sm:px-10">
         <div class="reveal">
           <p class="eyebrow"><b>02</b> Education</p>
           <h2 class="font-display font-extrabold text-4xl sm:text-6xl text-white tracking-tight mt-6">Where I <span class="accent">studied</span></h2>
@@ -518,11 +530,52 @@
             <h3 class="font-display font-semibold text-2xl sm:text-3xl text-white mt-2">Bachelor of Engineering (S.T.) — Electrical Engineering</h3>
             <p class="text-gold mt-1">Universitas Muhammadiyah Yogyakarta (UMY) · Yogyakarta</p>
             <p class="mt-4 text-sm text-neutral-400 max-w-xl">Focus: electrical power systems, electrical installations, industrial automation, control systems, and electrical machinery.</p>
+            <button type="button" id="detailS1Btn" class="detail-btn mt-5 inline-flex items-center gap-2 px-5 py-2 rounded-full border border-cream/60 text-cream text-sm font-semibold hover:bg-cream hover:text-black transition" aria-expanded="false" aria-controls="detailS1"><span class="d-buka">Show details</span><span class="d-tutup">Hide details</span><svg class="w-4 h-4 detail-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></button>
           </div>
           <div class="text-center sm:text-right">
             <p class="font-display font-extrabold text-6xl text-white">3.87</p>
             <p class="font-mono text-[11px] tracking-widest text-neutral-500">GPA / 4.00</p>
           </div>
+          <!-- Detail S1: terbuka ke bawah saat tombol ditekan -->
+          <div id="detailS1" class="detail-wrap sm:col-span-2" role="region" aria-label="Details">
+            <div class="detail-isi">
+              <div class="pt-6 mt-1 border-t border-white/10 grid md:grid-cols-2 gap-8">
+                <div>
+                  <p class="font-mono text-[11px] tracking-widest uppercase text-red">Core focus</p>
+                  <div class="flex flex-wrap gap-2 mt-4">
+                    <span class="tag">Electrical Power Systems</span>
+                    <span class="tag">Electrical Installation</span>
+                    <span class="tag">Industrial Automation</span>
+                    <span class="tag">Electrical Control Systems</span>
+                    <span class="tag">Electrical Machinery</span>
+                  </div>
+                </div>
+                <div>
+                  <p class="font-mono text-[11px] tracking-widest uppercase text-red">Applied beyond the classroom</p>
+                  <ul class="mt-4 space-y-3 text-sm text-neutral-400 list-disc pl-5">
+                    <li>4-month internship at PT Telkom Indonesia: equipment inspection, maintenance support, panel wiring, and installation of power measurement devices.</li>
+                    <li>Project work in IoT-based electrical systems, BLDC motor control, mobile robotics, and automated navigation.</li>
+                    <li>Active in 4 organizations alongside my studies.</li>
+                  </ul>
+                  <div class="flex flex-wrap gap-4 mt-5 text-sm font-semibold">
+                    <a href="experience.html" class="text-red hover:underline">See work experience</a>
+                    <a href="projects.html" class="text-red hover:underline">See projects</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <script>
+            (() => {
+              const b = document.getElementById('detailS1Btn'), p = document.getElementById('detailS1');
+              if (!b || !p) return;
+              b.addEventListener('click', () => {
+                const buka = !p.classList.contains('buka');
+                p.classList.toggle('buka', buka);
+                b.setAttribute('aria-expanded', String(buka));
+              });
+            })();
+          </script>
         </div>
         <div class="reveal glass rounded-3xl p-7 sm:p-10 mt-6 grid sm:grid-cols-[1fr_auto] gap-6 items-center">
           <div>
@@ -1322,6 +1375,15 @@
       t(`Month internship`, `Bulan magang`, `ヶ月のインターンシップ`);
       t(`Organizations`, `Organisasi`, `組織`);
     t(`Download CV`, `Unduh CV`, `CVをダウンロード`);
+    t(`Show details`, `Lihat detail`, `詳細を見る`);
+    t(`Hide details`, `Tutup detail`, `詳細を閉じる`);
+    t(`Core focus`, `Fokus utama`, `主な専攻分野`);
+    t(`Applied beyond the classroom`, `Diterapkan di luar kelas`, `授業の外での実践`);
+    t(`4-month internship at PT Telkom Indonesia: equipment inspection, maintenance support, panel wiring, and installation of power measurement devices.`, `Magang 4 bulan di PT Telkom Indonesia: inspeksi peralatan, dukungan pemeliharaan, pengawatan panel, dan pemasangan alat ukur daya.`, `PT Telkom Indonesiaでの4か月のインターンシップ：設備点検、保守サポート、盤配線、電力計測機器の設置。`);
+    t(`Project work in IoT-based electrical systems, BLDC motor control, mobile robotics, and automated navigation.`, `Proyek sistem kelistrikan berbasis IoT, kendali motor BLDC, robot bergerak, dan navigasi otomatis.`, `IoTベースの電気システム、BLDCモータ制御、移動ロボット、自動ナビゲーションのプロジェクト。`);
+    t(`Active in 4 organizations alongside my studies.`, `Aktif di 4 organisasi di samping kuliah.`, `学業と並行し4つの組織で活動。`);
+    t(`See work experience`, `Lihat pengalaman kerja`, `職務経歴を見る`);
+    t(`See projects`, `Lihat proyek`, `プロジェクトを見る`);
 
       // Skills
       t(`// Technical Skills`, `<b>//</b> Keahlian Teknis`, `<b>//</b> 技術スキル`);
