@@ -1,427 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Experience | Teddy Khairunnas Saputra</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-  <style>
-    * { box-sizing:border-box; margin:0; padding:0; }
-    :root { --bg:#0a2745; --tinta:#2b1a0a; --muted:#6a5233; --emas:#9a6a1a; --emasT:#c79a36; --merah:#8c2b2b; --garis:rgba(120,80,20,.38);
-      --OV:min(100px, 6.9vw); --OH:var(--OV); --CY:calc(var(--OV) * 1.5); --e:cubic-bezier(.2,.8,.2,1); }
-    .gulungan.svg { --CY:50px; --OH:var(--OV); }
-    html { background:#241610; }
-    /* Meja kayu gelap */
-    body { min-height:100vh; color:var(--tinta); font-family:'Bricolage Grotesque',sans-serif; overflow-x:hidden; background-color:#2b1a10;
-      background-image:
-        radial-gradient(ellipse 60% 50% at 50% 35%, rgba(255,190,120,.16), transparent 70%),
-        repeating-linear-gradient(90deg, rgba(0,0,0,.5) 0 2px, rgba(255,200,140,.05) 2px 3px, transparent 3px 280px),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.45 .007' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .26 0 0 0 0 .13 0 0 0 1.7 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
-      background-attachment:fixed; }
-    body::before { content:''; position:fixed; inset:0; z-index:0; pointer-events:none; background:radial-gradient(ellipse 80% 70% at 50% 40%, transparent 35%, rgba(8,3,1,.78) 100%); }
-    a, button { color:inherit; font:inherit; }
-    a:focus-visible, button:focus-visible { outline:2px solid var(--emasT); outline-offset:3px; }
-
-    /* Tirai pembuka: sama dengan warna layar akhir zoom dari pohon, lalu memudar */
-    .tirai { position:fixed; inset:0; z-index:100; background:var(--bg); pointer-events:none; animation:tirai 1.1s .1s ease forwards; }
-    @keyframes tirai { to { opacity:0; visibility:hidden; } }
-
-    header { position:fixed; z-index:50; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1rem 1.8rem; font:500 .72rem 'JetBrains Mono',monospace; letter-spacing:.16em; text-transform:uppercase; pointer-events:none; }
-    header > * { pointer-events:auto; }
-    .kembali, header .nomor { padding:.5rem .9rem; color:#f3e0a8; background:rgba(28,16,8,.86); border:1px solid #b0801f; }
-    .kembali { display:inline-flex; align-items:center; gap:.7rem; text-decoration:none; transition:background .25s, color .25s; }
-    .kembali:hover { background:#c79a36; color:#2b1a0a; }
-    header .nomor b { color:#e3b95a; font-weight:500; }
-
-    /* ===== Gulungan perkamen: dua gulungan kertas bertutup kuningan, kertas terbuka di antaranya ===== */
-    .gulungan { position:relative; z-index:1; width:calc(var(--OV) * 12.4); margin:calc(60px - var(--OV) * .87) auto 0; padding:0 0 11rem; }
-    .kertas { position:relative; margin:calc(var(--CY) * -1) 0 0; clip-path:inset(0 0 100% 0); color:var(--tinta);
-      padding:calc(3.2rem + 40px) 3.6rem calc(3.4rem + 40px);
-      background-color:#efdfb6;
-      background-image:
-        radial-gradient(ellipse 60% 30% at 20% 18%, rgba(255,250,230,.55), transparent 70%),
-        radial-gradient(ellipse 50% 22% at 78% 62%, rgba(150,100,40,.16), transparent 70%),
-        radial-gradient(ellipse 40% 18% at 30% 88%, rgba(150,100,40,.14), transparent 70%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .46 0 0 0 0 .32 0 0 0 0 .14 0 0 0 .9 -.28'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
-        linear-gradient(90deg, rgba(110,70,20,.42), transparent 8%, transparent 92%, rgba(110,70,20,.42));
-      box-shadow:inset 0 0 70px rgba(120,70,20,.32); }
-
-    /* Bingkai emas bergaya jalur sirkuit */
-    .bingkai { position:absolute; inset:48px 22px; pointer-events:none; border:2px solid #b0801f; }
-    .bingkai::before { content:''; position:absolute; inset:5px; border:1px solid rgba(176,128,31,.7); }
-    .bingkai .pita { position:absolute; }
-    .bingkai .pita.a, .bingkai .pita.b { left:22px; right:22px; height:10px; background:var(--pola-h) repeat-x center / 40px 10px; }
-    .bingkai .pita.a { top:11px; } .bingkai .pita.b { bottom:11px; }
-    .bingkai .pita.c, .bingkai .pita.d { top:22px; bottom:22px; width:10px; background:var(--pola-v) repeat-y center / 10px 40px; }
-    .bingkai .pita.c { left:11px; } .bingkai .pita.d { right:11px; }
-    .bingkai .sudut { position:absolute; width:44px; height:44px; background:var(--pola-s) no-repeat center / contain; }
-    .bingkai .sudut.a { left:-8px; top:-8px; } .bingkai .sudut.b { right:-8px; top:-8px; transform:scaleX(-1); }
-    .bingkai .sudut.c { left:-8px; bottom:-8px; transform:scaleY(-1); } .bingkai .sudut.d { right:-8px; bottom:-8px; transform:scale(-1,-1); }
-
-    .rol { position:relative; z-index:3; line-height:0; height:calc(var(--OV) * 3); filter:drop-shadow(0 18px 14px rgba(0,0,0,.5)); }
-    .gulungan.svg .rol { height:100px; }
-    .rol model-viewer { display:block; width:100%; height:100%; pointer-events:none; --poster-color:transparent; background:transparent; opacity:0; transition:opacity .5s; }
-    .rol model-viewer.siap { opacity:1; }
-    .rol svg { display:block; overflow:visible; }
-    .rol.atas { margin:0 calc(var(--OH) * -1); }
-    .rol.bawah { position:absolute; left:calc(var(--OH) * -1); right:calc(var(--OH) * -1); top:0; margin:0; will-change:transform; }
-    /* Bayangan kertas yang melengkung menuju gulungan */
-    .rol.atas::after { content:''; position:absolute; left:var(--OH); right:var(--OH); top:calc(var(--CY) + 30px); height:70px; pointer-events:none; background:linear-gradient(180deg, rgba(70,38,8,.5), transparent); }
-    .rol.bawah::before { content:''; position:absolute; left:var(--OH); right:var(--OH); bottom:calc(100% - var(--CY) + 30px); height:70px; pointer-events:none; background:linear-gradient(0deg, rgba(70,38,8,.5), transparent); }
-
-    .petunjuk { position:fixed; z-index:40; left:50%; bottom:1.4rem; transform:translateX(-50%); font:500 .7rem 'JetBrains Mono',monospace; letter-spacing:.2em; text-transform:uppercase; color:#f3e0a8; padding:.6rem 1.1rem; background:rgba(28,16,8,.88); border:1px solid #b0801f; transition:opacity .4s; pointer-events:none; }
-    .petunjuk i { display:inline-block; font-style:normal; margin-left:.6rem; color:#e3b95a; animation:turun 1.2s ease-in-out infinite; }
-    @keyframes turun { 50% { transform:translateY(5px); } }
-    .petunjuk.hilang { opacity:0; }
-
-    /* Isi kertas */
-    .isi-atas, #isi { position:relative; }
-    .eyebrow { display:flex; align-items:center; gap:.75rem; font:500 .72rem 'JetBrains Mono',monospace; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
-    .eyebrow::before { content:''; width:44px; height:9px; background:linear-gradient(var(--emas),var(--emas)) center / 100% 1px no-repeat; border-left:1px solid var(--emas); border-right:1px solid var(--emas); }
-    .eyebrow b { color:var(--merah); font-weight:500; }
-    h1 { margin-top:1.1rem; font-weight:800; font-size:clamp(2.4rem, 6vw, 4.4rem); line-height:1; letter-spacing:-.02em; color:var(--tinta); }
-    h1 em { font:italic 400 1em 'Instrument Serif',serif; color:var(--merah); letter-spacing:0; }
-    .sub { max-width:42rem; margin-top:1rem; line-height:1.6; color:var(--muted); }
-
-    .lipat { display:flex; align-items:center; gap:1rem; margin:2.8rem 0 2rem; font:400 .62rem 'JetBrains Mono',monospace; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
-    .lipat::before, .lipat::after { content:''; flex:1; border-top:1px dashed var(--garis); }
-    .bagian { display:grid; grid-template-columns:150px 1fr; gap:2rem; }
-    .tahun { position:sticky; top:5rem; align-self:start; }
-    .tahun b { display:block; font-weight:800; font-size:3.4rem; line-height:1; color:transparent; -webkit-text-stroke:1px var(--emas); }
-    .tahun span { display:block; margin-top:.6rem; font:400 .64rem 'JetBrains Mono',monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); line-height:1.5; }
-
-    .kode { font:500 .7rem 'JetBrains Mono',monospace; letter-spacing:.2em; text-transform:uppercase; color:var(--merah); }
-    .judul { margin-top:.7rem; font-weight:800; font-size:clamp(1.5rem, 3vw, 2.3rem); line-height:1.1; letter-spacing:-.01em; color:var(--tinta); }
-    .org { margin-top:.5rem; font-size:1.02rem; color:var(--emas); font-weight:600; }
-    .meta { display:flex; flex-wrap:wrap; gap:.6rem 2rem; margin-top:1.3rem; padding:.9rem 0; border-top:1px solid var(--garis); border-bottom:1px solid var(--garis); }
-    .meta div span { display:block; font:400 .62rem 'JetBrains Mono',monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
-    .meta div b { display:block; margin-top:.2rem; font-weight:600; font-size:.92rem; color:var(--tinta); }
-    .ringkas { margin-top:1.3rem; font-size:1.02rem; line-height:1.65; }
-    .angka { display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; margin-top:1.5rem; background:var(--garis); border:1px solid var(--garis); }
-    .angka div { padding:1rem 1.1rem; background:rgba(239,223,182,.9); }
-    .angka b { display:block; font-weight:800; font-size:clamp(1.5rem, 3vw, 2.1rem); line-height:1; color:var(--merah); }
-    .angka span { display:block; margin-top:.45rem; font-size:.78rem; line-height:1.35; color:var(--muted); }
-    .grup { margin-top:1.7rem; }
-    .grup h3 { display:flex; align-items:center; gap:.7rem; font:500 .72rem 'JetBrains Mono',monospace; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
-    .grup h3::after { content:''; flex:1; height:1px; background:var(--garis); }
-    .grup ol { list-style:none; counter-reset:n; margin-top:.9rem; display:grid; gap:.85rem; }
-    .grup li { counter-increment:n; position:relative; padding-left:2.5rem; font-size:.95rem; line-height:1.6; }
-    .grup li::before { content:counter(n, decimal-leading-zero); position:absolute; left:0; top:.1rem; width:1.7rem; height:1.7rem; display:grid; place-items:center; border:1px solid var(--emas); border-radius:50%; font:500 .62rem 'JetBrains Mono',monospace; color:var(--emas); background:#f3e6c2; }
-    .tags { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.6rem; }
-    .tag { padding:.25rem .75rem; border-radius:99px; border:1px solid rgba(120,80,20,.45); font-size:.74rem; }
-    .tag.r { border-color:var(--merah); color:var(--merah); }
-    .petik { margin-top:1.6rem; padding:.2rem 0 .2rem 1.1rem; border-left:2px solid var(--merah); font:italic 400 1.25rem/1.45 'Instrument Serif',serif; color:#5a3a14; }
-    .lihat { display:inline-flex; align-items:center; gap:.7rem; margin-top:1.4rem; padding:.65rem 1.1rem; background:var(--tinta); border:1px solid #b0801f; font:500 .72rem 'JetBrains Mono',monospace; letter-spacing:.16em; text-transform:uppercase; text-decoration:none; color:#f3e0a8; transition:background .25s, color .25s; }
-    .lihat:hover { background:#c79a36; color:var(--tinta); }
-    .blok { display:grid; grid-template-columns:1.6fr 1fr 1fr; margin-top:2rem; border:1px solid var(--emas); }
-    .blok div { padding:.6rem .9rem; border-right:1px solid var(--garis); }
-    .blok div:last-child { border-right:0; }
-    .blok span { display:block; font:400 .56rem 'JetBrains Mono',monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
-    .blok b { display:block; margin-top:.25rem; font-weight:600; font-size:.8rem; color:var(--tinta); }
-    .segel { display:flex; flex-direction:column; align-items:center; margin-top:2.4rem; text-align:center; }
-    .segel svg { display:block; }
-    .segel .ttd { margin-top:.4rem; font:italic 400 1.5rem 'Instrument Serif',serif; color:#4a2e10; }
-    .segel small { margin-top:.2rem; font:400 .6rem 'JetBrains Mono',monospace; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); }
-
-    @media (max-width:820px) {
-      .kertas { padding:calc(2.6rem + 40px) 1.5rem calc(2.6rem + 40px); }
-      .bingkai { inset:46px 10px; }
-      .bagian { grid-template-columns:1fr; gap:.8rem; }
-      .tahun { position:static; display:flex; align-items:baseline; gap:.8rem; }
-      .tahun b { font-size:2.6rem; }
-      .angka { grid-template-columns:1fr; }
-      .blok { grid-template-columns:1fr 1fr; }
-      header { padding:.8rem 1rem; } header .nomor { display:none; }
-    }
-    @media (prefers-reduced-motion:reduce) { .petunjuk i { animation:none; } }
-  </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Experience | Teddy Khairunnas Saputra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { background:#0a2745; }
+  body { min-height:100vh; background-color:#0a2745; color:#c4dcf0; font-family:'Bricolage Grotesque',sans-serif; overflow-x:hidden;
+    background-image:linear-gradient(rgba(159,214,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(159,214,255,.13) 1px,transparent 1px),linear-gradient(rgba(159,214,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(159,214,255,.055) 1px,transparent 1px);
+    background-size:120px 120px,120px 120px,24px 24px,24px 24px; }
+  body::after { content:''; position:fixed; inset:8px; border:1px solid rgba(207,233,255,.28); pointer-events:none; z-index:60; }
+  a { color:inherit; }
+  a:focus-visible { outline:2px solid #5fd4ff; outline-offset:3px; }
+  .tirai { position:fixed; inset:0; z-index:100; background:#0a2745; pointer-events:none; animation:tirai 1.1s .1s ease forwards; }
+  @keyframes tirai { to { opacity:0; visibility:hidden; } }
+  header { position:fixed; z-index:50; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.1rem 1.8rem; font:500 .72rem 'JetBrains Mono',monospace; letter-spacing:.14em; text-transform:uppercase; pointer-events:none; }
+  header > * { pointer-events:auto; }
+  .kembali, header .nomor { padding:.5rem .9rem; color:#eaf6ff; background:rgba(9,38,68,.9); border:1px solid rgba(159,214,255,.45); }
+  .kembali { display:inline-flex; align-items:center; gap:.7rem; text-decoration:none; transition:background .25s, color .25s; }
+  .kembali:hover { background:#5fd4ff; color:#06203a; }
+  header .nomor b { color:#5fd4ff; font-weight:500; }
+  .eyebrow { display:flex; align-items:center; gap:.75rem; font:400 .72rem 'JetBrains Mono',monospace; letter-spacing:.18em; text-transform:uppercase; color:#9fc3e0; }
+  .eyebrow::before { content:''; width:44px; height:9px; background:linear-gradient(#5fd4ff,#5fd4ff) center / 100% 1px no-repeat; border-left:1px solid #5fd4ff; border-right:1px solid #5fd4ff; }
+  .eyebrow b { color:#5fd4ff; font-weight:500; }
+  .wrap { position:relative; z-index:10; max-width:88rem; margin:0 auto; padding:7rem 1.25rem 6rem; }
+  .col { max-width:48rem; width:100%; }
+  h1 { margin-top:1.5rem; font-weight:800; font-size:clamp(2.3rem,6vw,3.75rem); line-height:1.05; letter-spacing:-.02em; color:#fff; }
+  h1 em { font:italic 400 1em 'Instrument Serif',serif; color:#5fd4ff; letter-spacing:0; }
+  .co { margin-top:2.5rem; font-weight:600; font-size:clamp(1.5rem,3vw,1.9rem); color:#fff; }
+  .when { margin-top:.5rem; font:400 .75rem 'JetBrains Mono',monospace; color:#5fd4ff; }
+  .stack { margin-top:1.5rem; display:grid; gap:2.2rem; }
+  .ph3 { font-weight:600; font-size:clamp(1.2rem,2.4vw,1.55rem); line-height:1.25; color:#fff; }
+  .exp-year { font:400 .75rem 'JetBrains Mono',monospace; color:#5fd4ff; }
+  .exp-ra .ph3 { margin-top:.2rem; }
+  .exp-bg { position:sticky; top:0; height:100vh; width:100%; margin-bottom:-100vh; z-index:0; overflow:hidden; background:transparent; }
+  .exp-bg.no3d { background:#04101e url('images/telkom-bg-hd.jpg') right center / cover no-repeat; }
+  .exp-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .exp-bg::after { content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg, rgba(5,22,42,.7) 0, rgba(5,22,42,0) 58%); }
+  .exp-slide { overflow:clip; position:relative; }
+  .exp-card { background:transparent; padding:.25rem 0; text-shadow:0 1px 14px rgba(2,10,22,.95),0 0 3px rgba(2,10,22,.8); }
+  .exp-p { margin-top:.7rem; font-size:.88rem; line-height:1.65; color:#cfcac2; }
+  .exp-h4 { margin-top:1.15rem; font:600 .72rem 'JetBrains Mono',monospace; letter-spacing:.16em; text-transform:uppercase; color:#5fd4ff; }
+  .exp-h4-first { margin-top:0; }
+  .exp-tag { margin-top:.25rem; font:500 .72rem 'JetBrains Mono',monospace; letter-spacing:.1em; color:#d9a45c; }
+  .exp-phase-head { display:flex; gap:1rem; align-items:flex-start; }
+  .exp-num { flex:none; width:2.4rem; height:2.4rem; border-radius:50%; display:grid; place-items:center; font:600 .8rem 'JetBrains Mono',monospace; color:#fff; border:1px solid rgba(95,212,255,.7); background:rgba(95,212,255,.12); }
+  .exp-result { margin-top:1rem; padding-top:.2rem; border-top:1px dashed rgba(255,255,255,.16); }
+  .exp-items { margin-top:.9rem; display:grid; gap:1.1rem; }
+  .exp-item { position:relative; padding-left:1.1rem; border-left:2px solid rgba(95,212,255,.35); }
+  .exp-item-t { font:600 .92rem/1.45 'Bricolage Grotesque',sans-serif; color:#fff; }
+  .exp-item .exp-p { margin-top:.35rem; }
+  .exp-figs { display:grid; gap:.6rem; margin-top:.7rem; }
+  .exp-figs.n1 { grid-template-columns:minmax(0,1fr); } .exp-figs.n2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .exp-fig { margin-top:.75rem; } .exp-figs .exp-fig { margin:0; }
+  .exp-figs .exp-fig img { aspect-ratio:4/3; object-fit:cover; } .exp-figs .exp-fig.p img { aspect-ratio:3/4; }
+  .exp-figs.n1 .exp-fig.p { max-width:19rem; }
+  .exp-fig img { width:100%; height:auto; border-radius:.6rem; border:1px solid rgba(255,255,255,.14); display:block; background:#0b2a4a; }
+  .exp-fig figcaption { margin-top:.35rem; font:500 .68rem 'JetBrains Mono',monospace; letter-spacing:.08em; color:#8f9aa6; }
+  .exp-list { margin-top:.8rem; display:grid; gap:.55rem; font-size:.84rem; line-height:1.55; color:#c9c5be; list-style:none; }
+  .exp-list li { position:relative; padding-left:1rem; }
+  .exp-list li::before { content:''; position:absolute; left:0; top:.6em; width:5px; height:5px; border-radius:50%; background:#5fd4ff; }
+  @media (max-width:520px) { .exp-figs.n2 { grid-template-columns:minmax(0,1fr); } }
+  @media (min-width:640px) { .wrap { padding-left:2.5rem; padding-right:2.5rem; } }
+  @media (max-width:1023px) { .exp-bg { opacity:.5; } header .nomor { display:none; } }
+</style>
 </head>
 <body>
-  <div class="tirai"></div>
-  <header>
-    <a class="kembali" href="index.html?kembali#tree">&larr; Back to tree</a>
-    <span class="nomor"><b>04</b> / Work Experience</span>
-  </header>
-
-  <main class="gulungan" id="gulungan">
-    <div class="rol atas" id="rolAtas"></div>
-    <article class="kertas" id="kertas">
-      <div class="bingkai" id="bingkai" aria-hidden="true">
-        <i class="pita a"></i><i class="pita b"></i><i class="pita c"></i><i class="pita d"></i>
-        <i class="sudut a"></i><i class="sudut b"></i><i class="sudut c"></i><i class="sudut d"></i>
-      </div>
-      <p class="eyebrow"><b>04</b> Work Experience</p>
+<div class="tirai"></div>
+<header>
+  <a class="kembali" href="index.html?kembali#tree">&larr; Back to tree</a>
+  <span class="nomor"><b>03</b> / Work Experience</span>
+</header>
+<main>
+<section id="experience" class="exp-slide">
+  <div class="exp-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="col">
+      <p class="eyebrow"><b>03</b> Work Experience</p>
       <h1>Where I've <em>worked</em></h1>
-      <p class="sub">Hands-on engineering work in robotics and in the field: from leading the hardware of a four-wheel-drive robot to wiring and maintaining real electrical equipment.</p>
-      <div id="isi"></div>
-      <div class="segel" id="segel"></div>
-    </article>
-    <div class="rol bawah" id="rolBawah"></div>
-  </main>
-  <p class="petunjuk" id="petunjuk">Scroll to unroll <i>&darr;</i></p>
-
-  <script>
-    (function () {
-      const DATA = [
-        {
-          tahun: '2026', label: 'Research project',
-          judul: 'Research Assistant & Lead Hardware',
-          org: 'BLDC Motor Control System for 4WD Mobile Robot (ROS 2)',
-          meta: [['Period', '2026'], ['Type', 'Research project'], ['Role', 'Lead Hardware']],
-          ringkas: 'I led the hardware side of a four-wheel-drive mobile robot. Its BLDC hub motors are driven and controlled through a ROS 2-based robotic architecture.',
-          angka: [['4WD', 'four independently driven wheels'], ['~4', 'motor-drive channels designed'], ['ROS 2', 'control architecture integrated']],
-          grup: [['What I did', [
-            'Led hardware development, integrating BLDC motor control with the ROS 2-based robotic control architecture.',
-            'Designed and implemented about 4 motor-drive channels so each wheel of the four-wheel drive could be controlled independently.',
-            'Ran hardware testing and troubleshooting on motor response, control stability, and system integration.',
-            'Documented results and findings to support iterative improvements.'
-          ]]],
-          tag: ['ROS 2', 'BLDC', 'Robotics', 'Hardware'],
-          petik: 'Hardware only counts when it behaves under test, so measuring, troubleshooting, and writing results down mattered as much as the design.',
-          tautan: ['See the project in 3D', 'projects.html']
-        },
-        {
-          tahun: '2024', label: 'Internship',
-          judul: 'Engineering Intern — Energy Efficiency & IoT',
-          org: 'PT Telkom Indonesia · Jakarta',
-          meta: [['Period', 'Sep — Dec 2024'], ['Duration', '4 months'], ['Type', 'Internship'], ['Site', 'Gedung Merah Putih, Jakarta']],
-          ringkas: 'A four-month internship split between hands-on electrical work in the field and research on energy efficiency and IoT-based monitoring.',
-          angka: [['10+', 'network and electrical equipment units supported'], ['15+', 'wiring connection points in one panel'], ['4 mo', 'of field-based exposure']],
-          grup: [
-            ['In the field', [
-              'Supported inspection and maintenance of 10+ network and electrical equipment units, keeping equipment condition aligned with technical and operational requirements.',
-              'Assisted in installing and wiring a power measurement device inside an electrical panel box at Gedung Merah Putih, Jakarta, with approximately 15+ wiring connection points.',
-              'Performed basic verification of electrical connections, device installation, and panel wiring to support safe and reliable operation.',
-              'Coordinated with technical engineering personnel during installation and troubleshooting.'
-            ]],
-            ['Research & analysis', [
-              'Supported research and analysis on electrical energy efficiency and IoT-based monitoring.',
-              'Collected and organized technical information from 10+ equipment and system observations.',
-              'Contributed to an IoT-oriented monitoring concept connecting electrical measurement hardware with digital monitoring workflows.',
-              'Applied analytical thinking and project management principles to bridge electrical engineering needs with IoT implementation.'
-            ]]
-          ],
-          tag: ['IoT', 'Energy Efficiency', 'Electrical Panel', 'Monitoring', 'Analysis'],
-          petik: 'Working next to real panels and equipment connected what I studied in class to how electrical infrastructure is installed, checked, and kept safe.',
-          tautan: null
-        }
-      ];
-
-      const $ = id => document.getElementById(id);
-      const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-
-      // ===== Isi kertas =====
-      DATA.forEach((d, i) => {
-        const nomor = String(i + 1).padStart(2, '0'), total = String(DATA.length).padStart(2, '0');
-        $('isi').appendChild(el('div', 'lipat', 'Fig. ' + nomor + ' · ' + d.label));
-        const bag = el('section', 'bagian'), kiri = el('div', 'tahun'), kanan = el('div');
-        kiri.append(el('b', null, d.tahun), el('span', null, 'Sheet ' + nomor + ' / ' + total));
-        kanan.append(el('p', 'kode', 'Sheet ' + nomor + ' / ' + total), el('h2', 'judul', d.judul), el('p', 'org', d.org));
-        const meta = el('div', 'meta');
-        d.meta.forEach(([k, v]) => { const x = el('div'); x.append(el('span', null, k), el('b', null, v)); meta.appendChild(x); });
-        kanan.append(meta, el('p', 'ringkas', d.ringkas));
-        const ang = el('div', 'angka');
-        d.angka.forEach(([k, v]) => { const x = el('div'); x.append(el('b', null, k), el('span', null, v)); ang.appendChild(x); });
-        kanan.appendChild(ang);
-        d.grup.forEach(([nama, butir]) => {
-          const g = el('div', 'grup'); g.appendChild(el('h3', null, nama));
-          const ol = el('ol'); butir.forEach(t => ol.appendChild(el('li', null, t))); g.appendChild(ol); kanan.appendChild(g);
-        });
-        const tg = el('div', 'tags'); d.tag.forEach((t, k) => tg.appendChild(el('span', 'tag' + (k === 0 ? ' r' : ''), t))); kanan.appendChild(tg);
-        kanan.appendChild(el('p', 'petik', d.petik));
-        if (d.tautan) { const a = el('a', 'lihat', d.tautan[0] + '  →'); a.href = d.tautan[1]; kanan.appendChild(a); }
-        const blok = el('div', 'blok');
-        [['Drawn by', 'Teddy Khairunnas Saputra'], ['Sheet', nomor + ' of ' + total], ['Year', d.tahun]].forEach(([k, v]) => { const x = el('div'); x.append(el('span', null, k), el('b', null, v)); blok.appendChild(x); });
-        kanan.appendChild(blok);
-        bag.append(kiri, kanan); $('isi').appendChild(bag);
-      });
-
-      // ===== Pola bingkai emas: jalur sirkuit (dipasang sebagai gambar latar) =====
-      const uri = s => 'url("data:image/svg+xml,' + encodeURIComponent(s) + '")';
-      const EM = '#a9781f';
-      const polaH = uri('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="10" viewBox="0 0 40 10"><g fill="none" stroke="' + EM + '" stroke-width="1"><path d="M0 5H7L10 2H16L19 5H24M30 5H40"/><circle cx="4" cy="5" r="1.4"/><circle cx="27" cy="5" r="2"/><path d="M33 5V8H36"/></g></svg>');
-      const polaV = uri('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="40" viewBox="0 0 10 40"><g fill="none" stroke="' + EM + '" stroke-width="1"><path d="M5 0V7L2 10V16L5 19V24M5 30V40"/><circle cx="5" cy="4" r="1.4"/><circle cx="5" cy="27" r="2"/><path d="M5 33H8V36"/></g></svg>');
-      const polaS = uri('<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44"><g fill="none" stroke="' + EM + '" stroke-width="1.2" stroke-linecap="round"><path d="M6 40V14Q6 6 14 6H40"/><path d="M13 40V20Q13 13 20 13H40"/><path d="M20 40V28Q20 20 28 20H40" stroke-opacity=".7"/><circle cx="6" cy="40" r="2.2"/><circle cx="40" cy="6" r="2.2"/><circle cx="20" cy="40" r="1.6"/><circle cx="40" cy="20" r="1.6"/></g><polygon points="22,12 16,23 20,23 18,32 26,20 22,20" transform="translate(6 -2)" fill="' + EM + '" opacity=".9"/></svg>');
-      const br = $('bingkai').style;
-      br.setProperty('--pola-h', polaH); br.setProperty('--pola-v', polaV); br.setProperty('--pola-s', polaS);
-
-      // ===== Segel lilin bergambar petir + pita beludru =====
-      (function () {
-        let tepi = '';
-        for (let a = 0; a < 360; a += 10) { const r = 37 + Math.sin(a * 5 * Math.PI / 180) * 2.2 + Math.cos(a * 3 * Math.PI / 180) * 1.6, rad = a * Math.PI / 180; tepi += (a ? 'L' : 'M') + (75 + Math.cos(rad) * r).toFixed(1) + ',' + (100 + Math.sin(rad) * r).toFixed(1); }
-        tepi += 'Z';
-        const bolt = '4,-17 -9,3 -1,3 -5,17 10,-5 2,-5';
-        $('segel').innerHTML =
-          '<svg width="150" height="190" viewBox="0 0 150 190" aria-hidden="true"><defs>' +
-          '<linearGradient id="vel" x1="0" x2="1"><stop offset="0" stop-color="#8a6b3a"/><stop offset=".5" stop-color="#c3a066"/><stop offset="1" stop-color="#85673a"/></linearGradient>' +
-          '<radialGradient id="lil" cx=".38" cy=".32"><stop offset="0" stop-color="#d0414a"/><stop offset=".6" stop-color="#9b1d26"/><stop offset="1" stop-color="#5b0c13"/></radialGradient></defs>' +
-          '<path d="M58,0H92V172L75,154L58,172Z" fill="url(#vel)" stroke="#5e4522" stroke-width=".8"/>' +
-          '<path d="' + tepi + '" fill="url(#lil)" stroke="#4a0a10" stroke-width="1" transform="translate(0 3)" opacity=".5"/>' +
-          '<path d="' + tepi + '" fill="url(#lil)" stroke="#4a0a10" stroke-width="1"/>' +
-          '<circle cx="75" cy="100" r="28" fill="none" stroke="#e58a90" stroke-opacity=".4" stroke-width="1.4"/><circle cx="75" cy="100" r="28" fill="none" stroke="#4a0a10" stroke-opacity=".5" stroke-width="1" transform="translate(.8 1)"/>' +
-          '<circle cx="75" cy="100" r="22" fill="none" stroke="#4a0a10" stroke-opacity=".45" stroke-dasharray="2.5 3"/>' +
-          '<polygon points="' + bolt + '" transform="translate(76.4 101.6) scale(1.35)" fill="#4a0a10" opacity=".6"/>' +
-          '<polygon points="' + bolt + '" transform="translate(75 100) scale(1.35)" fill="#7a141b" stroke="#e58a90" stroke-opacity=".55" stroke-width=".8" stroke-linejoin="round"/>' +
-          '<circle cx="118" cy="132" r="6" fill="url(#lil)"/><circle cx="127" cy="143" r="3" fill="url(#lil)"/>' +
-          '</svg><p class="ttd">Teddy Khairunnas Saputra</p><small>Signed &amp; sealed</small>';
-      })();
-
-      // ===== Gambar gulungan perkamen (SVG dibuat sesuai lebar layar) =====
-      const CY0 = 50, RH = 100; // ukuran gambar SVG cadangan (dipakai bila model 3D gagal dimuat)
-      const CY = CY0;
-      const logam = id => '<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a05"/><stop offset=".16" stop-color="#8a6420"/><stop offset=".32" stop-color="#e9c868"/><stop offset=".42" stop-color="#fff1b8"/><stop offset=".56" stop-color="#c99b38"/><stop offset=".8" stop-color="#6a4a12"/><stop offset="1" stop-color="#1f1203"/></linearGradient>';
-
-      // Satu sisi gulungan (rancangan lebar 100, dari ujung luar ke tutup): bola, leher, bola ukir, tutup kuningan bertatah permata, rumbai emas
-      function sisi(rumbai) {
-        const c = CY;
-        const dk = '#2a1804';
-        let ukir = '', titik = '';
-        for (let y = c - 14; y <= c + 14; y += 7) titik += '<circle cx="46" cy="' + y + '" r="1.5"/>';
-        ukir += '<path d="M36,' + (c - 17) + 'Q31,' + c + ' 36,' + (c + 17) + 'M56,' + (c - 17) + 'Q61,' + c + ' 56,' + (c + 17) + '" fill="none"/>';
-        let pcb = 'M83,' + (c - 38);
-        for (let y = c - 38; y < c + 34; y += 10) pcb += 'H91V' + (y + 5) + 'H83V' + (y + 10);
-        let pad = '';
-        for (let y = c - 38; y <= c + 40; y += 10) pad += '<circle cx="83" cy="' + y + '" r="1.4"/>';
-        const gem = y => '<circle cx="87" cy="' + y + '" r="4.2" fill="url(#gm)" stroke="#2a1804" stroke-width=".8"/><circle cx="85.8" cy="' + (y - 1.2) + '" r="1.2" fill="#fff" opacity=".7"/>';
-        let t = '';
-        if (rumbai) {
-          let helai = '';
-          for (let i = 0; i < 10; i++) helai += 'M' + (9.4 + i * 1.2).toFixed(1) + ',' + (c + 66) + 'L' + (1 + i * 2.8).toFixed(1) + ',' + (c + 120);
-          t = '<path d="M22,' + (c + 5) + 'C10,' + (c + 22) + ' 8,' + (c + 38) + ' 14,' + (c + 54) + '" fill="none" stroke="#c79a36" stroke-width="2.4" stroke-linecap="round"/>' +
-            '<path d="M22,' + (c + 5) + 'C10,' + (c + 22) + ' 8,' + (c + 38) + ' 14,' + (c + 54) + '" fill="none" stroke="#fff1b8" stroke-opacity=".5" stroke-width=".8" transform="translate(.8 0)"/>' +
-            '<circle cx="14" cy="' + (c + 60) + '" r="7" fill="url(#mR)" stroke="' + dk + '" stroke-width=".6"/>' +
-            '<rect x="8.5" y="' + (c + 66) + '" width="11" height="4" rx="1.5" fill="url(#mA)" stroke="' + dk + '" stroke-width=".5"/>' +
-            '<path d="M9,' + (c + 70) + 'L19,' + (c + 70) + 'L28,' + (c + 122) + 'L0,' + (c + 122) + 'Z" fill="url(#tas)" stroke="' + dk + '" stroke-width=".5"/>' +
-            '<path d="' + helai + '" stroke="#7a5714" stroke-opacity=".55" stroke-width=".7" fill="none"/>';
-        }
-        return t +
-          '<circle cx="9" cy="' + c + '" r="8" fill="url(#mR)" stroke="' + dk + '" stroke-width=".7"/>' +
-          '<rect x="15" y="' + (c - 5) + '" width="14" height="10" fill="url(#mA)" stroke="' + dk + '" stroke-width=".6"/>' +
-          '<path d="M26,' + (c - 6) + 'C30,' + (c - 18) + ' 38,' + (c - 21) + ' 46,' + (c - 21) + 'C56,' + (c - 21) + ' 62,' + (c - 16) + ' 66,' + (c - 8) + 'L66,' + (c + 8) + 'C62,' + (c + 16) + ' 56,' + (c + 21) + ' 46,' + (c + 21) + 'C38,' + (c + 21) + ' 30,' + (c + 18) + ' 26,' + (c + 6) + 'Z" fill="url(#mA)" stroke="' + dk + '" stroke-width=".8"/>' +
-          '<g stroke="' + dk + '" stroke-width="1" fill="' + dk + '">' + ukir + titik + '</g>' +
-          '<rect x="66" y="' + (c - 8) + '" width="9" height="16" fill="url(#mA)" stroke="' + dk + '" stroke-width=".6"/>' +
-          '<rect x="68.5" y="' + (c - 11) + '" width="4" height="22" rx="1.2" fill="url(#mA)" stroke="' + dk + '" stroke-width=".6"/>' +
-          '<rect x="75" y="' + (c - 38) + '" width="6" height="76" fill="url(#mA)" stroke="' + dk + '" stroke-width=".8"/>' +
-          '<rect x="81" y="' + (c - 42) + '" width="14" height="84" fill="url(#mA)" stroke="' + dk + '" stroke-width=".9"/>' +
-          '<rect x="95" y="' + (c - 38) + '" width="5" height="76" fill="url(#mA)" stroke="' + dk + '" stroke-width=".8"/>' +
-          '<g fill="none" stroke-linejoin="round"><path d="' + pcb + '" stroke="#fff1b8" stroke-opacity=".5" stroke-width="1.1" transform="translate(.6 .9)"/><path d="' + pcb + '" stroke="' + dk + '" stroke-width="1.1"/><g stroke="' + dk + '" stroke-width=".9">' + pad + '</g></g>' +
-          gem(c - 27) + gem(c) + gem(c + 27);
-      }
-
-      function svgRol(W, OV, sisiRumbai) {
-        const c = CY, sx = Math.min(1, OV / 100), bx = OV, bw = W - 2 * OV;
-        const kiri = '<g transform="scale(' + sx + ' 1)">' + sisi(sisiRumbai === 'L') + '</g>';
-        const kanan = '<g transform="translate(' + W + ' 0) scale(' + (-sx) + ' 1)">' + sisi(sisiRumbai === 'R') + '</g>';
-        return '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + RH + '" viewBox="0 0 ' + W + ' ' + RH + '" aria-hidden="true">' +
-          '<defs>' + logam('mA') +
-          '<radialGradient id="mR" cx=".35" cy=".3"><stop offset="0" stop-color="#fff1b8"/><stop offset=".55" stop-color="#c99b38"/><stop offset="1" stop-color="#4a3410"/></radialGradient>' +
-          '<radialGradient id="gm" cx=".35" cy=".3"><stop offset="0" stop-color="#8fb0ff"/><stop offset=".55" stop-color="#2a4fb5"/><stop offset="1" stop-color="#0a1a5a"/></radialGradient>' +
-          '<linearGradient id="tas" x1="0" x2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".5" stop-color="#f0d27a"/><stop offset="1" stop-color="#8a6420"/></linearGradient>' +
-          '<linearGradient id="kt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c8250"/><stop offset=".1" stop-color="#d9c593"/><stop offset=".34" stop-color="#fdf6e0"/><stop offset=".58" stop-color="#ecdcb4"/><stop offset=".84" stop-color="#bfa772"/><stop offset="1" stop-color="#7a6238"/></linearGradient>' +
-          '<linearGradient id="ujk" x1="0" x2="1"><stop offset="0" stop-color="#3c2208" stop-opacity=".55"/><stop offset="1" stop-color="#3c2208" stop-opacity="0"/></linearGradient>' +
-          '<pattern id="srt" width="8" height="3" patternUnits="userSpaceOnUse"><path d="M0 1.5H8" stroke="#7a5a2a" stroke-opacity=".14" stroke-width="1"/></pattern>' +
-          '<filter id="bt" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .5" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 .4 0 0 0 0 .27 0 0 0 0 .12 0 0 0 .8 -.25"/></filter></defs>' +
-          // tabung kertas yang tergulung
-          '<rect x="' + bx + '" y="' + (c - 34) + '" width="' + bw + '" height="68" rx="3" fill="url(#kt)" stroke="#6e5530" stroke-width=".8"/>' +
-          '<rect x="' + bx + '" y="' + (c - 34) + '" width="' + bw + '" height="68" filter="url(#bt)" opacity=".5"/>' +
-          '<rect x="' + bx + '" y="' + (c - 34) + '" width="' + bw + '" height="68" fill="url(#srt)"/>' +
-          '<rect x="' + bx + '" y="' + (c - 34) + '" width="26" height="68" fill="url(#ujk)"/>' +
-          '<rect x="' + (bx + bw - 26) + '" y="' + (c - 34) + '" width="26" height="68" fill="url(#ujk)" transform="translate(' + (2 * (bx + bw - 26) + 26) + ' 0) scale(-1 1)"/>' +
-          kiri + kanan + '</svg>';
-      }
-
-      // ===== Gulungan bawah tertarik turun mengikuti scroll, kertas terbuka di atasnya =====
-      const kertas = $('kertas'), rolAtas = $('rolAtas'), rolBawah = $('rolBawah'), petunjuk = $('petunjuk');
-      const kurang = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let tinggi = 0, atas = 0, terbuka = 0, intro = kurang ? 1 : 0, mulaiIntro = 0, jadwal = false;
-      const keluar = t => 1 - Math.pow(1 - t, 3);
-
-      // ===== Gulungan 3D (GLB dari Blender): tabung berputar sesuai panjang kertas yang terbuka =====
-      let mode3d = false, cy = CY0, unit = 100;
-      const KELILING = 2 * Math.PI * 0.476; // keliling tabung kertas dalam satuan model
-      const mvAtas = [];
-      function alihkanKeSVG() {
-        if (!mode3d) return;
-        mode3d = false; mvAtas.length = 0;
-        $('gulungan').classList.add('svg');
-        rolAtas.innerHTML = ''; rolBawah.innerHTML = '';
-        ukur();
-      }
-      function siapkan3D() {
-        let gl = false;
-        try { const c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
-        if (!gl) { $('gulungan').classList.add('svg'); return; }
-        mode3d = true;
-        const buat = (wadah, azim, arah) => {
-          const m = document.createElement('model-viewer');
-          m.setAttribute('src', 'Models/gulungan-elektro.glb');
-          m.setAttribute('camera-orbit', azim + 'deg 90deg 31.8m');
-          m.setAttribute('min-camera-orbit', 'auto auto 31.8m'); m.setAttribute('max-camera-orbit', 'auto auto 31.8m');
-          m.setAttribute('camera-target', '0m 0m 0m'); m.setAttribute('field-of-view', '5.4deg'); m.setAttribute('min-field-of-view', '1deg'); m.setAttribute('max-field-of-view', '30deg');
-          m.setAttribute('animation-name', 'gulung'); m.setAttribute('interaction-prompt', 'none');
-          m.setAttribute('environment-image', 'neutral'); m.setAttribute('exposure', '1.15'); m.setAttribute('shadow-intensity', '0');
-          m.setAttribute('disable-zoom', ''); m.setAttribute('disable-pan', ''); m.setAttribute('disable-tap', '');
-          m.setAttribute('loading', 'eager'); m.setAttribute('reveal', 'auto'); m.setAttribute('aria-hidden', 'true');
-          m._arah = arah;
-          m.addEventListener('load', () => { m.play(); m.pause(); m.classList.add('siap'); gambar(); });
-          m.addEventListener('error', alihkanKeSVG);
-          wadah.appendChild(m); mvAtas.push(m);
-        };
-        buat(rolAtas, 0, 1); buat(rolBawah, 180, -1);
-        setTimeout(() => { if (mode3d && !mvAtas.every(m => m.classList.contains('siap'))) alihkanKeSVG(); }, 9000);
-      }
-      function putarRol() {
-        if (!mode3d) return;
-        const tur = terbuka / (KELILING * unit);
-        mvAtas.forEach(m => {
-          if (!m.duration) return;
-          const f = ((m._arah * tur) % 1 + 1) % 1;
-          m.currentTime = f * m.duration;
-        });
-      }
-      function bangunRol() {
-        cy = rolAtas.offsetHeight / 2; unit = mode3d ? cy / 1.5 : 100;
-        if (mode3d) return;
-        const W = rolAtas.offsetWidth, OV = Math.max(0, Math.round((W - kertas.offsetWidth) / 2));
-        rolAtas.innerHTML = svgRol(W, OV, 'L');
-        rolBawah.innerHTML = svgRol(rolBawah.offsetWidth, OV, 'R');
-      }
-      function ukur() {
-        bangunRol();
-        tinggi = kertas.offsetHeight;
-        atas = kertas.getBoundingClientRect().top + scrollY;
-        gambar();
-      }
-      function gambar() {
-        jadwal = false;
-        // Panjang kertas yang sudah ditarik: gulungan bawah (setengah tingginya di bawah pusat) berhenti di dekat tepi bawah layar; tidak pernah menyusut lagi
-        const sasaran = scrollY + innerHeight - cy - 22 - atas;
-        const r = Math.min(tinggi, Math.max(0, sasaran) * intro + (kurang ? tinggi : 0));
-        terbuka = Math.max(terbuka, r);
-        kertas.style.clipPath = 'inset(0 0 ' + Math.max(0, tinggi - terbuka) + 'px 0)';
-        rolBawah.style.transform = 'translate3d(0,' + (kertas.offsetTop + terbuka - cy) + 'px,0)';
-        putarRol();
-        petunjuk.classList.toggle('hilang', scrollY > 60 || terbuka >= tinggi);
-      }
-      function minta() { if (!jadwal) { jadwal = true; requestAnimationFrame(gambar); } }
-      function bukaAwal(t) {
-        if (!mulaiIntro) mulaiIntro = t;
-        const p = Math.min(1, (t - mulaiIntro) / 2200);
-        intro = keluar(p);
-        gambar();
-        if (p < 1) requestAnimationFrame(bukaAwal);
-      }
-
-      siapkan3D();
-      addEventListener('scroll', minta, { passive: true });
-      addEventListener('resize', ukur);
-      ukur();
-      document.fonts && document.fonts.ready.then(ukur);
-      addEventListener('load', ukur);
-      if (kurang) gambar(); else setTimeout(() => requestAnimationFrame(bukaAwal), 700); // mulai terbuka setelah tirai pembuka memudar
-    })();
-  </script>
+      <h2 class="co">PT Telkom Indonesia — Internship</h2>
+      <p class="when">Sep — Dec 2024 · 4 months · Bandung &amp; Jakarta</p>
+      <div class="stack">
+<article class="exp-card"><h4 class="exp-h4 exp-h4-first">About Telkom and the RIMS division</h4><p class="exp-p">PT Telkom Indonesia (Persero) Tbk is Indonesia&#x27;s state-owned telecommunications and digital company, providing connectivity, digital platforms and business solutions across the country. Inside it, the RIMS division focuses on research and innovation: turning new ideas and technologies into prototypes, demonstrations and pilot projects that can later be offered as Telkom products and services.</p><p class="exp-p">My internship at RIMS had three parts: onboarding and technology demonstrations in Bandung, an energy-efficiency project for buildings in Jakarta, and a research project to build a health-measurement device.</p><div class="exp-figs n1"><figure class="exp-fig"><img src="images/Experience/web/e.jpg" alt="Telkom Indonesia · Digital Business &amp; Technology" loading="lazy" /><figcaption>Telkom Indonesia · Digital Business &amp; Technology</figcaption></figure></div></article>
+<article class="exp-card exp-phase"><div class="exp-phase-head"><span class="exp-num">01</span><div><h3 class="ph3">RIMS Bandung: onboarding and Technical Demonstrator</h3><p class="exp-tag">First deployment · Bandung</p></div></div><p class="exp-p">My internship began at RIMS Bandung. I first built a foundation in IoT, then moved from learning to presenting RIMS technologies to audiences.</p><div class="exp-items"><div class="exp-item"><h5 class="exp-item-t">Studied the fundamentals of the Internet of Things (IoT) and completed tests to confirm my understanding before taking on real work.</h5><p class="exp-p">IoT connects sensors, small computers and servers so that physical conditions can be measured and acted on over a network. I started with the basics of how devices sense, communicate and send data, then took tests to show I could apply them before joining the team&#x27;s real work.</p><div class="exp-figs n1"><figure class="exp-fig p"><img src="images/Experience/web/e2.jpg" alt="At the Telkom campus in Bandung during the internship." loading="lazy" /><figcaption>At the Telkom campus in Bandung during the internship.</figcaption></figure></div></div><div class="exp-item"><h5 class="exp-item-t">Became a Technical Demonstrator for several technologies built by RIMS, explaining how each works and showing it live.</h5><p class="exp-p">A demonstrator stands between the engineers who built a technology and the people who will see it. My job was to understand each RIMS product well enough to explain it in plain words, run the demo smoothly and answer questions on the spot.</p><ul class="exp-list"><li>High-speed internet: demonstrated the connection and what it makes possible in practice.</li><li>Smart city: demonstrated how sensors and data are combined to monitor and manage conditions in a city.</li><li>Self-service health check: demonstrated a station where people can measure their own health indicators.</li><li>Other RIMS technologies too, adjusting each explanation to the audience.</li></ul><div class="exp-figs n1"><figure class="exp-fig"><img src="images/Experience/web/e1.jpg" alt="The High Speed Internet demonstration area." loading="lazy" /><figcaption>The High Speed Internet demonstration area.</figcaption></figure></div></div></div></article>
+<article class="exp-card exp-phase"><div class="exp-phase-head"><span class="exp-num">02</span><div><h3 class="ph3">RIMS Jakarta: building energy-efficiency project</h3><p class="exp-tag">Energy efficiency · Jakarta</p></div></div><p class="exp-p">In Jakarta I joined the RIMS team on a project to cut electricity use in buildings. The work covered the whole chain: research, device assembly, building surveys, night-time installation and reading the results on a dashboard.</p><h4 class="exp-h4">Research and preparation</h4><div class="exp-items"><div class="exp-item"><h5 class="exp-item-t">Researched electricity-measuring devices to be fitted to the building&#x27;s power supply, comparing what each can measure and how it connects to a server.</h5><p class="exp-p">Before buying or building anything, we compared candidates for measuring a building&#x27;s electricity: which quantities they read (such as voltage, current and power), how they are installed, and how they send data to a server. This choice decided what we could monitor later.</p><div class="exp-figs n1"><figure class="exp-fig p"><img src="images/Experience/web/riset1.jpg" alt="Measuring components laid out and tested at the workstation." loading="lazy" /><figcaption>Measuring components laid out and tested at the workstation.</figcaption></figure></div></div><div class="exp-item"><h5 class="exp-item-t">Joined preparation meetings before the measurements and building checks: choosing which buildings to work on, dividing the team, and planning the tools and equipment.</h5><p class="exp-p">Measuring a building needs planning. In the meetings we decided which buildings to start with, who would handle which floor or task, and which tools and devices each group had to bring, so the work on site would run without delays.</p><div class="exp-figs n1"><figure class="exp-fig"><img src="images/Experience/web/riset-3.jpg" alt="A preparation meeting with the team." loading="lazy" /><figcaption>A preparation meeting with the team.</figcaption></figure></div></div></div><h4 class="exp-h4">Device assembly and setup</h4><div class="exp-items"><div class="exp-item"><h5 class="exp-item-t">Assembled the power-measuring device and connected it to the server, so consumption could be monitored remotely.</h5><p class="exp-p">I assembled the measuring device from its components, wired it and configured it to send readings over the network. Then I connected it to the server and checked that its values arrived in the monitoring system before installation.</p><div class="exp-figs n1"><figure class="exp-fig p"><img src="images/Experience/web/riset2.jpg" alt="The assembled power-measuring device with its display and sensor cables." loading="lazy" /><figcaption>The assembled power-measuring device with its display and sensor cables.</figcaption></figure></div></div><div class="exp-item"><h5 class="exp-item-t">Prepared energy-saving devices such as smart plugs: labelled each one and flashed its firmware, which gives every device an identity in the device list on the server.</h5><p class="exp-p">Many identical plugs are useless if the server cannot tell them apart. I put a label on each unit and flashed its firmware so it registers under its own identity. Each one then appears in the device list and can be linked to the room or appliance it controls.</p><div class="exp-figs n1"><figure class="exp-fig"><img src="images/Experience/web/device.jpg" alt="The team preparing smart plugs together." loading="lazy" /><figcaption>The team preparing smart plugs together.</figcaption></figure></div></div></div><h4 class="exp-h4">Building survey</h4><div class="exp-items"><div class="exp-item"><h5 class="exp-item-t">Inspected the building&#x27;s cooling pumps, recording the type, power rating, brand and other specifications.</h5><p class="exp-p">The pumps of the cooling system are among a building&#x27;s biggest electrical loads. I went to each one and recorded its type, rated power, brand and other nameplate data, which became the basis for deciding where and how the chillers could be controlled.</p><div class="exp-figs n2"><figure class="exp-fig"><img src="images/Experience/web/building11.jpg" alt="Cooling pumps on the roof." loading="lazy" /><figcaption>Cooling pumps on the roof.</figcaption></figure><figure class="exp-fig"><img src="images/Experience/web/building1.jpg" alt="Outdoor chiller units on the roof." loading="lazy" /><figcaption>Outdoor chiller units on the roof.</figcaption></figure></div></div><div class="exp-item"><h5 class="exp-item-t">Mapped the rooms on every floor and building to mark where smart devices would go, and calculated the cooling each room needs according to Indonesian standards.</h5><p class="exp-p">On the layout of every room on each floor and in each building, which we were given, we marked the points where smart devices would be placed. From the room dimensions I calculated how much cooling each room needs according to Indonesian standards, so cooling can be matched to the room instead of guessed.</p><div class="exp-figs n1"><figure class="exp-fig"><img src="images/Experience/web/building2.jpg" alt="A floor plan of the building, used to mark where devices will go." loading="lazy" /><figcaption>A floor plan of the building, used to mark where devices will go.</figcaption></figure></div></div><div class="exp-item"><h5 class="exp-item-t">Checked rooms on site and did small studies of air humidity, temperature and lighting, and of how employees habitually use electricity.</h5><p class="exp-p">Numbers on paper are not enough, so I visited the rooms and noted air humidity, temperature and lighting. I also studied how employees use electricity day to day, for example when lights, air conditioning and electronics are on, because habits affect how much energy can be saved.</p><div class="exp-figs n2"><figure class="exp-fig"><img src="images/Experience/web/building3.jpg" alt="Checking a room on site with the building team." loading="lazy" /><figcaption>Checking a room on site with the building team.</figcaption></figure><figure class="exp-fig"><img src="images/Experience/web/building33.jpg" alt="With the building team after the site visit." loading="lazy" /><figcaption>With the building team after the site visit.</figcaption></figure></div></div></div><h4 class="exp-h4">Installation at night</h4><div class="exp-items"><div class="exp-item"><h5 class="exp-item-t">Prepared the installation, which was carried out at night when the building was empty or quiet, so the work would not disturb employees.</h5><p class="exp-p">Installing in an occupied office can interrupt people and equipment, so the work was done at night when the building was empty or quiet. Before that, everything was prepared: devices already labelled and configured, tools laid out, and a plan for each floor.</p><div class="exp-figs n1"><figure class="exp-fig"><img src="images/Experience/web/install1.jpg" alt="The team before the night installation." loading="lazy" /><figcaption>The team before the night installation.</figcaption></figure></div></div><div class="exp-item"><h5 class="exp-item-t">Installed smart breakers for the chillers on each floor.</h5><p class="exp-p">A smart breaker is a circuit breaker that can be switched and monitored through the system. Installed on the chiller of each floor, it lets the chiller turn on and off on a schedule instead of running all day, which is one of the main sources of the savings.</p><div class="exp-figs n1"><figure class="exp-fig p"><img src="images/Experience/web/install2.jpg" alt="Fitting a smart breaker inside a panel." loading="lazy" /><figcaption>Fitting a smart breaker inside a panel.</figcaption></figure></div></div><div class="exp-item"><h5 class="exp-item-t">Installed smart plugs on each floor and at several points, including on electronics that draw high power.</h5><p class="exp-p">Smart plugs were placed on each floor and at several points, especially on electronics that use a lot of power. Each plug can be scheduled or switched from the system, and its label matches its entry in the server&#x27;s device list, so it is always clear which appliance it controls.</p></div><div class="exp-item"><h5 class="exp-item-t">Installed the power-measuring device I had assembled, next to the three-phase electrical panel.</h5><p class="exp-p">The measuring device I assembled was installed beside the three-phase electrical panel, where it reads the building&#x27;s actual consumption on the three phases. Working near a panel meant checking connections carefully and following safety procedures together with the technical team.</p><div class="exp-figs n2"><figure class="exp-fig p"><img src="images/Experience/web/install4.jpg" alt="The lighting and socket panel before the work." loading="lazy" /><figcaption>The lighting and socket panel before the work.</figcaption></figure><figure class="exp-fig p"><img src="images/Experience/web/install44.jpg" alt="Inside the panel before installation." loading="lazy" /><figcaption>Inside the panel before installation.</figcaption></figure><figure class="exp-fig p"><img src="images/Experience/web/install444.jpg" alt="The panel door opened for installation." loading="lazy" /><figcaption>The panel door opened for installation.</figcaption></figure><figure class="exp-fig p"><img src="images/Experience/web/install4444.jpg" alt="The power-measuring devices running inside the panel." loading="lazy" /><figcaption>The power-measuring devices running inside the panel.</figcaption></figure></div></div></div><h4 class="exp-h4">Monitoring and results</h4><div class="exp-items"><div class="exp-item"><h5 class="exp-item-t">Watched the dashboard and tracked the energy-saving results from several buildings where efficiency measures had been applied.</h5><p class="exp-p">After installation I followed the dashboard, which shows consumption from the measuring devices and the state of the smart devices. We tracked how consumption changed in the buildings where efficiency measures were already running, to see whether the schedules were doing their job.</p><div class="exp-figs n1"><figure class="exp-fig"><img src="images/Experience/web/monitoring-and-result.jpg" alt="Following the energy dashboards on the monitoring wall." loading="lazy" /><figcaption>Following the energy dashboards on the monitoring wall.</figcaption></figure></div></div></div><div class="exp-result"><h4 class="exp-h4">Result and energy savings</h4><p class="exp-p">The energy savings came from automating the electrical loads, so equipment runs only when it is needed and every building can be followed on the dashboard.</p><div class="exp-items"><div class="exp-item"><h5 class="exp-item-t">Scheduled chillers</h5><p class="exp-p">The chillers on each floor, switched through smart breakers, run on a schedule set for when cooling is needed, so they no longer run through empty hours.</p></div><div class="exp-item"><h5 class="exp-item-t">Scheduled electronics</h5><p class="exp-p">High-power electronics on smart plugs are switched on and off by schedule, so they stop drawing power when nobody needs them.</p></div><div class="exp-item"><h5 class="exp-item-t">Seen in the numbers</h5><p class="exp-p">The measuring devices beside the panels report real consumption to the server, so the effect of the schedules can be followed on the dashboard for each building that applied them.</p></div><div class="exp-item"><h5 class="exp-item-t">Team recommendation</h5><p class="exp-p">The team also recommended to the building managers wall-mounted air conditioners suited to the needs of each room and floor.</p></div></div></div></article>
+<article class="exp-card exp-phase"><div class="exp-phase-head"><span class="exp-num">03</span><div><h3 class="ph3">Health measurement device: research and prototype</h3><p class="exp-tag">Research project · hospital request</p></div></div><p class="exp-p">A research-and-build project, made at the request of a hospital, for a device that checks a patient&#x27;s condition on the spot.</p><div class="exp-items"><div class="exp-item"><h5 class="exp-item-t">Researched and built a device that measures several health indicators, including blood pressure and blood oxygen with an oximeter.</h5><p class="exp-p">The device combines several sensors, including a blood-pressure measurement and an oximeter for blood oxygen. We researched how each measurement works and worked on combining them into one device that takes the readings together.</p><div class="exp-figs n2"><figure class="exp-fig p"><img src="images/Experience/web/health11.jpg" alt="The health-measurement device on the workbench." loading="lazy" /><figcaption>The health-measurement device on the workbench.</figcaption></figure><figure class="exp-fig p"><img src="images/Experience/web/health3.jpg" alt="Testing the device with the data on screen." loading="lazy" /><figcaption>Testing the device with the data on screen.</figcaption></figure></div></div><div class="exp-item"><h5 class="exp-item-t">The collected data is processed so the device gives a result immediately: whether the patient is healthy, tired or sick.</h5><p class="exp-p">Raw numbers are hard for a non-specialist to read. The collected data is processed with rules so the device concludes right away whether the patient is healthy, tired or sick, and shows that result together with the readings.</p></div><div class="exp-item"><h5 class="exp-item-t">The device is connected to a data dashboard that the hospital can use to follow the results.</h5><p class="exp-p">The device is linked to a data dashboard, so the hospital can see the results of each measurement. The dashboard is what turns a standalone device into a system the hospital can actually use.</p><div class="exp-figs n1"><figure class="exp-fig p"><img src="images/Experience/web/health1.jpg" alt="The data dashboard on screen during development." loading="lazy" /><figcaption>The data dashboard on screen during development.</figcaption></figure></div></div><div class="exp-item"><h5 class="exp-item-t">Recorded demo videos of the device in use to show how it works.</h5><p class="exp-p">To show the project to others, I recorded demo videos of the device in use: placing the sensors, taking a measurement and seeing the result appear. The videos let people who cannot try the device in person understand how it works.</p><div class="exp-figs n2"><figure class="exp-fig"><img src="images/Experience/web/health4.jpg" alt="Recording a demo of the device in use." loading="lazy" /><figcaption>Recording a demo of the device in use.</figcaption></figure><figure class="exp-fig"><img src="images/Experience/web/health44.jpg" alt="Showing the demo video to an audience." loading="lazy" /><figcaption>Showing the demo video to an audience.</figcaption></figure></div></div></div></article>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="exp3d.js" defer></script>
 </body>
 </html>

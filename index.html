@@ -226,6 +226,99 @@
       #statement { z-index:6; text-shadow:0 2px 14px rgba(6,28,50,.95); }
     }
   </style>
+  <!-- LEMARI 3D BERISI BOLA LOGO APLIKASI -->
+  <style id="lemari-css">
+    .lm-wrap { perspective:1300px; display:flex; flex-direction:column; align-items:center; }
+    .lm-scene { --W:330px; --H:216px; --D:84px; position:relative; width:var(--W); height:var(--H); transform-style:preserve-3d; transform:rotateX(var(--rx,-4deg)) rotateY(var(--ry,-12deg)); will-change:transform; }
+    .lm-box { position:absolute; inset:0; transform-style:preserve-3d; }
+    .lm-f { position:absolute; border:1px solid rgba(207,233,255,.55); }
+    .lm-back { left:0; top:0; width:var(--W); height:var(--H); transform:translateZ(calc(var(--D) / -2));
+      background:linear-gradient(rgba(95,212,255,.07) 1px, transparent 1px) 0 0/22px 22px, linear-gradient(90deg, rgba(95,212,255,.07) 1px, transparent 1px) 0 0/22px 22px, linear-gradient(#0b2746,#071a31); }
+    .lm-left, .lm-right { top:0; width:var(--D); height:var(--H); background:linear-gradient(90deg,#0e3158,#0a2542); }
+    .lm-left { left:calc(var(--D) / -2); transform:rotateY(-90deg); }
+    .lm-right { left:calc(var(--W) - var(--D) / 2); transform:rotateY(90deg); }
+    .lm-top, .lm-bot { left:0; width:var(--W); height:var(--D); background:linear-gradient(#17497a,#0f3763); }
+    .lm-top { top:calc(var(--D) / -2); transform:rotateX(90deg); }
+    .lm-bot { top:calc(var(--H) - var(--D) / 2); transform:rotateX(-90deg); }
+    .lm-sh { left:0; width:var(--W); height:var(--D); top:calc(var(--H) / 3 * var(--i) - var(--D) / 2); transform:rotateX(90deg); background:linear-gradient(#1a4f82,#0f3763); box-shadow:0 0 0 1px rgba(95,212,255,.15); }
+    .lm-fill { top:calc(var(--H) / 3 * var(--i)); left:calc(var(--W) * 4 / 5); width:calc(var(--W) / 5); height:calc(var(--H) / 3); transform:translateZ(calc(var(--D) / 2 - 2px)); background:repeating-linear-gradient(135deg, rgba(95,212,255,.06) 0 6px, transparent 6px 12px), linear-gradient(#123a65,#0b2a4a); }
+    .lm-row { position:absolute; left:0; width:100%; top:calc(var(--H) / 3 * var(--i)); height:calc(var(--H) / 3); display:flex; justify-content:center; align-items:flex-end; gap:7px; padding-bottom:9px; transform:translateZ(12px); }
+    .lm-div { top:calc(var(--H) / 3 * var(--i)); width:60px; height:calc(var(--H) / 3); left:calc(var(--W) * var(--k) / var(--n) - 30px); transform:translateZ(-12px) rotateY(90deg); background:linear-gradient(90deg,#0e3158,#0a2542); }
+    .lm-row { display:grid !important; grid-template-columns:repeat(5,1fr); justify-items:center; gap:0 !important; }
+    .lm-ball { position:relative; flex:none; width:54px; height:54px; padding:0; border:0; border-radius:50%; background:none; cursor:pointer; transition:transform .3s cubic-bezier(.3,1.6,.5,1); -webkit-tap-highlight-color:transparent; }
+    .lm-ball::before { content:''; position:absolute; left:12%; right:12%; bottom:-5px; height:9px; border-radius:50%; background:rgba(0,0,0,.55); filter:blur(4px); transition:transform .3s, opacity .3s; }
+    .lm-ball i { position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 32% 26%, #fff 0, #f3f8fc 26%, #cddbe9 62%, #8aa3bb 100%); box-shadow:inset -6px -8px 14px rgba(20,50,80,.38), inset 2px 2px 5px rgba(255,255,255,.7); }
+    .lm-ball img { position:absolute; left:50%; top:52%; width:52%; height:52%; transform:translate(-50%,-50%); object-fit:contain; pointer-events:none; filter:drop-shadow(0 1px 1px rgba(0,0,0,.18)); }
+    .lm-ball::after { content:''; position:absolute; left:17%; top:9%; width:36%; height:24%; border-radius:50%; background:linear-gradient(rgba(255,255,255,.85), rgba(255,255,255,0)); transform:rotate(-28deg); pointer-events:none; }
+    .lm-ball:hover, .lm-ball:focus-visible { transform:translateY(-9px) scale(1.1); outline:none; }
+    .lm-ball:hover::before, .lm-ball:focus-visible::before { transform:scale(.7); opacity:.5; }
+    .lm-ball.pop { animation:lmPop .5s ease; }
+    @keyframes lmPop { 40% { transform:translateY(-18px) scale(1.14) rotate(-8deg); } 70% { transform:translateY(-2px) scale(.97); } }
+    .lm-floor { position:absolute; left:-30px; right:-30px; bottom:-34px; height:56px; border-radius:50%; background:radial-gradient(ellipse at center, rgba(0,0,0,.5), transparent 70%); transform:translateZ(-60px) rotateX(70deg); pointer-events:none; }
+    .lm-cap { margin-top:3.2rem; min-height:1.4em; font:500 11px 'JetBrains Mono',monospace; letter-spacing:.2em; text-transform:uppercase; color:#9fb4c8; text-align:center; }
+    .lm-cap.on { color:#5fd4ff; }
+    /* --- Tampilan kayu (menimpa gaya awal) --- */
+    .lm-scene { --wood:#c58a52; --wood2:#a86f3b; --grain:repeating-linear-gradient(90deg, rgba(70,38,14,.13) 0 2px, transparent 2px 9px, rgba(255,235,200,.05) 9px 11px, transparent 11px 17px); }
+    .lm-left, .lm-right, .lm-top, .lm-bot, .lm-sh, .lm-div, .lm-fill, .lm-lip, .lm-cap2 { border:0; }
+    .lm-left, .lm-right { background:var(--grain), linear-gradient(90deg,#8e5a2c,#9b6532); }
+    .lm-top { background:var(--grain), linear-gradient(#d9a468,#c58a52); }
+    .lm-bot { background:var(--grain), linear-gradient(#7a4b22,#8e5a2c); }
+    .lm-sh { background:var(--grain), linear-gradient(#d3995f,#b37a45); }
+    .lm-div { width:var(--D); left:calc(var(--W) * var(--k) / var(--n) - var(--D) / 2); transform:rotateY(90deg); background:var(--grain), linear-gradient(90deg,#a56d39,#b98046); }
+    .lm-back { border:0; background:radial-gradient(ellipse at 50% 35%, #18497a 0, #0d3059 55%, #071d38 100%); box-shadow:inset 0 0 40px rgba(0,0,0,.45); }
+    .lm-fill { background:var(--grain), linear-gradient(135deg,#c58a52,#a86f3b); box-shadow:inset 0 0 0 5px rgba(80,44,16,.35), inset 0 0 0 6px rgba(255,230,190,.25); }
+    .lm-front { left:-11px; top:-11px; width:calc(var(--W) + 22px); height:calc(var(--H) + 38px); box-sizing:border-box; border:11px solid var(--wood) !important; border-bottom-width:27px !important; border-radius:3px; background:none; transform:translateZ(calc(var(--D) / 2)); pointer-events:none;
+      border-image:none; box-shadow:inset 0 0 0 1.5px rgba(70,38,14,.5), 0 0 0 1.5px rgba(70,38,14,.45); }
+    .lm-lip { left:0; width:var(--W); height:7px; top:calc(var(--H) / 3 * var(--i) - 3.5px); background:var(--grain), linear-gradient(#dba96e,#b9824c); transform:translateZ(calc(var(--D) / 2)); box-shadow:0 1px 0 rgba(70,38,14,.45); }
+    .lm-cap2 { width:7px; height:calc(var(--H) / 3); top:calc(var(--H) / 3 * var(--i)); left:calc(var(--W) * var(--k) / var(--n) - 3.5px); background:linear-gradient(90deg,#b9824c,#d3995f,#b9824c); transform:translateZ(calc(var(--D) / 2)); }
+    .lm-row { transform:translateZ(30px); }
+    .lm-ball::before { background:rgba(20,10,0,.6); }
+    /* --- Bola berwarna sesuai merek, logo putih --- */
+    .lm-ball i { background:radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--c) 62%, #fff) 0, color-mix(in srgb, var(--c) 88%, #fff) 20%, var(--c) 48%, color-mix(in srgb, var(--c) 58%, #000) 100%); box-shadow:inset -6px -8px 14px rgba(0,0,0,.32), inset 2px 2px 5px rgba(255,255,255,.4); }
+    .lm-ball img { filter:brightness(0) invert(1) drop-shadow(0 1px 1.5px rgba(0,0,0,.35)); width:56%; height:56%; }
+    .lm-ball::after { background:linear-gradient(rgba(255,255,255,.7), rgba(255,255,255,0)); }
+    /* --- Kayu walnut pekat dan realistis --- */
+    .lm-scene { --wood:#6b3a1c;
+      --gh:repeating-linear-gradient(90deg, rgba(20,8,0,.30) 0 1px, transparent 1px 5px, rgba(255,200,140,.07) 5px 6px, transparent 6px 13px, rgba(20,8,0,.18) 13px 14px, transparent 14px 23px),
+           repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 9px, transparent 9px 31px, rgba(255,190,130,.06) 31px 40px, transparent 40px 61px);
+      --gv:repeating-linear-gradient(0deg, rgba(20,8,0,.30) 0 1px, transparent 1px 5px, rgba(255,200,140,.07) 5px 6px, transparent 6px 13px, rgba(20,8,0,.18) 13px 14px, transparent 14px 23px),
+           repeating-linear-gradient(0deg, rgba(0,0,0,.10) 0 9px, transparent 9px 31px, rgba(255,190,130,.06) 31px 40px, transparent 40px 61px); }
+    .lm-left, .lm-right { background:var(--gv), linear-gradient(90deg,#4a2510,#5a2f16); }
+    .lm-top { background:var(--gv), linear-gradient(#8a4f28,#6f3d1d); }
+    .lm-bot { background:var(--gv), linear-gradient(#3e1f0d,#4a2510); }
+    .lm-sh { background:var(--gv), linear-gradient(#80482a,#5f3318); }
+    .lm-div { background:var(--gh), linear-gradient(90deg,#5a2f16,#6d3a1b); }
+    .lm-fill { background:radial-gradient(ellipse at 40% 30%, rgba(255,190,130,.14), transparent 60%), var(--gh), linear-gradient(135deg,#74401f,#552a13); box-shadow:inset 0 0 0 5px rgba(20,8,0,.35), inset 0 0 0 6px rgba(255,200,150,.18), inset 0 0 14px rgba(0,0,0,.45); }
+    .lm-front { border:11px solid #6b3a1c !important; border-bottom-width:27px !important; border-image:none;
+      box-shadow:inset 0 0 0 1.5px rgba(15,5,0,.65), 0 0 0 1.5px rgba(15,5,0,.6), inset 0 2px 0 rgba(255,200,150,.18); }
+    .lm-lip { background:var(--gv), linear-gradient(#8d5229,#69371a); box-shadow:0 1px 0 rgba(15,5,0,.6), inset 0 1px 0 rgba(255,200,150,.2); }
+    .lm-cap2 { background:linear-gradient(90deg,#5a2f16,#7a4524 50%,#5a2f16); box-shadow:inset 0 0 0 1px rgba(15,5,0,.35); }
+    .lm-back { background:radial-gradient(ellipse at 50% 35%, #123f6c 0, #0a2a4e 55%, #05172e 100%); box-shadow:inset 0 0 50px rgba(0,0,0,.6); }
+    /* --- Papan belakang kayu solid (tidak tembus) --- */
+    .lm-back { background:radial-gradient(ellipse at 50% 30%, rgba(255,190,130,.10), transparent 65%), var(--gv), linear-gradient(#3a1d0c,#2b1508); box-shadow:inset 0 0 60px rgba(0,0,0,.65); backface-visibility:visible; }
+    .lm-back::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg, rgba(0,0,0,.35), transparent 18%, transparent 82%, rgba(0,0,0,.35)); }
+    .lm-cap { display:flex; align-items:center; justify-content:center; min-height:2.6rem; }
+    .lm-cap span { display:inline-block; padding:.45rem 1.1rem; border-radius:99px; border:1px solid transparent; transition:background .2s, color .2s, box-shadow .2s, transform .25s cubic-bezier(.3,1.6,.5,1); }
+    .lm-cap.on span { font-size:13px; font-weight:700; letter-spacing:.14em; color:#fff; background:color-mix(in srgb, var(--c) 78%, #000); border-color:color-mix(in srgb, var(--c) 60%, #fff); box-shadow:0 6px 18px -4px var(--c), inset 0 1px 0 rgba(255,255,255,.35); transform:translateY(-2px) scale(1.06); }
+    /* --- Bola lebih 3D: shading, pantulan cahaya kayu, kilau, logo ikut bergeser --- */
+    .lm-ball i { background:radial-gradient(circle at 31% 24%, color-mix(in srgb, var(--c) 35%, #fff) 0, color-mix(in srgb, var(--c) 78%, #fff) 13%, var(--c) 40%, color-mix(in srgb, var(--c) 62%, #000) 76%, color-mix(in srgb, var(--c) 30%, #000) 100%);
+      box-shadow:inset -7px -9px 14px rgba(0,0,0,.38), inset 3px 3px 6px rgba(255,255,255,.28), 0 1px 0 rgba(255,255,255,.08); }
+    .lm-ball b { position:absolute; inset:0; border-radius:50%; pointer-events:none; overflow:hidden;
+      background:radial-gradient(circle at 50% 50%, transparent 50%, rgba(0,0,0,.30) 100%), radial-gradient(ellipse at 52% 112%, rgba(255,175,105,.6) 0, rgba(255,175,105,0) 48%); box-shadow:inset 0 -2px 4px rgba(255,190,130,.28); }
+    .lm-ball b::before { content:''; position:absolute; left:calc(14% + var(--px,0) * -3%); top:5%; width:58%; height:36%; border-radius:55% 55% 50% 50% / 70% 70% 40% 40%; background:linear-gradient(rgba(255,255,255,.42), rgba(255,255,255,0)); transform:rotate(-24deg); }
+    .lm-ball::after { left:calc(21% + var(--px,0) * -3%); top:13%; width:22%; height:14%; background:radial-gradient(ellipse, #fff 0, rgba(255,255,255,.85) 38%, rgba(255,255,255,0) 74%); filter:blur(.5px); transform:rotate(-30deg); z-index:2; }
+    .lm-ball img { transform:translate(calc(-50% + var(--px,0) * -2.5px), -50%) scaleX(.97); filter:brightness(0) invert(1) drop-shadow(0 1.5px 0 rgba(0,0,0,.28)) drop-shadow(0 0 3px rgba(0,0,0,.25)); }
+    .lm-ball::before { background:rgba(15,6,0,.7); left:8%; right:8%; bottom:-6px; height:11px; filter:blur(4.5px); }
+    @media (min-width:1024px){ .lm-scene { scale:1.02; margin:1.5rem 0; } }
+    @media (min-width:1360px){ .lm-scene { scale:1.18; } }
+    @media (min-width:1600px){ .lm-scene { scale:1.38; margin:2.4rem 0; } }
+    @media (max-width:480px){ .lm-scene { transform-origin:center top; scale:.86; margin-bottom:-24px; } }
+    @media (prefers-reduced-motion:reduce){ .lm-ball { transition:none; } }
+  </style>
+  <!-- SLIDE EXPERIENCE -->
+  <style id="exp-slide-css">
+    .exp-num { flex:none; width:2.4rem; height:2.4rem; border-radius:50%; display:grid; place-items:center; font:600 .8rem 'JetBrains Mono',monospace; color:#fff; border:1px solid rgba(95,212,255,.7); background:rgba(95,212,255,.12); }
+  </style>
   <!-- SKILL BERBENTUK PUZZLE -->
   <style id="puzzle">
     #pills { position:relative; }
@@ -310,11 +403,87 @@
     .detail-wrap { display:grid; grid-template-rows:0fr; opacity:0; margin-top:-1.5rem; transition:grid-template-rows .55s cubic-bezier(.22,1,.36,1), opacity .4s ease, margin-top .55s cubic-bezier(.22,1,.36,1); }
     .detail-wrap.buka { grid-template-rows:1fr; opacity:1; margin-top:0; }
     .detail-isi { overflow:hidden; min-height:0; }
+    #detailExpBtn:not([aria-expanded="true"]) ~ a { display:none; }
+    #detailExpBtn[aria-expanded="true"] ~ a { animation:pjIn .5s .25s both; }
     .detail-btn .d-tutup { display:none; }
     .detail-btn[aria-expanded="true"] .d-buka { display:none; }
     .detail-btn[aria-expanded="true"] .d-tutup { display:inline; }
     .detail-chevron { transition:transform .4s cubic-bezier(.3,1.4,.5,1); }
     .detail-btn[aria-expanded="true"] .detail-chevron { transform:rotate(180deg); }
+  </style>
+  <style id="proj-slide-css">
+    .pj-stage { position:relative; margin:3rem auto 0; width:100%; --ch:25rem; --gp:1.1rem; height:calc(var(--ch) + 1.2rem); container-type:inline-size; cursor:pointer; transition:height .6s cubic-bezier(.2,.8,.2,1); outline:none; }
+    .pj-stage:focus-visible { outline:2px solid #5fd4ff; outline-offset:6px; border-radius:1rem; }
+    .pj-stage.open { cursor:default; }
+    .pc { --cw:min(15rem,78vw); position:absolute; left:50%; top:.6rem; width:var(--cw); height:var(--ch); margin-left:calc(var(--cw) / -2); z-index:calc(10 - var(--i)); display:flex; flex-direction:column; overflow:hidden; border-radius:1.1rem; background:rgba(8,34,62,.96); border:1px solid rgba(159,214,255,.4); box-shadow:0 14px 34px rgba(2,10,22,.5); text-align:left;
+      --k:calc(var(--i) - 2.5); transform:translate(calc(var(--k) * 1rem), calc(var(--k) * .28rem)) rotate(calc(var(--k) * 2.2deg)); transition:transform .8s cubic-bezier(.2,.8,.2,1), box-shadow .4s; }
+    .pc-img { position:relative; flex:none; aspect-ratio:5/4; display:grid; place-items:center; overflow:hidden; border-bottom:1px solid rgba(159,214,255,.25);
+      background:
+        radial-gradient(ellipse 55% 45% at 50% 52%, rgba(95,212,255,.30) 0, rgba(95,212,255,0) 70%),
+        linear-gradient(rgba(159,214,255,.10) 1px, transparent 1px) 0 0 / 22px 22px,
+        linear-gradient(90deg, rgba(159,214,255,.10) 1px, transparent 1px) 0 0 / 22px 22px,
+        linear-gradient(180deg, #0f3157 0, #08203b 100%); }
+    .pc-img::after { content:''; position:absolute; left:18%; right:18%; bottom:9%; height:12%; border-radius:50%; background:radial-gradient(ellipse at center, rgba(0,8,20,.55) 0, rgba(0,8,20,0) 70%); z-index:0; }
+    .pc-img img { position:relative; z-index:1; }
+    .pc-img img { width:100%; height:100%; object-fit:contain; display:block; }
+    .pc-body { padding:.85rem 1rem 1rem; display:flex; flex-direction:column; gap:.3rem; min-height:0; }
+    .pc-meta { font:500 .62rem 'JetBrains Mono',monospace; letter-spacing:.12em; text-transform:uppercase; color:#5fd4ff; }
+    .pc-t { font:600 1.02rem/1.25 'Bricolage Grotesque',sans-serif; color:#fff; }
+    .pc-d { font-size:.76rem; line-height:1.5; color:#b4cfe6; }
+    .pj-stage:not(.open):hover .pc { box-shadow:0 18px 40px rgba(2,10,22,.6), 0 0 0 1px rgba(95,212,255,.35); }
+    .pj-frame { --cw:min(15rem,78vw); --o:calc(var(--gp) * .36); position:absolute; left:50%; top:calc(.6rem - var(--o)); width:calc(var(--cw) + 2 * var(--o)); height:calc(var(--ch) + 2 * var(--o)); margin-left:calc((var(--cw) + 2 * var(--o)) / -2); z-index:1; border-radius:1.5rem; border:1px solid rgba(159,214,255,.38); background:rgba(159,214,255,.05); opacity:0; pointer-events:none; transition:opacity .5s .3s; }
+    .pj-stage.open .pj-frame { opacity:1; }
+    .pj-actions { margin-top:1.4rem; min-height:3.2rem; display:flex; justify-content:center; align-items:center; text-align:center; }
+    .pj-more { display:none; align-items:center; gap:1rem; flex-wrap:wrap; justify-content:center; }
+    .pj-stage.open ~ .pj-actions .pj-hint, .pj-open .pj-hint { display:none; }
+    .pj-open .pj-more { display:flex; animation:pjIn .6s .45s both; }
+    @keyframes pjIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+    @media (min-width:900px) {
+      .pc, .pj-frame { --cw:clamp(9rem, calc((100cqw - 5 * var(--gp)) / 6), 15rem); --step:min(calc(var(--cw) + var(--gp)), calc((100cqw - var(--cw)) / 5)); }
+      .pj-frame { width:calc(var(--step) + var(--cw) + 2 * var(--o)); margin-left:calc((var(--step) + var(--cw) + 2 * var(--o)) / -2); transform:translateX(calc((2 * var(--p) - 2) * var(--step))); }
+      .pj-stage.open .pc { transform:translate(calc((var(--i) - 2.5) * var(--step)), 0) rotate(0deg); }
+      .pj-stage.open .pc:hover { translate:0 -10px; z-index:30; box-shadow:0 20px 44px rgba(2,10,22,.6), 0 0 0 1px rgba(95,212,255,.4); }
+    }
+    @media (min-width:900px) and (max-width:1399px) { .pj-stage { --ch:30rem; } }
+    @media (max-width:899px) {
+      .pj-stage.open { height:calc(6 * var(--ch) + 5 * var(--gp) + 1.2rem); }
+      .pj-frame { height:calc(2 * var(--ch) + var(--gp) + 2 * var(--o)); width:calc(var(--cw) + 2 * var(--o)); margin-left:calc((var(--cw) + 2 * var(--o)) / -2); transform:translateY(calc(var(--p) * 2 * (var(--ch) + var(--gp)))); }
+      .pj-stage.open .pc { transform:translate(0, calc(var(--i) * (var(--ch) + var(--gp)))) rotate(0deg); }
+    }
+    @media (prefers-reduced-motion:reduce) { .pc, .pj-stage { transition:none; } .pj-open .pj-more { animation:none; } }
+  </style>
+  <style id="org-slide-css">
+    .og-list { margin:3.5rem auto 0; max-width:70rem; }
+    .og-row { --W:10.5rem; --H:calc(var(--W) / .778); --D:calc(var(--W) * .2); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) 3rem minmax(0,1.25fr); grid-template-areas:"book year mid name"; align-items:center; column-gap:1rem; min-height:calc(var(--H) + 4rem); }
+    .og-bookwrap { grid-area:book; justify-self:center; perspective:1100px; padding:1.6rem 1.5rem 1.2rem; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+    .og-bookwrap.drag { cursor:grabbing; }
+    .og-tilt { width:var(--W); height:var(--H); transform-origin:0 100%; transform:rotate(-13deg); filter:drop-shadow(0 16px 18px rgba(2,10,22,.5)); }
+    .og-book { position:relative; width:100%; height:100%; transform-style:preserve-3d; transform:rotateX(var(--rx,-6deg)) rotateY(var(--ry,-28deg)); }
+    .og-book i { position:absolute; display:block; backface-visibility:hidden; background-image:var(--sheet); background-repeat:no-repeat; background-size:auto 100%; }
+    .og-f { inset:0; background-position:right center; transform:translateZ(calc(var(--D) / 2)); border-radius:2px 6px 6px 2px; box-shadow:inset 3px 0 6px rgba(0,0,0,.35); }
+    .og-b { inset:0; background-position:left center; transform:rotateY(180deg) translateZ(calc(var(--D) / 2)); }
+    .og-s { top:0; height:100%; width:var(--D); left:calc(50% - var(--D) / 2); background-position:center; transform:rotateY(-90deg) translateZ(calc(var(--W) / 2)); }
+    .og-p { top:1.5%; height:97%; width:var(--D); left:calc(50% - var(--D) / 2); background:repeating-linear-gradient(0deg,#efe3c6 0 2px,#d9c9a2 2px 3px) !important; transform:rotateY(90deg) translateZ(calc(var(--W) / 2 - 1px)); }
+    .og-t, .og-u { left:1.5%; width:97%; height:var(--D); background:repeating-linear-gradient(90deg,#efe3c6 0 2px,#d9c9a2 2px 3px) !important; }
+    .og-t { top:calc(50% - var(--D) / 2); transform:rotateX(90deg) translateZ(calc(var(--H) / 2 - 1px)); }
+    .og-u { top:calc(50% - var(--D) / 2); transform:rotateX(-90deg) translateZ(calc(var(--H) / 2 - 1px)); }
+    .og-year { grid-area:year; justify-self:center; text-align:right; font:800 clamp(1.5rem,3.3vw,2.7rem)/1 'Bricolage Grotesque',sans-serif; letter-spacing:-.01em; color:#eaf6ff; }
+    .og-mid { grid-area:mid; position:relative; align-self:stretch; display:grid; place-items:center; }
+    .og-mid::before { content:''; position:absolute; left:calc(50% - 1px); width:2px; top:0; bottom:0; background:rgba(159,214,255,.22); transition:background .5s; }
+    .og-row:first-child .og-mid::before { top:50%; } .og-row:last-child .og-mid::before { bottom:50%; }
+    .og-dot { position:relative; z-index:1; width:14px; height:14px; border-radius:50%; background:#0a2745; border:2px solid rgba(159,214,255,.55); transition:background .4s, box-shadow .4s, border-color .4s; }
+    .og-row.on .og-mid::before { background:linear-gradient(#5fd4ff,#5fd4ff); box-shadow:0 0 10px rgba(95,212,255,.6); }
+    .og-row.on .og-dot { background:#5fd4ff; border-color:#cfeeff; box-shadow:0 0 14px 3px rgba(95,212,255,.7); }
+    .og-name { grid-area:name; }
+    .og-name h3 { font:600 clamp(1.05rem,1.8vw,1.45rem)/1.25 'Bricolage Grotesque',sans-serif; color:#fff; }
+    .og-name p { margin-top:.4rem; font-size:.9rem; line-height:1.5; color:#9fc3e0; }
+    @media (max-width:700px) {
+      .og-row { --W:6.2rem; grid-template-columns:auto 2rem minmax(0,1fr); grid-template-areas:"book mid year" "book mid name"; align-items:center; align-content:center; row-gap:.25rem; }
+      .og-bookwrap { grid-row:1 / span 2; padding:1rem .8rem .6rem; }
+      .og-mid { grid-row:1 / span 2; }
+      .og-year { justify-self:start; text-align:left; align-self:end; font-size:1.35rem; }
+      .og-name { align-self:start; }
+    }
   </style>
 </head>
 
@@ -389,9 +558,9 @@
       <ul class="hidden lg:flex items-center gap-6 text-sm">
         <li><a class="nav-link" href="#about">About</a></li>
         <li><a class="nav-link" href="#education">Education</a></li>
-        <li><a class="nav-link" href="#organization">Organization</a></li>
         <li><a class="nav-link" href="#experience">Experience</a></li>
-        <li><a class="nav-link" href="#projects">Projects</a></li>
+        <li><a class="nav-link" href="#projects-slide">Projects</a></li>
+        <li><a class="nav-link" href="#organization-slide">Organization</a></li>
         <li><a class="nav-link" href="#others">Others</a></li>
       </ul>
       <div class="flex items-center gap-2">
@@ -404,9 +573,9 @@
     <ul id="mobileMenu" class="hidden glass mt-2 w-56 rounded-3xl p-5 flex-col gap-3 text-sm bg-black/70 lg:hidden pointer-events-auto">
       <li><a href="#about">About</a></li>
       <li><a href="#education">Education</a></li>
-      <li><a href="#organization">Organization</a></li>
       <li><a href="#experience">Work Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
+      <li><a href="#projects-slide">Projects</a></li>
+      <li><a href="#organization-slide">Organization</a></li>
       <li><a href="#others">Others</a></li>
       <li><a href="#contact" class="text-red font-semibold">Contact</a></li>
     </ul>
@@ -430,7 +599,7 @@
             I'm <b class="text-white">Teddy Khairunnas Saputra</b> — Electrical Engineering graduate from UMY (GPA 3.87/4.00) working across electrical power, industrial automation, robotics, and IoT-based systems.
           </p>
           <div class="hero-anim d4 mt-8 flex flex-wrap gap-3">
-            <a href="#projects" class="px-6 py-3 rounded-full bg-cream text-black font-semibold hover:bg-white transition">View work</a>
+            <a href="#projects-slide" class="px-6 py-3 rounded-full bg-cream text-black font-semibold hover:bg-white transition">View work</a>
             <a href="#contact" class="px-6 py-3 rounded-full border border-cream/60 text-cream font-semibold hover:bg-cream hover:text-black transition">Get in touch</a>
             <a href="images/CV_Teddy%20khairunas_Electrical%20engineer.pdf" download="CV_Teddy Khairunnas Saputra_Electrical Engineer.pdf" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-red text-white font-semibold hover:bg-white hover:text-black transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg><span>Download CV</span></a>
           </div>
@@ -466,14 +635,14 @@
     <section id="about" class="relative py-24">
       <div class="glow-red w-[520px] h-[520px] -right-48 top-0"></div>
       <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-12">
-        <div class="reveal">
+        <div class="reveal lg:flex lg:flex-col">
           <p class="eyebrow"><b>01</b> About</p>
-          <h2 class="font-display font-extrabold text-4xl sm:text-6xl text-white leading-[1] tracking-tight mt-6">
+          <h2 class="relative z-10 font-display font-extrabold text-4xl sm:text-5xl text-white leading-[1] tracking-tight mt-6" style="text-shadow:0 2px 18px rgba(0,0,0,.55)">
             Functional, <span class="accent">reliable</span> engineering that adds value.
           </h2>
-          <figure class="mt-8 w-48 sm:w-56 glass rounded-xl p-2">
-            <img src="images/Pas%20Photo.jpg" alt="Pas foto Teddy Khairunnas Saputra" class="w-full aspect-[3/4] object-cover rounded-lg" loading="lazy" />
-            <figcaption class="font-mono text-[11px] tracking-widest uppercase text-neutral-400 text-center pt-2 pb-1">Teddy K. Saputra</figcaption>
+          <figure id="fotoAbout" class="relative z-0 -mt-3 sm:-mt-6 w-64 sm:w-80 glass rounded-xl p-2 lg:flex-1 lg:flex lg:flex-col lg:min-h-0">
+            <div class="relative w-full aspect-[2/3] lg:aspect-auto lg:flex-1 lg:min-h-[260px]"><img src="images/Pas%20Photo.jpg" alt="Pas foto Teddy Khairunnas Saputra" class="absolute inset-0 w-full h-full object-cover object-top rounded-lg" loading="lazy" /></div>
+            <figcaption class="font-mono text-[11px] tracking-widest uppercase text-neutral-400 text-center pt-2 pb-1 whitespace-nowrap overflow-hidden">Teddy K. Saputra</figcaption>
           </figure>
         </div>
         <div class="reveal space-y-5 leading-relaxed">
@@ -495,7 +664,20 @@
 
     <!-- SKILL PILLS -->
     <section class="relative py-20 overflow-hidden">
-      <div class="max-w-4xl mx-auto px-5">
+      <div class="max-w-7xl mx-auto px-5 grid lg:grid-cols-2 gap-10 lg:gap-8 items-center">
+        <div class="lm-wrap">
+          <div id="lemari" class="lm-scene" aria-label="Software and tools I have used">
+            <div class="lm-box">
+              <div class="lm-f lm-back"></div><div class="lm-f lm-left"></div><div class="lm-f lm-right"></div>
+              <div class="lm-f lm-top"></div><div class="lm-f lm-bot"></div>
+              <div class="lm-f lm-sh" style="--i:1"></div><div class="lm-f lm-sh" style="--i:2"></div>
+              <div class="lm-f lm-div" style="--i:0;--k:1;--n:5"></div><div class="lm-f lm-div" style="--i:0;--k:2;--n:5"></div><div class="lm-f lm-div" style="--i:0;--k:3;--n:5"></div><div class="lm-f lm-div" style="--i:0;--k:4;--n:5"></div><div class="lm-f lm-div" style="--i:1;--k:1;--n:5"></div><div class="lm-f lm-div" style="--i:1;--k:2;--n:5"></div><div class="lm-f lm-div" style="--i:1;--k:3;--n:5"></div><div class="lm-f lm-div" style="--i:1;--k:4;--n:5"></div><div class="lm-f lm-div" style="--i:2;--k:1;--n:5"></div><div class="lm-f lm-div" style="--i:2;--k:2;--n:5"></div><div class="lm-f lm-div" style="--i:2;--k:3;--n:5"></div><div class="lm-f lm-div" style="--i:2;--k:4;--n:5"></div><div class="lm-f lm-fill" style="--i:1"></div><div class="lm-f lm-fill" style="--i:2"></div><div class="lm-f lm-front"></div><div class="lm-f lm-lip" style="--i:1"></div><div class="lm-f lm-lip" style="--i:2"></div><div class="lm-f lm-cap2" style="--i:0;--k:1;--n:5"></div><div class="lm-f lm-cap2" style="--i:0;--k:2;--n:5"></div><div class="lm-f lm-cap2" style="--i:0;--k:3;--n:5"></div><div class="lm-f lm-cap2" style="--i:0;--k:4;--n:5"></div><div class="lm-f lm-cap2" style="--i:1;--k:1;--n:5"></div><div class="lm-f lm-cap2" style="--i:1;--k:2;--n:5"></div><div class="lm-f lm-cap2" style="--i:1;--k:3;--n:5"></div><div class="lm-f lm-cap2" style="--i:1;--k:4;--n:5"></div><div class="lm-f lm-cap2" style="--i:2;--k:1;--n:5"></div><div class="lm-f lm-cap2" style="--i:2;--k:2;--n:5"></div><div class="lm-f lm-cap2" style="--i:2;--k:3;--n:5"></div><div class="lm-f lm-cap2" style="--i:2;--k:4;--n:5"></div><div class="lm-row" style="--i:0"><button type="button" class="lm-ball" data-n="Arduino" style="--c:#00878F" aria-label="Arduino"><i></i><img src="images/logos/arduino.svg" alt="Arduino" loading="lazy" draggable="false"><b></b></button><button type="button" class="lm-ball" data-n="Blynk" style="--c:#23C48E" aria-label="Blynk"><i></i><img src="images/logos/blynk.svg" alt="Blynk" loading="lazy" draggable="false"><b></b></button><button type="button" class="lm-ball" data-n="Blender" style="--c:#E87D0D" aria-label="Blender"><i></i><img src="images/logos/blender.svg" alt="Blender" loading="lazy" draggable="false"><b></b></button><button type="button" class="lm-ball" data-n="AutoCAD" style="--c:#E51050" aria-label="AutoCAD"><i></i><img src="images/logos/autocad.svg" alt="AutoCAD" loading="lazy" draggable="false"><b></b></button><button type="button" class="lm-ball" data-n="CX-Programmer" style="--c:#005EB8" aria-label="CX-Programmer"><i></i><img src="images/logos/cx.svg" alt="CX-Programmer" loading="lazy" draggable="false"><b></b></button></div><div class="lm-row" style="--i:1"><button type="button" class="lm-ball" data-n="VS Code" style="--c:#007ACC" aria-label="VS Code"><i></i><img src="images/logos/vscode.svg" alt="VS Code" loading="lazy" draggable="false"><b></b></button><button type="button" class="lm-ball" data-n="Claude" style="--c:#D97757" aria-label="Claude"><i></i><img src="images/logos/claude.svg" alt="Claude" loading="lazy" draggable="false"><b></b></button><button type="button" class="lm-ball" data-n="Cisco Packet Tracer" style="--c:#1BA0D7" aria-label="Cisco Packet Tracer"><i></i><img src="images/logos/cisco.svg" alt="Cisco Packet Tracer" loading="lazy" draggable="false"><b></b></button><button type="button" class="lm-ball" data-n="Excel" style="--c:#217346" aria-label="Excel"><i></i><img src="images/logos/excel.svg" alt="Excel" loading="lazy" draggable="false"><b></b></button></div><div class="lm-row" style="--i:2"><button type="button" class="lm-ball" data-n="Proteus" style="--c:#1C79B3" aria-label="Proteus"><i></i><img src="images/logos/proteus.svg" alt="Proteus" loading="lazy" draggable="false"><b></b></button><button type="button" class="lm-ball" data-n="MATLAB" style="--c:#E16737" aria-label="MATLAB"><i></i><img src="images/logos/matlab.svg" alt="MATLAB" loading="lazy" draggable="false"><b></b></button><button type="button" class="lm-ball" data-n="Linux" style="--c:#33363b" aria-label="Linux"><i></i><img src="images/logos/linux.svg" alt="Linux" loading="lazy" draggable="false"><b></b></button><button type="button" class="lm-ball" data-n="ROS 2" style="--c:#22314E" aria-label="ROS 2"><i></i><img src="images/logos/ros.svg" alt="ROS 2" loading="lazy" draggable="false"><b></b></button></div>
+            </div>
+            <div class="lm-floor"></div>
+          </div>
+          <p class="lm-cap"><span id="lmNama">Tools I have used</span></p>
+        </div>
+        <div>
         <p class="eyebrow justify-center before:hidden mb-8"><b>//</b> Technical Skills</p>
         <div id="pills" class="flex flex-wrap justify-center gap-3 sm:gap-4">
           <span class="pill">Electrical Installation</span>
@@ -513,6 +695,7 @@
           <span class="pill">Hardware Integration</span>
           <span class="pill hot">Energy Efficiency</span>
           <span class="pill">Basic Circuit Analysis</span>
+        </div>
         </div>
       </div>
     </section>
@@ -597,6 +780,159 @@
       </div>
     </section>
 
+    <!-- SLIDE EXPERIENCE (latar bangunan 3D) -->
+    <section id="experience" class="relative py-24">
+      <div class="max-w-[88rem] mx-auto px-5 sm:px-10">
+        <div class="reveal">
+          <p class="eyebrow"><b>03</b> Work Experience</p>
+          <h2 class="font-display font-extrabold text-4xl sm:text-6xl text-white tracking-tight mt-6">Where I've <span class="accent">worked</span></h2>
+        </div>
+        <div class="reveal glass rounded-3xl p-7 sm:p-10 mt-12">
+          <div class="grid lg:grid-cols-[1fr_minmax(0,26rem)] gap-8 items-start">
+            <div>
+              <p class="font-mono text-xs text-red">Sep — Dec 2024 · 4 months · Bandung &amp; Jakarta</p>
+              <h3 class="font-display font-semibold text-2xl sm:text-3xl text-white mt-2">PT Telkom Indonesia — Internship</h3>
+              <p class="font-mono text-[11px] tracking-widest uppercase text-red mt-6">About Telkom and the RIMS division</p>
+              <p class="mt-3 text-sm text-neutral-400 leading-relaxed max-w-xl">PT Telkom Indonesia (Persero) Tbk is Indonesia's state-owned telecommunications and digital company, providing connectivity, digital platforms and business solutions across the country. Inside it, the RIMS division focuses on research and innovation: turning new ideas and technologies into prototypes, demonstrations and pilot projects that can later be offered as Telkom products and services.</p>
+              <p class="mt-3 text-sm text-neutral-400 leading-relaxed max-w-xl">My internship at RIMS had three parts: onboarding and technology demonstrations in Bandung, an energy-efficiency project for buildings in Jakarta, and a research project to build a health-measurement device.</p>
+              <div class="mt-5 flex flex-wrap items-center gap-3"><button type="button" id="detailExpBtn" class="detail-btn inline-flex items-center gap-2 px-5 py-2 rounded-full border border-cream/60 text-cream text-sm font-semibold hover:bg-cream hover:text-black transition" aria-expanded="false" aria-controls="detailExp"><span class="d-buka">Show details</span><span class="d-tutup">Hide details</span><svg class="w-4 h-4 detail-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></button><a href="experience.html" data-zoom="#experience" class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-cream/60 text-cream text-sm font-semibold hover:bg-cream hover:text-black transition">More detail</a></div>
+            </div>
+            <figure>
+              <img src="images/Experience/web/e.jpg" alt="Foto bersama tim PT Telkom Indonesia" loading="lazy" class="w-full h-auto rounded-xl border border-white/10" />
+              <figcaption class="mt-2 font-mono text-[11px] tracking-widest text-neutral-500">Telkom Indonesia · Digital Business &amp; Technology</figcaption>
+            </figure>
+          </div>
+          <div id="detailExp" class="detail-wrap" role="region" aria-label="Details">
+          <div class="detail-isi">
+          <div class="mt-8 pt-8 border-t border-white/10 grid md:grid-cols-3 gap-8">
+          <div>
+            <div class="flex items-center gap-3"><span class="exp-num">01</span><p class="font-mono text-[11px] tracking-widest uppercase text-red">First deployment · Bandung</p></div>
+            <h4 class="font-display font-semibold text-lg text-white mt-3 leading-snug">RIMS Bandung: onboarding and Technical Demonstrator</h4>
+            <p class="mt-2 text-sm text-neutral-400 leading-relaxed">I began at RIMS Bandung by learning the fundamentals of the Internet of Things, then became a Technical Demonstrator: explaining and showing live several technologies built by RIMS to different audiences, including high-speed internet, a smart city and a self-service health check.</p>
+          </div>
+          <div>
+            <div class="flex items-center gap-3"><span class="exp-num">02</span><p class="font-mono text-[11px] tracking-widest uppercase text-red">Energy efficiency · Jakarta</p></div>
+            <h4 class="font-display font-semibold text-lg text-white mt-3 leading-snug">RIMS Jakarta: building energy-efficiency project</h4>
+            <p class="mt-2 text-sm text-neutral-400 leading-relaxed">In Jakarta I joined the RIMS team on a project to make a building's electricity use more efficient. We researched and assembled power-measuring devices, surveyed the building, installed smart breakers, smart plugs and a power meter at night, and then followed the results on a dashboard.</p>
+          </div>
+          <div>
+            <div class="flex items-center gap-3"><span class="exp-num">03</span><p class="font-mono text-[11px] tracking-widest uppercase text-red">Research project · hospital request</p></div>
+            <h4 class="font-display font-semibold text-lg text-white mt-3 leading-snug">Health measurement device: research and prototype</h4>
+            <p class="mt-2 text-sm text-neutral-400 leading-relaxed">We researched and built a prototype device that measures several health indicators, including blood pressure and blood oxygen, gives a result right away, and sends the data to a dashboard that a hospital can follow. We also recorded demo videos to show how it works.</p>
+          </div>
+          </div>
+          <div class="mt-8 pt-8 border-t border-white/10 grid lg:grid-cols-[1fr_minmax(0,26rem)] gap-8 items-start">
+            <div>
+              <p class="font-mono text-[11px] tracking-widest uppercase text-red">Result and energy savings</p>
+              <p class="mt-3 text-sm text-neutral-300 leading-relaxed max-w-2xl">The energy savings came from automating the electrical loads, so equipment runs only when it is needed and every building can be followed on the dashboard.</p>
+              <div class="mt-5 space-y-4 max-w-2xl"><div><p class="font-semibold text-cream text-sm">Scheduled chillers</p><p class="mt-1 text-sm text-neutral-400 leading-relaxed">The chillers on each floor, switched through smart breakers, run on a schedule set for when cooling is needed, so they no longer run through empty hours.</p></div><div><p class="font-semibold text-cream text-sm">Scheduled electronics</p><p class="mt-1 text-sm text-neutral-400 leading-relaxed">High-power electronics on smart plugs are switched on and off by schedule, so they stop drawing power when nobody needs them.</p></div><div><p class="font-semibold text-cream text-sm">Seen in the numbers</p><p class="mt-1 text-sm text-neutral-400 leading-relaxed">The measuring devices beside the panels report real consumption to the server, so the effect of the schedules can be followed on the dashboard for each building that applied them.</p></div><div><p class="font-semibold text-cream text-sm">Team recommendation</p><p class="mt-1 text-sm text-neutral-400 leading-relaxed">The team also recommended to the building managers wall-mounted air conditioners suited to the needs of each room and floor.</p></div></div>
+            </div>
+            <figure>
+              <img src="images/Experience/web/monitoring-and-result.jpg" alt="Following the energy dashboards on the monitoring wall." loading="lazy" class="w-full h-auto rounded-xl border border-white/10" />
+              <figcaption class="mt-2 font-mono text-[11px] tracking-widest text-neutral-500">Following the energy dashboards on the monitoring wall.</figcaption>
+            </figure>
+          </div>
+          </div>
+        </div>
+        <script>
+          (() => {
+            const b = document.getElementById('detailExpBtn'), p = document.getElementById('detailExp');
+            if (!b || !p) return;
+            b.addEventListener('click', () => { const buka = !p.classList.contains('buka'); p.classList.toggle('buka', buka); b.setAttribute('aria-expanded', String(buka)); });
+          })();
+        </script>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE PROJECTS (photocard bertumpuk) -->
+    <section id="projects-slide" class="relative py-24">
+      <div class="max-w-[88rem] mx-auto px-5 sm:px-10">
+        <div class="reveal">
+          <p class="eyebrow"><b>04</b> Projects</p>
+          <h2 class="font-display font-extrabold text-4xl sm:text-6xl text-white tracking-tight mt-6">What I've <span class="accent">built</span></h2>
+          <p class="mt-5 text-sm text-neutral-400 leading-relaxed max-w-2xl">Three hardware projects in robotics, electronics and IoT, each modelled in 3D and shown assembled and with its parts pulled apart: a line-follower robot, a four-wheel-drive robot controlled with ROS 2, and a dual-channel smart socket.</p>
+        </div>
+        <div class="reveal">
+          <div class="pj-stage" id="pjStage" role="button" tabindex="0" aria-expanded="false" aria-label="Project cards">
+          <span class="pj-frame" style="--p:0" aria-hidden="true"></span>
+          <span class="pj-frame" style="--p:1" aria-hidden="true"></span>
+          <span class="pj-frame" style="--p:2" aria-hidden="true"></span>
+          <article class="pc" style="--i:0;--c:#f28c62">
+            <div class="pc-img"><img src="images/Projects/robot.webp" alt="3D model: 4WD BLDC robot (ROS 2)" loading="lazy" width="640" height="512" /></div>
+            <div class="pc-body"><p class="pc-meta">2026 · Robotics · Hardware</p><h3 class="pc-t">4WD BLDC robot (ROS 2)</h3><p class="pc-d">A four-wheel-drive robot whose BLDC motors are controlled through a ROS 2-based architecture. I led the hardware side as Research Assistant.</p></div>
+          </article>
+          <article class="pc" style="--i:1;--c:#f28c62">
+            <div class="pc-img"><img src="images/Projects/robot-pecah.webp" alt="Exploded 3D model: BLDC robot parts" loading="lazy" width="640" height="512" /></div>
+            <div class="pc-body"><p class="pc-meta">Exploded view</p><h3 class="pc-t">BLDC robot parts</h3><p class="pc-d">The same robot with its parts pulled apart: frame, four wheel motors, driver boards, controller board, battery and wiring.</p></div>
+          </article>
+          <article class="pc" style="--i:2;--c:#6aa9dd">
+            <div class="pc-img"><img src="images/Projects/line-follower.webp" alt="3D model: Photodiode line follower robot" loading="lazy" width="640" height="512" /></div>
+            <div class="pc-body"><p class="pc-meta">2025 · Robotics · Electronics</p><h3 class="pc-t">Photodiode line follower robot</h3><p class="pc-d">A small robot that follows a line on the floor by itself. Photodiode sensors read the line and send direction signals to the motors.</p></div>
+          </article>
+          <article class="pc" style="--i:3;--c:#6aa9dd">
+            <div class="pc-img"><img src="images/Projects/line-follower-pecah.webp" alt="Exploded 3D model: Line follower parts" loading="lazy" width="640" height="512" /></div>
+            <div class="pc-body"><p class="pc-meta">Exploded view</p><h3 class="pc-t">Line follower parts</h3><p class="pc-d">The same robot opened up: chassis, two gear motors with wheels, battery pack, Arduino board, motor driver, sensors and wiring.</p></div>
+          </article>
+          <article class="pc" style="--i:4;--c:#6fba98">
+            <div class="pc-img"><img src="images/Projects/smart-socket.webp" alt="3D model: Dual-channel smart socket" loading="lazy" width="640" height="512" /></div>
+            <div class="pc-body"><p class="pc-meta">2023 · IoT · Hardware</p><h3 class="pc-t">Dual-channel smart socket</h3><p class="pc-d">A two-channel socket you switch on and off from a phone app over the internet. An ESP microcontroller connects to Blynk to control each output.</p></div>
+          </article>
+          <article class="pc" style="--i:5;--c:#6fba98">
+            <div class="pc-img"><img src="images/Projects/smart-socket-pecah.webp" alt="Exploded 3D model: Smart socket parts" loading="lazy" width="640" height="512" /></div>
+            <div class="pc-body"><p class="pc-meta">Exploded view</p><h3 class="pc-t">Smart socket parts</h3><p class="pc-d">The same socket opened up: the socket body with its brass contacts, the enclosure, relay module, ESP board and cables.</p></div>
+          </article>
+          </div>
+          <div class="pj-actions">
+            <p class="pj-hint font-mono text-[11px] tracking-widest uppercase text-neutral-400">Tap the cards to spread them</p>
+            <div class="pj-more">
+              <a href="projects.html" data-zoom="#projects" class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-cream/60 text-cream text-sm font-semibold hover:bg-cream hover:text-black transition">More detail</a>
+              <button type="button" id="pjBack" class="px-4 py-2 rounded-full text-sm text-neutral-400 hover:text-white transition">Stack again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE ORGANIZATION (garis waktu + buku 3D) -->
+    <section id="organization-slide" class="relative py-24">
+      <div class="max-w-[88rem] mx-auto px-5 sm:px-10">
+        <div class="reveal">
+          <p class="eyebrow"><b>05</b> Organization</p>
+          <h2 class="font-display font-extrabold text-4xl sm:text-6xl text-white tracking-tight mt-6">Where I've <span class="accent">served</span></h2>
+        </div>
+        <div class="og-list" id="ogList">
+          <div class="og-row" style="--sheet:url('images/Organization/bem-km-umy.webp')">
+            <div class="og-bookwrap" title="Drag to rotate"><div class="og-tilt"><div class="og-book"><i class="og-f"></i><i class="og-b"></i><i class="og-s"></i><i class="og-p"></i><i class="og-t"></i><i class="og-u"></i></div></div></div>
+            <p class="og-year">2024 — 2025</p>
+            <div class="og-mid"><span class="og-dot"></span></div>
+            <div class="og-name"><h3>Student Executive Board of UMY (BEM KM UMY)</h3><p>Strategic Studies &amp; Advocacy Division (Kastrad)</p></div>
+          </div>
+          <div class="og-row" style="--sheet:url('images/Organization/ikapdh.webp')">
+            <div class="og-bookwrap" title="Drag to rotate"><div class="og-tilt"><div class="og-book"><i class="og-f"></i><i class="og-b"></i><i class="og-s"></i><i class="og-p"></i><i class="og-t"></i><i class="og-u"></i></div></div></div>
+            <p class="og-year">2023 — 2024</p>
+            <div class="og-mid"><span class="og-dot"></span></div>
+            <div class="og-name"><h3>Darel Hikmah Islamic Boarding School Alumni Association (IKAPDH)</h3><p>Human Resource Development Committee</p></div>
+          </div>
+          <div class="og-row" style="--sheet:url('images/Organization/bem-kmft.webp')">
+            <div class="og-bookwrap" title="Drag to rotate"><div class="og-tilt"><div class="og-book"><i class="og-f"></i><i class="og-b"></i><i class="og-s"></i><i class="og-p"></i><i class="og-t"></i><i class="og-u"></i></div></div></div>
+            <p class="og-year">2022 — 2023</p>
+            <div class="og-mid"><span class="og-dot"></span></div>
+            <div class="og-name"><h3>Student Executive Board of Faculty of Engineering (BEM KMFT)</h3><p>Department of Religious Affairs</p></div>
+          </div>
+          <div class="og-row" style="--sheet:url('images/Organization/g-smart.webp')">
+            <div class="og-bookwrap" title="Drag to rotate"><div class="og-tilt"><div class="og-book"><i class="og-f"></i><i class="og-b"></i><i class="og-s"></i><i class="og-p"></i><i class="og-t"></i><i class="og-u"></i></div></div></div>
+            <p class="og-year">2019 — 2022</p>
+            <div class="og-mid"><span class="og-dot"></span></div>
+            <div class="og-name"><h3>G-Smart School Magazine</h3><p>Photographer / Journalist</p></div>
+          </div>
+        </div>
+        <div class="mt-12 flex justify-center">
+          <a href="organization.html" data-zoom="#organization" class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-cream/60 text-cream text-sm font-semibold hover:bg-cream hover:text-black transition">More detail</a>
+        </div>
+      </div>
+    </section>
+
     <!-- POHON NAVIGASI (slide 03) -->
     <section id="tree">
       <model-viewer id="pohon" src="Models/tree.glb" alt="3D tree used as navigation"
@@ -604,9 +940,9 @@
         auto-rotate auto-rotate-delay="1500" rotation-per-second="9deg" interaction-prompt="none"
         camera-orbit="25deg 78deg 100%" min-camera-orbit="auto 50deg auto" max-camera-orbit="auto 100deg auto"
         field-of-view="30deg" environment-image="neutral" exposure="1.1" shadow-intensity="0">
-        <a class="pin" slot="hotspot-org"  href="organization.html" data-position="0m 0m 0m" data-normal="0m 1m 0m"><span data-n="03">Organization</span></a>
-        <a class="pin" slot="hotspot-exp"  href="experience.html"   data-position="0m 0m 0m" data-normal="0m 1m 0m"><span data-n="04">Experience</span></a>
-        <a class="pin" slot="hotspot-proj" href="#projects"     data-position="0m 0m 0m" data-normal="0m 1m 0m"><span data-n="05">Projects</span></a>
+        <a class="pin" slot="hotspot-org"  href="organization.html" data-position="0m 0m 0m" data-normal="0m 1m 0m"><span data-n="05">Organization</span></a>
+        <a class="pin" slot="hotspot-exp"  href="experience.html"   data-position="0m 0m 0m" data-normal="0m 1m 0m"><span data-n="03">Experience</span></a>
+        <a class="pin" slot="hotspot-proj" href="#projects"     data-position="0m 0m 0m" data-normal="0m 1m 0m"><span data-n="04">Projects</span></a>
         <a class="pin" slot="hotspot-oth"  href="#others"       data-position="0m 0m 0m" data-normal="0m 1m 0m"><span data-n="06">Others</span></a>
       </model-viewer>
       <div id="treeKepala" class="reveal text-left px-[3.5vw]">
@@ -616,9 +952,9 @@
       <div id="treeBawah" class="text-center px-5">
         <p class="font-mono text-[11px] tracking-widest uppercase text-neutral-400">Drag to rotate · click a label to jump</p>
         <div class="tree-links lg:hidden">
-          <a class="hs" href="#organization" data-n="03">Organization</a>
-          <a class="hs" href="#experience" data-n="04">Experience</a>
-          <a class="hs" href="#projects" data-n="05">Projects</a>
+          <a class="hs" href="#organization" data-n="05">Organization</a>
+          <a class="hs" href="#experience" data-n="03">Experience</a>
+          <a class="hs" href="#projects" data-n="04">Projects</a>
           <a class="hs" href="#others" data-n="06">Others</a>
         </div>
       </div>
@@ -1418,9 +1754,11 @@
     t(`The points above are only the general picture. I studied much more in each of these topics, and in other topics that are not listed, but I do not have enough documentation of them, such as photos, drawings or reports, to show them fairly, so this page covers only what I can back up. I also went fairly deep into both strong-current electrical engineering (power systems, electric machines, installations and protection) and weak-current electrical engineering (electronics, control, microcontrollers and networks). If you would like to know more about any of them, I am happy to explain it in detail.`, `Poin-poin di atas hanyalah gambaran umumnya. Di setiap topik itu, juga di topik lain yang tidak tercantum, sebenarnya masih banyak yang saya pelajari, tetapi saya belum punya dokumentasi yang cukup, seperti foto, gambar, atau laporan, untuk menampilkannya dengan layak, sehingga laman ini hanya memuat apa yang bisa saya buktikan. Saya juga cukup mendalami listrik arus kuat (sistem tenaga, mesin listrik, instalasi, dan proteksi) maupun listrik arus lemah (elektronika, kendali, mikrokontroler, dan jaringan). Jika Anda ingin tahu lebih jauh tentang salah satunya, dengan senang hati saya jelaskan secara rinci.`, `上の項目は全体像にすぎません。各トピックでも、記載していない他のトピックでも、実際にはもっと多くを学びましたが、写真、図面、レポートなどの記録が十分にないため、このページでは裏付けできる内容のみを載せています。また、強電（電力系統、電気機械、設備、保護）と弱電（電子回路、制御、マイコン、ネットワーク）のどちらもある程度深く学びました。詳しく知りたい場合は、喜んで詳しく説明します。`);
     t(`The ten points above are only the general picture. I studied much more in each of these topics, and in other topics that are not listed, but I do not have enough documentation of them, such as photos, drawings or reports, to show them fairly, so this page covers only what I can back up. I also went fairly deep into both strong-current electrical engineering (power systems, electric machines, installations and protection) and weak-current electrical engineering (electronics, control, microcontrollers and networks). If you would like to know more about any of them, I am happy to explain it in detail.`, `Sepuluh poin di atas hanyalah gambaran umumnya. Di setiap topik itu, juga di topik lain yang tidak tercantum, sebenarnya masih banyak yang saya pelajari, tetapi saya belum punya dokumentasi yang cukup, seperti foto, gambar, atau laporan, untuk menampilkannya dengan layak, sehingga laman ini hanya memuat apa yang bisa saya buktikan. Saya juga cukup mendalami listrik arus kuat (sistem tenaga, mesin listrik, instalasi, dan proteksi) maupun listrik arus lemah (elektronika, kendali, mikrokontroler, dan jaringan). Jika Anda ingin tahu lebih jauh tentang salah satunya, dengan senang hati saya jelaskan secara rinci.`, `上の10項目は全体像にすぎません。各トピックでも、記載していない他のトピックでも、実際にはもっと多くを学びましたが、写真、図面、レポートなどの記録が十分にないため、このページでは裏付けできる内容のみを載せています。また、強電（電力系統、電気機械、設備、保護）と弱電（電子回路、制御、マイコン、ネットワーク）のどちらもある程度深く学びました。詳しく知りたい場合は、喜んで詳しく説明します。`);
     t(`See work experience`, `Lihat pengalaman kerja`, `職務経歴を見る`);
+    t(`More detail`, `Lebih detail`, `詳細を見る`);
     t(`See projects`, `Lihat proyek`, `プロジェクトを見る`);
 
       // Skills
+      t(`Tools I have used`, `Aplikasi yang pernah saya gunakan`, `使用したツール`);
       t(`// Technical Skills`, `<b>//</b> Keahlian Teknis`, `<b>//</b> 技術スキル`);
       t(`Electrical Installation`, `Instalasi Listrik`, `電気設備`);
       t(`Electrical Power Systems`, `Sistem Tenaga Listrik`, `電力システム`);
@@ -1476,7 +1814,137 @@
       t(`Assisted in poster distribution and promotion reaching 100+ students.`, `Membantu distribusi dan promosi poster yang menjangkau lebih dari 100 siswa.`, `100人以上の生徒に届くポスターの配布と宣伝を補佐。`);
 
       // Work experience
-      t(`04 Work Experience`, `<b>04</b> Pengalaman Kerja`, `<b>04</b> 職務経歴`);
+      t(`05 Organization`, `<b>05</b> Organisasi`, `<b>05</b> 組織`);
+      t(`Where I've served`, `Tempat saya <span class="accent">mengabdi</span>`, `私が<span class="accent">活動した</span>場所`);
+      t(`Student Executive Board of UMY (BEM KM UMY)`, `Badan Eksekutif Mahasiswa UMY (BEM KM UMY)`, `UMY 学生執行委員会 (BEM KM UMY)`);
+      t(`Strategic Studies & Advocacy Division (Kastrad)`, `Divisi Kajian Strategis dan Advokasi (Kastrad)`, `戦略研究・アドボカシー部門 (Kastrad)`);
+      t(`Darel Hikmah Islamic Boarding School Alumni Association (IKAPDH)`, `Ikatan Alumni Pondok Pesantren Darel Hikmah (IKAPDH)`, `ダレル・ヒクマ・イスラム寄宿学校同窓会 (IKAPDH)`);
+      t(`Human Resource Development Committee`, `Komite Pengembangan Sumber Daya Manusia`, `人材育成委員会`);
+      t(`Student Executive Board of Faculty of Engineering (BEM KMFT)`, `Badan Eksekutif Mahasiswa Fakultas Teknik (BEM KMFT)`, `工学部学生執行委員会 (BEM KMFT)`);
+      t(`Department of Religious Affairs`, `Departemen Keagamaan`, `宗教部門`);
+      t(`G-Smart School Magazine`, `Majalah Sekolah G-Smart`, `G-Smart 学校マガジン`);
+      t(`Photographer / Journalist`, `Fotografer / Jurnalis`, `カメラマン／ジャーナリスト`);
+      t(`Exploded view`, `Tampilan terurai`, `分解図`);
+      t(`BLDC robot parts`, `Bagian-bagian robot BLDC`, `BLDC ロボットの部品`);
+      t(`The same robot with its parts pulled apart: frame, four wheel motors, driver boards, controller board, battery and wiring.`, `Robot yang sama dengan bagian-bagiannya dipisahkan: rangka, empat motor roda, papan driver, papan kontroler, baterai, dan kabel.`, `同じロボットを部品ごとに分解した図。フレーム、4 つのホイールモーター、ドライバー基板、コントローラー基板、バッテリー、配線です。`);
+      t(`Line follower parts`, `Bagian-bagian line follower`, `ライントレースロボットの部品`);
+      t(`The same robot opened up: chassis, two gear motors with wheels, battery pack, Arduino board, motor driver, sensors and wiring.`, `Robot yang sama dibongkar: sasis, dua motor gearbox beserta roda, baterai, papan Arduino, driver motor, sensor, dan kabel.`, `同じロボットを分解した図。シャーシ、ギア付きモーター 2 つとタイヤ、バッテリー、Arduino 基板、モータードライバー、センサー、配線です。`);
+      t(`Smart socket parts`, `Bagian-bagian stopkontak pintar`, `スマートソケットの部品`);
+      t(`The same socket opened up: the socket body with its brass contacts, the enclosure, relay module, ESP board and cables.`, `Stopkontak yang sama dibongkar: badan stopkontak dengan kontak kuningannya, kotak penutup, modul relai, papan ESP, dan kabel.`, `同じソケットを分解した図。真鍮の接点が付いたソケット本体、ケース、リレーモジュール、ESP 基板、ケーブルです。`);
+      t(`04 Projects`, `<b>04</b> Proyek`, `<b>04</b> プロジェクト`);
+      t(`What I've built`, `Yang telah saya <span class="accent">buat</span>`, `私が<span class="accent">作った</span>もの`);
+      t(`Three hardware projects in robotics, electronics and IoT, each modelled in 3D and shown assembled and with its parts pulled apart: a line-follower robot, a four-wheel-drive robot controlled with ROS 2, and a dual-channel smart socket.`, `Tiga proyek perangkat keras di bidang robotika, elektronika, dan IoT, masing-masing dimodelkan dalam 3D dan ditampilkan utuh serta dengan bagian-bagiannya dipisahkan: robot line follower, robot empat roda penggerak yang dikendalikan dengan ROS 2, dan stopkontak pintar dua kanal.`, `ロボティクス、電子工学、IoT の 3 つのハードウェアプロジェクトです。いずれも 3D でモデリングし、完成形と部品を分解した図の両方を載せています。ライントレースロボット、ROS 2 で制御する四輪駆動ロボット、2 チャンネルのスマートソケットです。`);
+      t(`Tap the cards to spread them`, `Ketuk kartu untuk membukanya`, `カードをタップして広げる`);
+      t(`Stack again`, `Susun kembali`, `重ねる`);
+      t(`2026 · Robotics · Hardware`, `2026 · Robotika · Perangkat keras`, `2026 · ロボティクス · ハードウェア`);
+      t(`4WD BLDC robot (ROS 2)`, `Robot BLDC 4WD (ROS 2)`, `4WD BLDC ロボット (ROS 2)`);
+      t(`A four-wheel-drive robot whose BLDC motors are controlled through a ROS 2-based architecture. I led the hardware side as Research Assistant.`, `Robot empat roda penggerak dengan motor BLDC yang dikendalikan lewat arsitektur berbasis ROS 2. Saya memimpin bagian perangkat keras sebagai Research Assistant.`, `BLDC モーターを ROS 2 ベースの構成で制御する四輪駆動ロボット。リサーチアシスタントとしてハードウェア開発を担当しました。`);
+      t(`2025 · Robotics · Electronics`, `2025 · Robotika · Elektronika`, `2025 · ロボティクス · 電子工学`);
+      t(`Photodiode line follower robot`, `Robot line follower fotodioda`, `フォトダイオード式ライントレースロボット`);
+      t(`A small robot that follows a line on the floor by itself. Photodiode sensors read the line and send direction signals to the motors.`, `Robot kecil yang mengikuti garis di lantai secara otomatis. Sensor fotodioda membaca garis dan mengirim sinyal arah ke motor.`, `床のラインを自動でたどる小型ロボット。フォトダイオードセンサーがラインを読み取り、モーターへ方向信号を送ります。`);
+      t(`2023 · IoT · Hardware`, `2023 · IoT · Perangkat keras`, `2023 · IoT · ハードウェア`);
+      t(`Dual-channel smart socket`, `Stopkontak pintar dua kanal`, `2 チャンネルのスマートソケット`);
+      t(`A two-channel socket you switch on and off from a phone app over the internet. An ESP microcontroller connects to Blynk to control each output.`, `Stopkontak dua kanal yang dinyalakan dan dimatikan dari aplikasi di ponsel lewat internet. Mikrokontroler ESP terhubung ke Blynk untuk mengendalikan tiap keluaran.`, `インターネット経由でスマホアプリから ON/OFF できる 2 チャンネルのソケット。ESP マイコンが Blynk に接続して各出力を制御します。`);
+      t(`I began at RIMS Bandung by learning the fundamentals of the Internet of Things, then became a Technical Demonstrator: explaining and showing live several technologies built by RIMS to different audiences, including high-speed internet, a smart city and a self-service health check.`, `Saya memulai magang di RIMS Bandung dengan mempelajari dasar-dasar Internet of Things, lalu menjadi Technical Demonstrator: menjelaskan dan memperagakan langsung beberapa teknologi buatan RIMS kepada berbagai audiens, di antaranya internet kecepatan tinggi, kota pintar, dan pemeriksaan kesehatan mandiri.`, `RIMS バンドンでまず IoT の基礎を学び、その後テクニカルデモンストレーターとして、RIMS が開発した高速インターネット、スマートシティ、セルフ健康チェックなどの技術を、さまざまな来場者に説明し実演しました。`);
+      t(`In Jakarta I joined the RIMS team on a project to make a building's electricity use more efficient. We researched and assembled power-measuring devices, surveyed the building, installed smart breakers, smart plugs and a power meter at night, and then followed the results on a dashboard.`, `Di Jakarta saya bergabung dengan tim RIMS dalam proyek untuk membuat pemakaian listrik sebuah gedung lebih efisien. Kami meneliti dan merakit alat ukur daya, mensurvei gedung, memasang smart breaker, smart plug, dan alat ukur daya pada malam hari, lalu memantau hasilnya lewat dasbor.`, `ジャカルタでは RIMS チームに加わり、ビルの電力使用を効率化するプロジェクトに参加しました。電力計測器の調査と組み立て、ビルの調査、夜間のスマートブレーカー・スマートプラグ・電力計測器の設置を行い、その結果をダッシュボードで確認しました。`);
+      t(`We researched and built a prototype device that measures several health indicators, including blood pressure and blood oxygen, gives a result right away, and sends the data to a dashboard that a hospital can follow. We also recorded demo videos to show how it works.`, `Kami meneliti dan membuat prototipe alat yang mengukur beberapa indikator kesehatan, termasuk tekanan darah dan oksigen darah, memberi hasil langsung, dan mengirim datanya ke dasbor yang dapat dipantau rumah sakit. Kami juga merekam video demo untuk memperlihatkan cara kerjanya.`, `血圧や血中酸素を含む複数の健康指標を測定し、すぐに結果を出し、病院が確認できるダッシュボードにデータを送るプロトタイプ機器を調査・製作しました。動作を示すデモ動画も撮影しました。`);
+      t(`At the Telkom campus in Bandung during the internship.`, `Di kampus Telkom di Bandung selama magang.`, `インターンシップ中、バンドンの Telkom キャンパスにて。`);
+      t(`The High Speed Internet demonstration area.`, `Area demonstrasi High Speed Internet.`, `High Speed Internet のデモエリア。`);
+      t(`Measuring components laid out and tested at the workstation.`, `Komponen pengukur disusun dan diuji di meja kerja.`, `作業台に並べて試験する計測部品。`);
+      t(`A preparation meeting with the team.`, `Rapat persiapan bersama tim.`, `チームとの準備ミーティング。`);
+      t(`The assembled power-measuring device with its display and sensor cables.`, `Alat ukur daya yang sudah dirakit, lengkap dengan layar dan kabel sensor.`, `ディスプレイとセンサーケーブル付きで組み立てた電力計測器。`);
+      t(`The team preparing smart plugs together.`, `Tim menyiapkan smart plug bersama-sama.`, `チームでスマートプラグを準備している様子。`);
+      t(`Cooling pumps on the roof.`, `Pompa pendingin di atap gedung.`, `屋上の冷却ポンプ。`);
+      t(`Outdoor chiller units on the roof.`, `Unit chiller luar ruangan di atap gedung.`, `屋上の屋外チラーユニット。`);
+      t(`A floor plan of the building, used to mark where devices will go.`, `Denah gedung yang dipakai untuk menandai titik pemasangan perangkat.`, `機器の設置位置を示すために使った建物の平面図。`);
+      t(`Checking a room on site with the building team.`, `Mengecek ruangan langsung bersama tim gedung.`, `建物のチームと現地で部屋を確認している様子。`);
+      t(`With the building team after the site visit.`, `Bersama tim gedung setelah kunjungan lapangan.`, `現地確認のあと、建物のチームと一緒に。`);
+      t(`The team before the night installation.`, `Tim sebelum pemasangan malam hari.`, `夜間の設置作業の前のチーム。`);
+      t(`Fitting a smart breaker inside a panel.`, `Memasang smart breaker di dalam panel.`, `パネル内にスマートブレーカーを取り付けている様子。`);
+      t(`The lighting and socket panel before the work.`, `Panel lampu dan stop kontak sebelum dikerjakan.`, `作業前の照明・コンセント用パネル。`);
+      t(`Inside the panel before installation.`, `Bagian dalam panel sebelum pemasangan.`, `設置前のパネル内部。`);
+      t(`The panel door opened for installation.`, `Pintu panel dibuka untuk pemasangan.`, `設置のために開けたパネルの扉。`);
+      t(`The power-measuring devices running inside the panel.`, `Alat ukur daya yang sudah menyala di dalam panel.`, `パネル内で稼働している電力計測器。`);
+      t(`Following the energy dashboards on the monitoring wall.`, `Memantau dasbor energi di dinding monitor.`, `モニタリングウォールでエネルギーのダッシュボードを確認している様子。`);
+      t(`The health-measurement device on the workbench.`, `Alat ukur kesehatan di meja kerja.`, `作業台の上の健康計測器。`);
+      t(`Testing the device with the data on screen.`, `Menguji alat dengan data yang tampil di layar.`, `画面にデータを表示しながら機器をテストしている様子。`);
+      t(`The data dashboard on screen during development.`, `Dasbor data di layar saat pengembangan.`, `開発中、画面に表示したデータダッシュボード。`);
+      t(`Recording a demo of the device in use.`, `Merekam demo penggunaan alat.`, `機器を使うデモを撮影している様子。`);
+      t(`Showing the demo video to an audience.`, `Menampilkan video demo kepada audiens.`, `デモ動画を聴衆に見せている様子。`);
+      t(`PT Telkom Indonesia — Internship`, `PT Telkom Indonesia — Magang`, `PT Telkom Indonesia — インターンシップ`);
+      t(`Sep — Dec 2024 · 4 months · Bandung & Jakarta`, `Sep — Des 2024 · 4 bulan · Bandung & Jakarta`, `2024年9月〜12月 · 4か月 · バンドンとジャカルタ`);
+      t(`About Telkom and the RIMS division`, `Tentang Telkom dan divisi RIMS`, `Telkom と RIMS 部門について`);
+      t(`PT Telkom Indonesia (Persero) Tbk is Indonesia's state-owned telecommunications and digital company, providing connectivity, digital platforms and business solutions across the country. Inside it, the RIMS division focuses on research and innovation: turning new ideas and technologies into prototypes, demonstrations and pilot projects that can later be offered as Telkom products and services.`, `PT Telkom Indonesia (Persero) Tbk adalah perusahaan telekomunikasi dan digital milik negara di Indonesia, yang menyediakan konektivitas, platform digital, dan solusi bisnis di seluruh negeri. Di dalamnya, divisi RIMS berfokus pada riset dan inovasi: mengubah ide dan teknologi baru menjadi prototipe, demonstrasi, dan proyek percontohan yang kelak dapat ditawarkan sebagai produk dan layanan Telkom.`, `PT Telkom Indonesia (Persero) Tbk は、インドネシア全土で接続サービス、デジタルプラットフォーム、法人向けソリューションを提供する国営の通信・デジタル企業です。その中で RIMS 部門は研究とイノベーションに取り組み、新しいアイデアや技術を試作品、デモ、パイロットプロジェクトへと形にして、将来 Telkom の製品やサービスとして提供できるようにしています。`);
+      t(`My internship at RIMS had three parts: onboarding and technology demonstrations in Bandung, an energy-efficiency project for buildings in Jakarta, and a research project to build a health-measurement device.`, `Magang saya di RIMS terdiri dari tiga bagian: penerjunan dan demonstrasi teknologi di Bandung, proyek efisiensi energi untuk gedung di Jakarta, serta proyek riset pembuatan alat pengukur kesehatan.`, `RIMS でのインターンシップは3つの部分で構成されていました。バンドンでの配属と技術デモ、ジャカルタでのビル向け省エネプロジェクト、そして健康測定デバイスの研究プロジェクトです。`);
+      t(`RIMS Bandung: onboarding and Technical Demonstrator`, `RIMS Bandung: penerjunan dan Technical Demonstrator`, `RIMS バンドン：配属と技術デモ担当`);
+      t(`First deployment · Bandung`, `Penerjunan pertama · Bandung`, `最初の配属 · バンドン`);
+      t(`My internship began at RIMS Bandung. I first built a foundation in IoT, then moved from learning to presenting RIMS technologies to audiences.`, `Magang saya dimulai di RIMS Bandung. Saya lebih dulu membangun dasar IoT, lalu beralih dari belajar menjadi memaparkan teknologi RIMS kepada para audiens.`, `インターンシップは RIMS バンドンで始まりました。まず IoT の基礎を固め、その後は学ぶ立場から、RIMS の技術を聞き手に紹介する立場へ移りました。`);
+      t(`Studied the fundamentals of the Internet of Things (IoT) and completed tests to confirm my understanding before taking on real work.`, `Mempelajari dasar-dasar Internet of Things (IoT) dan mengerjakan tes untuk memastikan pemahaman sebelum terjun ke pekerjaan nyata.`, `モノのインターネット（IoT）の基礎を学び、実際の業務に入る前に理解度を確認するテストを受けました。`);
+      t(`IoT connects sensors, small computers and servers so that physical conditions can be measured and acted on over a network. I started with the basics of how devices sense, communicate and send data, then took tests to show I could apply them before joining the team's real work.`, `IoT menghubungkan sensor, komputer kecil, dan server agar kondisi fisik dapat diukur dan ditindaklanjuti melalui jaringan. Saya memulai dari dasar bagaimana perangkat merasakan, berkomunikasi, dan mengirim data, lalu mengerjakan tes untuk menunjukkan saya mampu menerapkannya sebelum ikut pekerjaan nyata tim.`, `IoT は、センサー、小型コンピューター、サーバーをつなぎ、現実世界の状態をネットワーク越しに測定して活用する技術です。機器がどのように検知し、通信し、データを送るかという基礎から始め、チームの実際の業務に加わる前に、それを使いこなせることをテストで示しました。`);
+      t(`Became a Technical Demonstrator for several technologies built by RIMS, explaining how each works and showing it live.`, `Menjadi Technical Demonstrator untuk beberapa teknologi buatan RIMS, menjelaskan cara kerja tiap teknologi dan memperagakannya secara langsung.`, `RIMS が開発した複数の技術の技術デモ担当として、それぞれの仕組みを説明し、実演しました。`);
+      t(`A demonstrator stands between the engineers who built a technology and the people who will see it. My job was to understand each RIMS product well enough to explain it in plain words, run the demo smoothly and answer questions on the spot.`, `Seorang demonstrator berada di antara para insinyur yang membuat teknologi dan orang-orang yang akan melihatnya. Tugas saya memahami tiap produk RIMS cukup baik untuk menjelaskannya dengan bahasa sederhana, menjalankan demo dengan lancar, dan menjawab pertanyaan di tempat.`, `デモ担当は、技術を作ったエンジニアと、それを見る人々の間に立つ役割です。私の仕事は、RIMS の各製品を十分に理解し、平易な言葉で説明し、デモをスムーズに進め、その場で質問に答えることでした。`);
+      t(`High-speed internet: demonstrated the connection and what it makes possible in practice.`, `Internet kecepatan tinggi: memperagakan koneksinya dan apa saja yang dimungkinkan dalam penggunaan nyata.`, `高速インターネット：接続を実演し、実際に何が可能になるかを示しました。`);
+      t(`Here the demonstration was about speed and stability. I showed the connection working and explained what that capacity makes possible, for example fast downloads, video and many devices online at once.`, `Pada demo ini yang diperlihatkan adalah kecepatan dan kestabilan. Saya menunjukkan koneksi bekerja dan menjelaskan apa yang dimungkinkan oleh kapasitas tersebut, misalnya unduhan cepat, video, dan banyak perangkat yang daring bersamaan.`, `このデモで見せたのは速度と安定性です。接続が動作する様子を示し、その帯域で何ができるのか、たとえば高速ダウンロード、動画、多数の機器の同時接続などを説明しました。`);
+      t(`Smart city: demonstrated how sensors and data are combined to monitor and manage conditions in a city.`, `Smart city: memperagakan bagaimana sensor dan data digabungkan untuk memantau dan mengelola kondisi sebuah kota.`, `スマートシティ：センサーとデータを組み合わせて、都市の状況を監視・管理する仕組みを実演しました。`);
+      t(`A smart city collects data from sensors placed around a city and shows it in one place. I explained the flow from sensor to platform to dashboard, and how that information supports decisions on things like traffic, the environment or public facilities.`, `Smart city mengumpulkan data dari sensor yang tersebar di kota dan menampilkannya di satu tempat. Saya menjelaskan alurnya dari sensor ke platform hingga dasbor, serta bagaimana informasi itu mendukung keputusan, misalnya soal lalu lintas, lingkungan, atau fasilitas umum.`, `スマートシティは、街中に置かれたセンサーのデータを集めて一か所に表示します。センサーからプラットフォーム、ダッシュボードへ至る流れと、その情報が交通、環境、公共施設などに関する判断にどう役立つかを説明しました。`);
+      t(`Self-service health check: demonstrated a station where people can measure their own health indicators.`, `Cek kesehatan mandiri: memperagakan perangkat tempat orang dapat mengukur sendiri indikator kesehatannya.`, `セルフ健康チェック：利用者が自分で健康指標を測定できる装置を実演しました。`);
+      t(`Visitors could measure their own health indicators on their own. I guided them through using the station, explained what each reading means in simple terms and showed how the result appears on the screen.`, `Pengunjung dapat mengukur sendiri indikator kesehatannya. Saya memandu cara memakai perangkat, menjelaskan arti tiap angka dengan bahasa sederhana, dan memperlihatkan bagaimana hasilnya tampil di layar.`, `来訪者は自分で健康指標を測定できます。装置の使い方を案内し、それぞれの数値の意味を分かりやすく説明し、結果が画面にどう表示されるかを示しました。`);
+      t(`Other RIMS technologies too, adjusting each explanation to the audience.`, `Teknologi RIMS lainnya juga, dengan menyesuaikan penjelasan pada tiap audiens.`, `ほかの RIMS の技術も、聞き手に合わせて説明を調整しながら紹介しました。`);
+      t(`RIMS builds more than these three. For each technology I prepared a short explanation and demo, and changed the depth: technical detail for engineers, and the practical benefit for general guests.`, `RIMS membuat lebih dari ketiga teknologi itu. Untuk setiap teknologi saya menyiapkan penjelasan singkat dan demo, lalu mengubah kedalamannya: detail teknis untuk para insinyur, dan manfaat praktis untuk tamu umum.`, `RIMS が手がけるのはこの3つだけではありません。各技術について短い説明とデモを用意し、エンジニア向けには技術的な詳細を、一般の来訪者向けには実用的なメリットを中心に、深さを調整しました。`);
+      t(`RIMS Jakarta: building energy-efficiency project`, `RIMS Jakarta: proyek efisiensi energi gedung`, `RIMS ジャカルタ：ビルの省エネプロジェクト`);
+      t(`Energy efficiency · Jakarta`, `Efisiensi energi · Jakarta`, `省エネ · ジャカルタ`);
+      t(`In Jakarta I joined the RIMS team on a project to cut electricity use in buildings. The work covered the whole chain: research, device assembly, building surveys, night-time installation and reading the results on a dashboard.`, `Di Jakarta saya bergabung dengan tim RIMS pada proyek untuk menekan penggunaan listrik di gedung. Pekerjaannya mencakup seluruh rantai: riset, perakitan perangkat, survei gedung, instalasi malam hari, dan membaca hasil di dasbor.`, `ジャカルタでは RIMS チームに加わり、ビルの電力使用量を減らすプロジェクトに取り組みました。調査、機器の組み立て、ビルの現地調査、夜間の設置、ダッシュボードでの結果確認まで、全体の流れに関わりました。`);
+      t(`Research and preparation`, `Riset dan persiapan`, `調査と準備`);
+      t(`Researched electricity-measuring devices to be fitted to the building's power supply, comparing what each can measure and how it connects to a server.`, `Meneliti perangkat pengukur penggunaan listrik yang akan dipasang pada kelistrikan gedung, membandingkan apa yang dapat diukur tiap perangkat dan cara terhubungnya ke server.`, `ビルの電源に取り付ける電力測定デバイスを調べ、それぞれが何を測定でき、どのようにサーバーへ接続するかを比較しました。`);
+      t(`Before buying or building anything, we compared candidates for measuring a building's electricity: which quantities they read (such as voltage, current and power), how they are installed, and how they send data to a server. This choice decided what we could monitor later.`, `Sebelum membeli atau membuat apa pun, kami membandingkan beberapa kandidat pengukur listrik gedung: besaran apa yang dibaca (misalnya tegangan, arus, dan daya), cara pemasangannya, dan cara mengirim data ke server. Pilihan ini menentukan apa yang nanti dapat dipantau.`, `何かを購入・製作する前に、ビルの電気を測定する候補機器を比較しました。読み取れる量（電圧、電流、電力など）、設置方法、サーバーへのデータ送信方法です。この選定が、後で何を監視できるかを左右しました。`);
+      t(`Joined preparation meetings before the measurements and building checks: choosing which buildings to work on, dividing the team, and planning the tools and equipment.`, `Mengikuti rapat persiapan sebelum pengukuran dan pengecekan gedung: memilih gedung, membagi tim, dan merencanakan peralatan.`, `測定とビル点検の前の準備会議に参加し、対象ビルの選定、チーム分け、工具・機材の計画を行いました。`);
+      t(`Measuring a building needs planning. In the meetings we decided which buildings to start with, who would handle which floor or task, and which tools and devices each group had to bring, so the work on site would run without delays.`, `Mengukur sebuah gedung perlu perencanaan. Dalam rapat, kami memutuskan gedung mana yang lebih dulu, siapa menangani lantai atau tugas apa, dan alat serta perangkat apa yang harus dibawa tiap kelompok, supaya pekerjaan di lokasi berjalan tanpa hambatan.`, `ビルの測定には計画が必要です。会議では、どのビルから始めるか、誰がどの階や作業を担当するか、各グループがどの工具や機器を持参するかを決め、現場の作業が滞りなく進むようにしました。`);
+      t(`Device assembly and setup`, `Perakitan dan penyiapan perangkat`, `機器の組み立てと設定`);
+      t(`Assembled the power-measuring device and connected it to the server, so consumption could be monitored remotely.`, `Merakit perangkat pengukur daya dan menghubungkannya ke server agar konsumsi listrik dapat dipantau dari jarak jauh.`, `電力測定デバイスを組み立ててサーバーに接続し、消費電力を遠隔で監視できるようにしました。`);
+      t(`I assembled the measuring device from its components, wired it and configured it to send readings over the network. Then I connected it to the server and checked that its values arrived in the monitoring system before installation.`, `Saya merakit perangkat pengukur dari komponen-komponennya, memasang kabelnya, dan mengaturnya agar mengirim hasil ukur lewat jaringan. Setelah itu saya menghubungkannya ke server dan memastikan nilainya masuk ke sistem pemantauan sebelum dipasang.`, `測定デバイスを部品から組み立て、配線し、測定値をネットワーク経由で送信するよう設定しました。その後サーバーに接続し、設置前に、値が監視システムに届くことを確認しました。`);
+      t(`Prepared energy-saving devices such as smart plugs: labelled each one and flashed its firmware, which gives every device an identity in the device list on the server.`, `Menyiapkan alat penghemat energi seperti smart plug: memberi label pada tiap unit dan menanamkan firmware, yang menjadi tanda pengenal tiap perangkat dalam daftar device di server.`, `スマートプラグなどの省エネ機器を準備し、一つずつラベルを貼ってファームウェアを書き込みました。これにより、各機器がサーバー上のデバイス一覧で識別できるようになります。`);
+      t(`Many identical plugs are useless if the server cannot tell them apart. I put a label on each unit and flashed its firmware so it registers under its own identity. Each one then appears in the device list and can be linked to the room or appliance it controls.`, `Banyak smart plug yang serupa tidak berguna jika server tidak bisa membedakannya. Saya menempelkan label pada tiap unit dan menanamkan firmware agar terdaftar dengan identitasnya sendiri. Tiap unit lalu muncul di daftar device dan dapat dikaitkan dengan ruangan atau peralatan yang dikendalikannya.`, `同じ見た目のスマートプラグが多数あっても、サーバーが区別できなければ役に立ちません。一台ずつラベルを貼ってファームウェアを書き込み、それぞれが固有の識別情報で登録されるようにしました。これにより各機器がデバイス一覧に表示され、制御する部屋や機器と結び付けられます。`);
+      t(`Building survey`, `Survei gedung`, `ビルの現地調査`);
+      t(`Inspected the building's cooling pumps, recording the type, power rating, brand and other specifications.`, `Mengecek pompa pendingin gedung dan mencatat jenis, daya, merek, dan spesifikasi lainnya.`, `ビルの冷却ポンプを点検し、種類、電力、メーカーなどの仕様を記録しました。`);
+      t(`The pumps of the cooling system are among a building's biggest electrical loads. I went to each one and recorded its type, rated power, brand and other nameplate data, which became the basis for deciding where and how the chillers could be controlled.`, `Pompa sistem pendingin termasuk beban listrik terbesar di gedung. Saya mendatangi tiap pompa dan mencatat jenis, daya, merek, dan data pada pelat namanya, yang menjadi dasar menentukan di mana dan bagaimana chiller dapat dikendalikan.`, `冷却システムのポンプは、ビルで最も大きな電気負荷のひとつです。ポンプを一台ずつ見て回り、種類、定格電力、メーカー、銘板のデータなどを記録しました。これが、チラーをどこで、どのように制御できるかを決める基礎になりました。`);
+      t(`Mapped the rooms on every floor and building to mark where smart devices would go, and calculated the cooling each room needs according to Indonesian standards.`, `Memetakan ruangan di setiap lantai dan gedung untuk menandai titik pemasangan perangkat pintar, serta menghitung kebutuhan pendinginan tiap ruangan sesuai standar di Indonesia.`, `各階・各ビルの部屋を図に起こしてスマート機器の設置位置を決め、インドネシアの基準に従って各部屋に必要な冷房能力を計算しました。`);
+      t(`On the layout of every room on each floor and in each building, which we were given, we marked the points where smart devices would be placed. From the room dimensions I calculated how much cooling each room needs according to Indonesian standards, so cooling can be matched to the room instead of guessed.`, `Pada tata letak setiap ruangan di tiap lantai dan gedung yang telah diberikan, kami menandai titik pemasangan perangkat pintar. Dari ukuran ruangan, saya menghitung kebutuhan pendinginan tiap ruangan sesuai standar di Indonesia, sehingga pendinginan dapat disesuaikan dengan ruangan, bukan diperkirakan.`, `支給された各階・各ビルの部屋のレイアウト図に、スマート機器を置く位置に印を付けました。部屋の寸法から、インドネシアの基準に従って各部屋に必要な冷房能力を計算し、冷房を推測ではなく部屋に合わせて決められるようにしました。`);
+      t(`Checked rooms on site and did small studies of air humidity, temperature and lighting, and of how employees habitually use electricity.`, `Mengecek ruangan langsung dan melakukan riset kecil tentang kelembapan udara, suhu, pencahayaan, serta kebiasaan karyawan dalam menggunakan listrik.`, `現地で部屋を確認し、湿度、温度、照明、そして従業員の電気の使い方の習慣について小さな調査を行いました。`);
+      t(`Numbers on paper are not enough, so I visited the rooms and noted air humidity, temperature and lighting. I also studied how employees use electricity day to day, for example when lights, air conditioning and electronics are on, because habits affect how much energy can be saved.`, `Angka di atas kertas tidak cukup, jadi saya datang ke ruangan dan mencatat kelembapan udara, suhu, dan pencahayaan. Saya juga mempelajari kebiasaan karyawan menggunakan listrik sehari-hari, misalnya kapan lampu, AC, dan elektronik dinyalakan, karena kebiasaan memengaruhi seberapa besar energi yang dapat dihemat.`, `紙の上の数字だけでは足りないため、実際に部屋を訪れて湿度、温度、照明を記録しました。また、照明、エアコン、電子機器をいつ使うかなど、従業員が日常的に電気をどう使っているかも調べました。習慣によって削減できるエネルギー量が変わるためです。`);
+      t(`Installation at night`, `Instalasi malam hari`, `夜間の設置作業`);
+      t(`Prepared the installation, which was carried out at night when the building was empty or quiet, so the work would not disturb employees.`, `Menyiapkan instalasi yang dilakukan malam hari saat gedung kosong atau sepi, agar pekerjaan tidak mengganggu karyawan.`, `設置の準備を行い、作業はビルが無人または静かな夜間に実施して、従業員の業務を妨げないようにしました。`);
+      t(`Installing in an occupied office can interrupt people and equipment, so the work was done at night when the building was empty or quiet. Before that, everything was prepared: devices already labelled and configured, tools laid out, and a plan for each floor.`, `Memasang di kantor yang sedang dipakai dapat mengganggu orang dan peralatan, sehingga pekerjaan dilakukan malam hari saat gedung kosong atau sepi. Sebelumnya semuanya disiapkan: perangkat sudah dilabeli dan diatur, peralatan tertata, dan ada rencana kerja untuk tiap lantai.`, `人が使っているオフィスで作業すると、人や機器の邪魔になりかねないため、作業はビルが無人または静かな夜間に行いました。その前に、ラベル付けと設定が済んだ機器、整理した工具、各階の作業計画など、すべてを準備しました。`);
+      t(`Installed smart breakers for the chillers on each floor.`, `Memasang smart breaker untuk chiller di tiap lantai.`, `各階のチラーにスマートブレーカーを設置しました。`);
+      t(`A smart breaker is a circuit breaker that can be switched and monitored through the system. Installed on the chiller of each floor, it lets the chiller turn on and off on a schedule instead of running all day, which is one of the main sources of the savings.`, `Smart breaker adalah pemutus sirkuit yang dapat dihidup-matikan dan dipantau lewat sistem. Dipasang pada chiller di tiap lantai, alat ini memungkinkan chiller menyala dan mati sesuai jadwal, tidak terus berjalan sepanjang hari, yang menjadi salah satu sumber utama penghematan.`, `スマートブレーカーは、システムを通じて入切や監視ができる遮断器です。各階のチラーに設置することで、チラーを一日中動かし続けるのではなくスケジュールに沿ってオン・オフでき、これが省エネの主な要因のひとつになります。`);
+      t(`Installed smart plugs on each floor and at several points, including on electronics that draw high power.`, `Memasang smart plug di tiap lantai dan beberapa titik, termasuk pada elektronik berdaya besar.`, `各階といくつかの地点にスマートプラグを設置し、消費電力の大きい電子機器にも取り付けました。`);
+      t(`Smart plugs were placed on each floor and at several points, especially on electronics that use a lot of power. Each plug can be scheduled or switched from the system, and its label matches its entry in the server's device list, so it is always clear which appliance it controls.`, `Smart plug dipasang di tiap lantai dan beberapa titik, terutama pada elektronik berdaya besar. Tiap plug dapat dijadwalkan atau dihidup-matikan dari sistem, dan labelnya sesuai dengan entri di daftar device server, sehingga selalu jelas peralatan mana yang dikendalikannya.`, `スマートプラグは各階といくつかの地点、特に消費電力の大きい電子機器に設置しました。各プラグはシステムからスケジュール設定やオン・オフができ、ラベルはサーバーのデバイス一覧の登録と対応しているため、どの機器を制御しているかが常に分かります。`);
+      t(`Installed the power-measuring device I had assembled, next to the three-phase electrical panel.`, `Memasang alat ukur yang telah saya rakit di sebelah panel listrik tiga fasa.`, `自分で組み立てた測定デバイスを、三相の配電盤の横に設置しました。`);
+      t(`The measuring device I assembled was installed beside the three-phase electrical panel, where it reads the building's actual consumption on the three phases. Working near a panel meant checking connections carefully and following safety procedures together with the technical team.`, `Alat ukur yang saya rakit dipasang di sebelah panel listrik tiga fasa, tempat alat membaca konsumsi listrik gedung yang sebenarnya pada ketiga fasa. Bekerja di dekat panel berarti memeriksa sambungan dengan teliti dan mengikuti prosedur keselamatan bersama tim teknis.`, `自分で組み立てた測定デバイスは三相の配電盤の横に設置し、ビルの実際の消費電力を三相それぞれで読み取ります。配電盤の近くでの作業のため、接続を慎重に確認し、技術チームとともに安全手順に従いました。`);
+      t(`Monitoring and results`, `Pemantauan dan hasil`, `モニタリングと成果`);
+      t(`Watched the dashboard and tracked the energy-saving results from several buildings where efficiency measures had been applied.`, `Memantau dasbor dan mengikuti hasil efisiensi energi dari beberapa gedung yang telah menerapkan efisiensi.`, `ダッシュボードを監視し、省エネ対策を実施したいくつかのビルの成果を追跡しました。`);
+      t(`After installation I followed the dashboard, which shows consumption from the measuring devices and the state of the smart devices. We tracked how consumption changed in the buildings where efficiency measures were already running, to see whether the schedules were doing their job.`, `Setelah instalasi, saya mengikuti dasbor yang menampilkan konsumsi listrik dari alat ukur dan kondisi perangkat pintar. Kami memantau perubahan konsumsi di gedung yang sudah menjalankan efisiensi, untuk melihat apakah penjadwalan bekerja sebagaimana mestinya.`, `設置後はダッシュボードを確認しました。ここには測定デバイスの消費電力とスマート機器の状態が表示されます。省エネ対策がすでに稼働しているビルで消費電力がどう変化したかを追い、スケジュール制御が狙いどおり機能しているかを確かめました。`);
+      t(`Result and energy savings`, `Hasil dan penghematan energi`, `結果と省エネ効果`);
+      t(`The energy savings came from automating the electrical loads, so equipment runs only when it is needed and every building can be followed on the dashboard.`, `Penghematan energi berasal dari otomatisasi beban listrik, sehingga peralatan hanya menyala saat dibutuhkan, dan setiap gedung dapat diikuti lewat dasbor.`, `省エネの成果は電気負荷の自動化によるもので、機器は必要なときだけ動作し、各ビルの状況はダッシュボードで確認できます。`);
+      t(`Scheduled chillers`, `Chiller terjadwal`, `スケジュール制御のチラー`);
+      t(`The chillers on each floor, switched through smart breakers, run on a schedule set for when cooling is needed, so they no longer run through empty hours.`, `Chiller di tiap lantai, yang dihidup-matikan lewat smart breaker, berjalan sesuai jadwal pada saat pendinginan dibutuhkan, sehingga tidak lagi menyala di jam-jam kosong.`, `各階のチラーはスマートブレーカーで入切され、冷房が必要な時間帯に合わせたスケジュールで動くため、無人の時間帯に動き続けることがなくなりました。`);
+      t(`Scheduled electronics`, `Elektronik terjadwal`, `スケジュール制御の電子機器`);
+      t(`High-power electronics on smart plugs are switched on and off by schedule, so they stop drawing power when nobody needs them.`, `Elektronik berdaya besar pada smart plug dihidup-matikan sesuai jadwal, sehingga berhenti menarik daya saat tidak ada yang memerlukannya.`, `スマートプラグにつないだ消費電力の大きい電子機器はスケジュールで入切され、誰も必要としない時間には電力を使わなくなります。`);
+      t(`Seen in the numbers`, `Terlihat lewat angka`, `数値で確認`);
+      t(`The measuring devices beside the panels report real consumption to the server, so the effect of the schedules can be followed on the dashboard for each building that applied them.`, `Alat ukur di samping panel melaporkan konsumsi sebenarnya ke server, sehingga efek penjadwalan dapat diikuti di dasbor untuk tiap gedung yang menerapkannya.`, `配電盤の横の測定デバイスが実際の消費電力をサーバーへ送るため、スケジュール制御の効果を、導入した各ビルごとにダッシュボードで追えます。`);
+      t(`Team recommendation`, `Rekomendasi tim`, `チームからの提案`);
+      t(`The team also recommended to the building managers wall-mounted air conditioners suited to the needs of each room and floor.`, `Tim juga memberi saran kepada pengelola gedung tentang AC dinding yang cocok untuk kebutuhan tiap ruangan dan lantai.`, `チームはまた、各部屋やフロアのニーズに合った壁掛けエアコンを、ビル管理者に提案しました。`);
+      t(`Health measurement device: research and prototype`, `Alat pengukur kesehatan: riset dan prototipe`, `健康測定デバイス：研究と試作`);
+      t(`Research project · hospital request`, `Proyek riset · permintaan rumah sakit`, `研究プロジェクト · 病院からの依頼`);
+      t(`A research-and-build project, made at the request of a hospital, for a device that checks a patient's condition on the spot.`, `Proyek riset dan pembuatan alat, atas permintaan sebuah rumah sakit, untuk perangkat yang memeriksa kondisi pasien secara langsung.`, `病院からの依頼で行った、患者の状態をその場で確認できるデバイスの研究・開発プロジェクトです。`);
+      t(`Researched and built a device that measures several health indicators, including blood pressure and blood oxygen with an oximeter.`, `Meneliti dan membuat alat yang mengukur beberapa indikator kesehatan, termasuk tensi dan kadar oksigen darah dengan oksimeter.`, `血圧や、パルスオキシメーターによる血中酸素など、複数の健康指標を測定するデバイスを調査・製作しました。`);
+      t(`The device combines several sensors, including a blood-pressure measurement and an oximeter for blood oxygen. We researched how each measurement works and worked on combining them into one device that takes the readings together.`, `Alat ini menggabungkan beberapa sensor, termasuk pengukur tekanan darah dan oksimeter untuk oksigen darah. Kami meneliti cara kerja tiap pengukuran dan mengerjakan penggabungannya menjadi satu alat yang mengambil pembacaan bersamaan.`, `このデバイスは、血圧測定や血中酸素用のパルスオキシメーターなど、複数のセンサーを組み合わせています。それぞれの測定の仕組みを調べ、それらを一つのデバイスにまとめて同時に測定できるようにする作業に取り組みました。`);
+      t(`The collected data is processed so the device gives a result immediately: whether the patient is healthy, tired or sick.`, `Data yang terkumpul diolah sehingga alat langsung memberi hasil: apakah pasien sedang sehat, lelah, atau sakit.`, `集めたデータを処理し、患者が健康か、疲れているか、病気かを即座に判定します。`);
+      t(`Raw numbers are hard for a non-specialist to read. The collected data is processed with rules so the device concludes right away whether the patient is healthy, tired or sick, and shows that result together with the readings.`, `Angka mentah sulit dibaca orang awam. Data yang terkumpul diolah dengan aturan tertentu sehingga alat langsung menyimpulkan apakah pasien sehat, lelah, atau sakit, dan menampilkannya bersama hasil pengukuran.`, `数値そのままでは専門家でない人には読み取りにくいものです。集めたデータを一定のルールで処理し、患者が健康か、疲れているか、病気かをデバイスがすぐに判断して、測定値と一緒に表示します。`);
+      t(`The device is connected to a data dashboard that the hospital can use to follow the results.`, `Alat terhubung ke dasbor data yang dapat dipakai rumah sakit untuk mengikuti hasilnya.`, `デバイスはデータダッシュボードに接続されており、病院が結果を確認できます。`);
+      t(`The device is linked to a data dashboard, so the hospital can see the results of each measurement. The dashboard is what turns a standalone device into a system the hospital can actually use.`, `Alat terhubung ke dasbor data sehingga pihak rumah sakit dapat melihat hasil tiap pengukuran. Dasbor inilah yang mengubah alat tunggal menjadi sistem yang dapat dipakai rumah sakit.`, `デバイスはデータダッシュボードに接続されており、病院側が各測定の結果を確認できます。ダッシュボードによって、単体の機器が病院で実際に使えるシステムになります。`);
+      t(`Recorded demo videos of the device in use to show how it works.`, `Merekam video demo penggunaan alat untuk memperlihatkan cara kerjanya.`, `デバイスの使用場面をデモ動画として撮影し、仕組みを示しました。`);
+      t(`To show the project to others, I recorded demo videos of the device in use: placing the sensors, taking a measurement and seeing the result appear. The videos let people who cannot try the device in person understand how it works.`, `Untuk memperlihatkan proyek ini kepada orang lain, saya merekam video demo penggunaan alat: memasang sensor, mengambil pengukuran, dan melihat hasil muncul. Video ini membantu orang yang tidak dapat mencoba alat secara langsung untuk memahami cara kerjanya.`, `このプロジェクトを他の人に見せるため、デバイスを使う様子をデモ動画に収めました。センサーを装着し、測定し、結果が表示されるまでの流れです。実際に試せない人にも仕組みが伝わります。`);
+      t(`03 Work Experience`, `<b>03</b> Pengalaman Kerja`, `<b>03</b> 職務経歴`);
       t(`Where I've worked`, `Tempat saya <span class="accent">bekerja</span>`, `私が<span class="accent">働いた</span>場所`);
       t(`Research Assistant & Lead Hardware`, `Asisten Peneliti & Lead Hardware`, `研究アシスタント兼ハードウェアリード`);
       t(`BLDC Motor Control System for 4WD Mobile Robot (ROS 2)`, `Sistem Kontrol Motor BLDC untuk Robot Mobile 4WD (ROS 2)`, `4WD移動ロボット用BLDCモーター制御システム (ROS 2)`);
@@ -1607,7 +2075,7 @@
   <script type="text/plain">
     // Pohon 3D: titik navigasi. Posisi diambil dari POSISI; mode atur (?atur) untuk memilih titik dengan klik langsung di model.
     (function initPohon() {
-      const mv = document.getElementById('pohon');
+      const mv = document.querySelector('model-viewer#pohon');
       if (!mv) return;
       // [posisi, arah permukaan] per titik. Nilai awal ini perkiraan; pakai mode atur untuk hasil tepat.
       const POSISI = {
@@ -2048,8 +2516,8 @@
         '#others': ['galeri.html', akhirOth, pinOth]
       };
       document.addEventListener('click', e => {
-        const a = e.target.closest && e.target.closest('header a[href^="#"]');
-        const j = a && JALUR[a.getAttribute('href')];
+        const a = e.target.closest && e.target.closest('a[data-zoom]');
+        const j = a && JALUR[a.dataset.zoom || a.getAttribute('href')];
         if (!j || !j[2]) return;
         const menu = document.getElementById('mobileMenu'); if (menu) menu.classList.add('hidden');
         if (mv.loaded) { zoomKe(e, j[0], j[1]); return; }
@@ -2249,6 +2717,131 @@
       tap();
     }, true);
   })();
+</script>
+<script>
+(function(){
+  var fg=document.getElementById('fotoAbout'); if(!fg) return;
+  var wrap=fg.firstElementChild, R=787/1181;
+  function fit(){
+    if(window.innerWidth<1024){ fg.style.width=''; return; }
+        var h=wrap.getBoundingClientRect().height;
+    var maxW=fg.parentElement.getBoundingClientRect().width;
+    fg.style.width=Math.min(maxW, h*R+16)+'px';
+  }
+  window.addEventListener('load',fit); window.addEventListener('resize',fit);
+  setTimeout(fit,300); setTimeout(fit,1500);
+  if(window.ResizeObserver){ var col=document.querySelector('#about .space-y-5'); if(col) new ResizeObserver(fit).observe(col); }
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
+<script>
+// Lemari 3D: miring mengikuti kursor, nama aplikasi tampil saat bola disorot
+(function initLemari(){
+  var sc=document.getElementById('lemari'); if(!sc) return;
+  var cap=document.getElementById('lmNama'), awal=cap.textContent;
+  var rx=-4, ry=-12, tx=-4, ty=-12, hover=false, t0=performance.now();
+  var diam=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var sec=sc.closest('section');
+  sec.addEventListener('pointermove',function(e){
+    var r=sc.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+    var dx=Math.max(-1,Math.min(1,(e.clientX-cx)/500)), dy=Math.max(-1,Math.min(1,(e.clientY-cy)/400));
+    ty=-12+dx*18; tx=-4-dy*7; hover=true;
+  });
+  sec.addEventListener('pointerleave',function(){hover=false;});
+  (function loop(now){
+    if(!hover&&!diam){ ty=-12+Math.sin((now-t0)/1800)*8; tx=-4+Math.cos((now-t0)/2400)*2; }
+    rx+=(tx-rx)*.08; ry+=(ty-ry)*.08;
+    sc.style.setProperty('--rx',rx.toFixed(2)+'deg'); sc.style.setProperty('--px',((ry+12)/18).toFixed(3)); sc.style.setProperty('--ry',ry.toFixed(2)+'deg');
+    requestAnimationFrame(loop);
+  })(t0);
+  // Samakan lebar lemari dengan lebar blok puzzle agar jarak kiri dan kanan halaman seimbang
+  var pills=document.querySelectorAll('#pills .pill');
+  function fitLemari(){
+    if(innerWidth<1024){ sc.style.scale=''; sc.style.translate=''; cap.parentElement.style.marginTop=''; cap.parentElement.style.translate=''; return; }
+    var lo=1e9, hi=0;
+    pills.forEach(function(p){ lo=Math.min(lo,p.offsetLeft); hi=Math.max(hi,p.offsetLeft+p.offsetWidth+13); });
+    var k=(hi-lo)/(330+22+44);
+    var kk=Math.max(.85,Math.min(1.6,k));
+    sc.style.scale=kk.toFixed(3);
+    cap.parentElement.style.marginTop=Math.round(46+Math.max(0,kk-1)*140)+'px';
+    // Turunkan lemari (dan tulisannya) agar tengahnya sejajar dengan tengah blok puzzle
+    sc.style.translate='0 0'; cap.parentElement.style.translate='0 0';
+    var pt=1e9, pb=0;
+    pills.forEach(function(p){ pt=Math.min(pt,p.offsetTop); pb=Math.max(pb,p.offsetTop+p.offsetHeight); });
+    var pillsMid=document.getElementById('pills').getBoundingClientRect().top+(pt+pb)/2;
+    var fr=sc.querySelector('.lm-front').getBoundingClientRect();
+    var dy=Math.round(pillsMid-(fr.top+fr.bottom)/2);
+    sc.style.translate='0 '+dy+'px'; cap.parentElement.style.translate='0 '+dy+'px';
+  }
+  addEventListener('load',fitLemari); addEventListener('resize',fitLemari);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitLemari);
+  setTimeout(fitLemari,400); setTimeout(fitLemari,1500);
+  sc.querySelectorAll('.lm-ball').forEach(function(b){
+    var on=function(){cap.textContent=b.dataset.n;cap.parentElement.style.setProperty('--c',b.style.getPropertyValue('--c'));cap.parentElement.classList.add('on');};
+    var off=function(){cap.textContent=awal;cap.parentElement.classList.remove('on');};
+    b.addEventListener('pointerenter',on); b.addEventListener('focus',on);
+    b.addEventListener('pointerleave',off); b.addEventListener('blur',off);
+    b.addEventListener('click',function(){on();b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');});
+  });
+})();
+</script>
+<script>
+// Slide Projects: kartu bertumpuk, ditekan lalu terpisah dan muncul tombol More detail
+(function () {
+  var st = document.getElementById('pjStage'); if (!st) return;
+  var wrap = st.parentElement, back = document.getElementById('pjBack');
+  function buka(v) {
+    st.classList.toggle('open', v); wrap.classList.toggle('pj-open', v);
+    st.setAttribute('aria-expanded', v ? 'true' : 'false');
+    st.setAttribute('tabindex', v ? '-1' : '0');
+  }
+  st.addEventListener('click', function () { if (!st.classList.contains('open')) buka(true); });
+  st.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && !st.classList.contains('open')) { e.preventDefault(); buka(true); } });
+  if (back) back.addEventListener('click', function () { buka(false); st.focus({ preventScroll: true }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.classList.contains('open')) buka(false); });
+})();
+</script>
+<script>
+// Slide Organization: titik dan garis waktu menyala saat baris dilewati
+(function () {
+  var rows = [].slice.call(document.querySelectorAll('#ogList .og-row')); if (!rows.length) return;
+  // Buku bisa diputar dengan geser (mouse / sentuh)
+  [].forEach.call(document.querySelectorAll('#ogList .og-bookwrap'), function (w) {
+    var bk = w.querySelector('.og-book'), ry = -28, rx = -6, sx = 0, sy = 0, on = false, id = 0;
+    function set() { bk.style.setProperty('--ry', ry + 'deg'); bk.style.setProperty('--rx', rx + 'deg'); }
+    w.addEventListener('pointerdown', function (e) { on = true; sx = e.clientX; sy = e.clientY; w.classList.add('drag'); try { w.setPointerCapture(e.pointerId); } catch (x) {} });
+    w.addEventListener('pointermove', function (e) { if (!on) return; ry += (e.clientX - sx) * .6; rx = Math.max(-60, Math.min(60, rx - (e.clientY - sy) * .4)); sx = e.clientX; sy = e.clientY; set(); });
+    function end() { on = false; w.classList.remove('drag'); }
+    w.addEventListener('pointerup', end); w.addEventListener('pointercancel', end);
+    w.addEventListener('dblclick', function () { ry = -28; rx = -6; set(); });
+    // Berputar terus saat tidak digeser; berhenti ketika di luar layar
+    var vis = false, last = 0, reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function spin(t) {
+      if (!vis) { last = 0; return; }
+      if (last && !on) { ry += (t - last) * .025; rx += (-6 - rx) * .04; set(); }
+      last = t; requestAnimationFrame(spin);
+    }
+    if (!reduce && 'IntersectionObserver' in window) new IntersectionObserver(function (es) {
+      var v = es[0].isIntersecting; if (v && !vis) { vis = true; requestAnimationFrame(spin); } else vis = v;
+    }).observe(w);
+  });
+  var tick = false;
+  function cek() {
+    tick = false; var y = innerHeight * .62;
+    rows.forEach(function (r) { var b = r.getBoundingClientRect(); r.classList.toggle('on', b.top + b.height / 2 < y); });
+  }
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(cek); } }, { passive: true });
+  addEventListener('resize', cek); cek();
+})();
+</script>
+<script>
+// Muat model pohon lebih awal (saat browser sedang menganggur), supaya tidak memuat dan menyusun 3D tepat ketika slide pohon mulai terlihat (penyebab patah-patah)
+(function () {
+  var mv = document.querySelector('model-viewer#pohon'); if (!mv) return;
+  function muat() { try { mv.loading = 'eager'; } catch (e) {} }
+  function jadwal() { (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(function () { setTimeout(muat, 1500); }); }
+  if (document.readyState === 'complete') jadwal(); else addEventListener('load', jadwal);
+})();
 </script>
 </body>
 </html>

@@ -350,6 +350,10 @@
     .btab i { background:var(--ink); color:#1b130d; }
     .btab.on { background:var(--ink); color:#1b130d; }
     .btab.on i { background:#1b130d; color:var(--ink); }
+    .bhs-more { flex:none; display:flex; overflow:hidden; border:1px solid rgba(248,239,228,.3); border-radius:99px; font:600 .64rem var(--sans); letter-spacing:.08em; color:var(--ink); cursor:pointer; }
+    .bhs-more[hidden] { display:none; }
+    .bhs-more span { padding:.3rem .55rem; opacity:.55; transition:background .2s, opacity .2s; }
+    .bhs-more span.on { background:var(--ink); color:#1b130d; opacity:1; }
     .tutup-more, .bnav { background:var(--ink); color:#1b130d; }
     .more-panel h3 { font:400 1.9rem/1.15 var(--serif); }
     .more-panel h4 { font:400 1.15rem/1.3 var(--serif); }
@@ -506,6 +510,7 @@
   <aside class="more-panel" id="morePanel" aria-label="More detail">
     <div class="more-kepala">
       <div class="blank-tab" id="blankTab"></div>
+      <button type="button" class="bhs-more" id="bhsMore" aria-label="Language" hidden><span data-b="en">EN</span><span data-b="id">ID</span></button>
       <button type="button" class="tutup-more" id="tutupMore">&times; Close</button>
     </div>
     <div class="more-isi" id="isiMore"></div>
@@ -531,6 +536,116 @@
       <h2>Automatic Navigation System for Photodiode-Based Line Follower Robot</h2>
       <p>Photodiode sensors detect the line path and generate directional control signals, with 4–6 sensor inputs.</p>
       <div class="more" hidden>
+        <section data-tab="Overview">
+          <h3>System Overview</h3>
+          <p>A line follower is a robot that follows a line on the floor automatically, without a human driving it. In this project, photodiode-based sensors read the difference in reflected light between the line and the floor, then produce direction signals that are used to control the drive motors.</p>
+          <p>The system consists of a line sensor module, an Arduino Uno microcontroller, an L298N motor driver, and two geared DC motors on an acrylic chassis. The robot moves with two drive wheels at the rear and a ball caster at the front, and turns by varying the speed difference between the two wheels.</p>
+          <p>The system has 4–6 sensor inputs. The 3D model on this page shows a two-sensor configuration, one on each side of the line.</p>
+        </section>
+        <section data-tab="Hardware">
+          <h3>Hardware</h3>
+          <ul>
+            <li><strong>Acrylic chassis:</strong> the base plate that holds all the components. Acrylic is light, easy to drill, and does not conduct electricity.</li>
+            <li><strong>Geared DC motors (2 units) and wheels:</strong> one motor on each side. The gearbox lowers the speed and raises the torque, so the robot moves smoothly and is easy to control.</li>
+            <li><strong>Ball caster:</strong> a free-rolling support at the front that keeps the chassis level and does not get in the way of turns.</li>
+            <li><strong>Arduino Uno:</strong> the brain of the system. It reads both sensors and decides how each motor moves.</li>
+            <li><strong>L298N motor driver:</strong> contains two H-bridges, one for each motor, so direction and speed can be controlled. Its power terminal is also where the battery connects.</li>
+            <li><strong>IR line sensors (2 units, MH-B module):</strong> each has an infrared LED as the emitter, a photodiode as the receiver, an LM393 comparator, and a trimpot to set the threshold. A small LED on the module shows power and the sensor output.</li>
+            <li><strong>Battery:</strong> the power source for the motors and electronics.</li>
+            <li><strong>Mini breadboard:</strong> a shared point for 5 V and ground for both sensors, so the wires do not need to be soldered.</li>
+          </ul>
+        </section>
+        <section data-tab="Components">
+          <h3>Why These Components</h3>
+          <h4>IR sensor with LM393 comparator</h4>
+          <ul>
+            <li><strong>Digital output.</strong> The comparator turns reflected light into an on or off signal, so the program only needs to read two pins, with no analog calculation.</li>
+            <li><strong>Adjustable threshold.</strong> The trimpot on the module is used to adjust sensitivity to the floor colour and the room lighting.</li>
+            <li><strong>Cheap and simple.</strong> One module needs only three wires: VCC, GND, and OUT.</li>
+          </ul>
+          <h4>L298N motor driver</h4>
+          <ul>
+            <li><strong>Arduino pins are too weak for motors.</strong> A single pin can only supply a small current, while a motor draws far more. The L298N supplies that current from the battery.</li>
+            <li><strong>Can reverse direction.</strong> The H-bridge controls the current so the motor can run forward and backward, and its speed can be set with PWM.</li>
+            <li><strong>Two motors in one module.</strong> One driver is enough for the left and right sides.</li>
+          </ul>
+          <h4>Geared DC motors and two drive wheels</h4>
+          <ul>
+            <li><strong>Enough torque.</strong> The gearbox gives the power to move the robot at a speed that is easy to control.</li>
+            <li><strong>Turns without a steering mechanism.</strong> Two separate motors are enough to turn, so the mechanics stay simple.</li>
+          </ul>
+          <h4>Arduino Uno</h4>
+          <ul>
+            <li>The 5 V logic matches the sensor modules and the driver inputs.</li>
+            <li>It has enough PWM pins for the four driver inputs, and it is easy to program.</li>
+          </ul>
+        </section>
+        <section data-tab="Pin &amp; Wiring">
+          <h3>Pins and Wiring</h3>
+          <h4>Line sensors</h4>
+          <div class="tabel">
+            <table>
+              <thead><tr><th>From</th><th>To</th><th>Function</th></tr></thead>
+              <tbody>
+                <tr><td>Left sensor <code>OUT</code></td><td>Arduino <code>D2</code></td><td>Left sensor signal</td></tr>
+                <tr><td>Right sensor <code>OUT</code></td><td>Arduino <code>D4</code></td><td>Right sensor signal</td></tr>
+                <tr><td>Left and right sensor <code>VCC</code></td><td>Breadboard 5 V rail</td><td>Sensor power</td></tr>
+                <tr><td>Left and right sensor <code>GND</code></td><td>Breadboard GND rail</td><td>Sensor ground</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>Motor driver</h4>
+          <div class="tabel">
+            <table>
+              <thead><tr><th>From</th><th>To</th><th>Function</th></tr></thead>
+              <tbody>
+                <tr><td>Arduino <code>D5</code></td><td>L298N <code>IN1</code></td><td>Left motor control</td></tr>
+                <tr><td>Arduino <code>D6</code></td><td>L298N <code>IN2</code></td><td>Left motor control</td></tr>
+                <tr><td>Arduino <code>D9</code></td><td>L298N <code>IN3</code></td><td>Right motor control</td></tr>
+                <tr><td>Arduino <code>D10</code></td><td>L298N <code>IN4</code></td><td>Right motor control</td></tr>
+                <tr><td>Left motor</td><td>L298N <code>OUT1</code> and <code>OUT2</code></td><td>Power to the left motor</td></tr>
+                <tr><td>Right motor</td><td>L298N <code>OUT3</code> and <code>OUT4</code></td><td>Power to the right motor</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Pins <code>D5</code>, <code>D6</code>, <code>D9</code> and <code>D10</code> were chosen because they all support PWM on the Arduino Uno, so the program can control the motor speed, not only the direction.</p>
+          <h4>Power and ground</h4>
+          <div class="tabel">
+            <table>
+              <thead><tr><th>From</th><th>To</th><th>Function</th></tr></thead>
+              <tbody>
+                <tr><td>Battery</td><td>L298N power terminal</td><td>Power source for motors and electronics</td></tr>
+                <tr><td>L298N <code>+12V</code></td><td>Arduino <code>Vin</code></td><td>The Arduino is also powered from the battery</td></tr>
+                <tr><td>Arduino <code>5V</code> and driver <code>5V</code></td><td>Breadboard 5 V rail</td><td>Power for the sensor modules</td></tr>
+                <tr><td>L298N GND, Arduino GND, GND rail</td><td>Joined together</td><td>Common ground so signals are read correctly</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section data-tab="How It Works">
+          <h3>How It Works</h3>
+          <p>One sensor is placed on each side of the line. When the robot is exactly over the line, both sensors read the floor and the robot drives straight.</p>
+          <ol>
+            <li>Each sensor emits infrared light onto the floor. A dark line reflects less light than a bright floor.</li>
+            <li>The photodiode receives that reflection, and the LM393 comparator turns it into a digital signal on the <code>OUT</code> pin.</li>
+            <li>The Arduino reads pins <code>D2</code> (left sensor) and <code>D4</code> (right sensor), then picks one of the states in the table below.</li>
+            <li>The Arduino sets pins <code>D5</code>, <code>D6</code>, <code>D9</code> and <code>D10</code> so that the L298N sends power to the motors according to that decision.</li>
+            <li>The different rotation of the two wheels makes the robot turn back toward the line. This process repeats continuously.</li>
+          </ol>
+          <div class="tabel">
+            <table>
+              <thead><tr><th>Left sensor</th><th>Right sensor</th><th>Robot position</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td>Floor</td><td>Floor</td><td>Line in the middle</td><td>Both wheels forward</td></tr>
+                <tr><td>Line</td><td>Floor</td><td>Drifted to the right</td><td>Turn left</td></tr>
+                <tr><td>Floor</td><td>Line</td><td>Drifted to the left</td><td>Turn right</td></tr>
+                <tr><td>Line</td><td>Line</td><td>Junction or widening line</td><td>As programmed: straight or stop</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <div class="more" lang="id" hidden>
         <section data-tab="Gambaran">
           <h3>Gambaran Sistem</h3>
           <p>Line follower adalah robot yang mengikuti garis di lantai secara otomatis, tanpa dikendalikan manusia. Pada proyek ini, sensor berbasis fotodioda membaca perbedaan pantulan cahaya antara garis dan lantai, lalu menghasilkan sinyal arah yang dipakai untuk mengatur motor penggerak.</p>
@@ -649,6 +764,179 @@
       <!-- Isi panel "More detail" (kanan layar). Tiap <section> = satu blank dengan judul <h3> sendiri; pengunjung berpindah lewat tab di atas panel.
            Tambah blank baru dengan menyalin satu <section>. -->
       <div class="more" hidden>
+        <section>
+          <h3>Introduction</h3>
+          <p>Today, four-wheel-drive (4WD) mobile robots are widely used because they provide mechanical stability and strong traction (Delgado-Oleas et al., 2023). To support this high mobility, Brushless Direct Current (BLDC) motors are commonly chosen as the main actuator because of their high power efficiency and robust mechanical torque. However, operating a BLDC motor in a robotic system is not as easy as a conventional DC motor, because it needs a dedicated driver that can perform phase commutation so the motor spins stably.</p>
+          <p>Implementing a 4WD system often runs into technical limits, because it is hard to find a controller on the market that can handle four BLDC motor channels at once at a reasonable cost. Most available drivers support only two channels, while more complex industrial controllers are often priced very high. At the actuator level, the inherent physical characteristics of each motor often differ, so applying the same Pulse Width Modulation (PWM) value does not necessarily produce exactly the same wheel speed in Revolutions Per Minute (RPM). In addition, if instructions from the main computer are delayed (latency), the motor response becomes unsynchronised. This mismatch in direction and speed between wheels greatly increases the risk of slip and makes the robot deviate from its path (Ye et al., 2023).</p>
+          <p>Based on these limitations and problems, this research proposes a BLDC motor control system for driving a ROS 2-based mobile robot. The system can drive four BLDC motor channels simultaneously and is compatible with the ROS 2 middleware. It separates the computing load between hardware control and software. At the low level, a microcontroller (RP2040) is used specifically to execute PWM signals, set the direction (DIR), and apply braking (brake) on the motor drivers. Then, so that the microcontroller can receive commands without communication bottlenecks, Robot Operating System 2 (ROS 2) is used as the high-level solution. ROS 2 was chosen because its Data Distribution Service (DDS) protocol guarantees real-time data delivery with very low latency. In this research, testing focused on applying ROS 2 instructions to the microcontroller's response in running the actuator features precisely. The proposed system is expected to offer a low-cost solution that is easy to develop further.</p>
+        </section>
+        <section>
+          <h3>System Design</h3>
+          <p>The system design describes the relationships between the main components of the BLDC motor drive control system. The system consists of an RP2040 microcontroller as the control centre, BLDC drivers as the power amplifiers, and hoverboard BLDC motors as the actuators.</p>
+          <p>The RP2040 generates PWM signals that are sent to the motor drivers. Each driver then regulates the current and voltage given to the BLDC motor, so the motor speed can be controlled according to the PWM Duty Cycle value.</p>
+          <p>The control system is divided into two main parts: a high-level control system and a low-level control system. The high-level system is represented by a PC that acts as the command processing centre and user interface. The low-level system is represented by the RP2040 microcontroller, which generates the control signals for the motors.</p>
+          <p>Control commands from the PC are sent to the RP2040 microcontroller over USB. The RP2040 then processes the commands and generates PWM signals that are sent to each BLDC motor driver. The motor drivers then regulate the power supply to the BLDC motors, so the motor speed and direction can be controlled as commanded.</p>
+          <p>The hardware design of this system focuses on integrating a Raspberry Pi Pico (RP2040) microcontroller with four ZS-X11H BLDC motor drivers to drive a Four Wheel Drive (4WD) robot.</p>
+          <div class="tabel">
+            <table>
+              <thead><tr><th>No</th><th>Driver Unit</th><th>RP2040 Pin Name</th><th>Signal Function</th></tr></thead>
+              <tbody>
+                <tr><td rowspan="4">1</td><td rowspan="4">Motor 1</td><td>GP22</td><td>PWM (Speed)</td></tr>
+                <tr><td>GP23</td><td>Stop (STP)</td></tr>
+                <tr><td>GP24</td><td>Brake (BRK)</td></tr>
+                <tr><td>GP25</td><td>Rotation (DIR)</td></tr>
+                <tr><td rowspan="4">2</td><td rowspan="4">Motor 2</td><td>GP18</td><td>PWM (Speed)</td></tr>
+                <tr><td>GP19</td><td>Stop (STP)</td></tr>
+                <tr><td>GP20</td><td>Brake (BRK)</td></tr>
+                <tr><td>GP21</td><td>Rotation (DIR)</td></tr>
+                <tr><td rowspan="4">3</td><td rowspan="4">Motor 3</td><td>GP9</td><td>PWM (Speed)</td></tr>
+                <tr><td>GP10</td><td>Stop (STP)</td></tr>
+                <tr><td>GP11</td><td>Brake (BRK)</td></tr>
+                <tr><td>GP12</td><td>Rotation (DIR)</td></tr>
+                <tr><td rowspan="4">4</td><td rowspan="4">Motor 4</td><td>GP13</td><td>PWM (Speed)</td></tr>
+                <tr><td>GP14</td><td>Stop (STP)</td></tr>
+                <tr><td>GP15</td><td>Brake (BRK)</td></tr>
+                <tr><td>GP16</td><td>Rotation (DIR)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section data-tab="Software">
+          <h3>Software</h3>
+          <p>The software of this system uses the Robot Operating System 2 (ROS 2) Humble ecosystem. The design is divided into two main parts: the microcontroller (RP2040) side as the low-level executor and the central computer (PC) side as the high-level controller.</p>
+          <p>On the microcontroller side, programming uses the Arduino framework with the <code>micro_ros_platformio</code> library. The program is structured to manage three topic subscriptions simultaneously:</p>
+          <ol>
+            <li>Topic <code>/cmd_4wd</code> (<code>Float32MultiArray</code>): receives an array of four speed values, one for each wheel.</li>
+            <li>Topic <code>/cmd_brake</code> (<code>Bool</code>): receives the braking state, active or inactive.</li>
+            <li>Topic <code>/cmd_ignition</code> (<code>Bool</code>): receives the ignition (engine) state, on or off.</li>
+          </ol>
+          <p>The control logic on the RP2040 also includes a dedicated atomic error handling function for the Dual-Core ARM Cortex-M0+ architecture so that data communication stays stable. In addition, the PWM frequency is set to 20 kHz to minimise audible noise from the BLDC motors and give a smooth response.</p>
+          <p>The high-level controller is developed in Python, using the <code>pynput</code> library to capture keyboard input in real time. This node has several main control features:</p>
+          <ul>
+            <li><strong>Ignition toggle system:</strong> The <code>K</code> key works as a digital ignition switch to enable or disable the whole drive system.</li>
+            <li><strong>Duty Cycle adjustment:</strong> The up and down arrow keys set the speed (throttle) level in 25% increments.</li>
+            <li><strong>Individual actuator control:</strong> The system is designed to move each wheel independently. Pressing keys <code>1</code>, <code>2</code>, <code>3</code> and <code>4</code> commands the respective wheel to move forward, while keys <code>q</code>, <code>w</code>, <code>e</code> and <code>r</code> command reverse motion.</li>
+          </ul>
+        </section>
+        <section data-tab="How It Works">
+          <h3>Working Principle</h3>
+          <p>The working principle of the 4WD mobile robot drive control system based on BLDC motors starts with communication between the computer (PC) and the RP2040 microcontroller. The PC acts as the control centre and programming medium, where control commands are given as digital data sent to the microcontroller over a USB interface. These commands represent the speed and direction values the robot should execute.</p>
+          <p>After receiving data from the PC, the RP2040 processes the incoming commands. The received control data is then translated into Pulse Width Modulation (PWM) signals on the designated output pins. This PWM signal is the main control signal that sets the BLDC motor speed. The Duty Cycle value of the PWM signal determines how much power is delivered to the motor.</p>
+          <p>The PWM signal produced by the RP2040 is then sent to each BLDC motor driver. The motor driver acts as a power amplifier that bridges the low-power control signal from the microcontroller and the high-power needs of the BLDC motor. The driver regulates the current and voltage supplied to the motor based on the PWM Duty Cycle value it receives.</p>
+          <p>The hoverboard BLDC motors receive power from the drivers and rotate according to the control signal. This system uses four BLDC motors, each controlled independently by one motor driver. This configuration allows the speed of each wheel to be set separately, so the system can operate as a four-wheel-drive (4WD) mobile robot.</p>
+          <p>Changes in the PWM Duty Cycle given by the microcontroller change the BLDC motor speed. In this way the system can move the robot flexibly, whether forward, backward, or turning, according to commands from the PC. All components work together with the same ground reference to keep the control system stable and reliable.</p>
+        </section>
+        <section data-tab="ROS 2 Link">
+          <h3>ROS 2 Connection Test on the Control System</h3>
+          <p>The initial test was carried out to make sure the communication path between the central computer (PC device) running ROS 2 Humble and the RP2040 microcontroller works properly. This communication is bridged by the micro-ROS agent over a serial interface.</p>
+          <p>Based on the results in the Ubuntu terminal, a <em>permission denied</em> problem first appeared when accessing the <code>/dev/ttyACM0</code> device. This was solved by granting access with the command <code>sudo chmod 666</code> and adding the user to the <code>dialout</code> group. Once permission was granted, the micro-ROS agent was run with a baudrate of 115200.</p>
+          <p>The test results show that the connection was established, indicated by the following:</p>
+          <ol>
+            <li><strong>Session established:</strong> The microcontroller successfully performed a handshake with the agent.</li>
+            <li><strong>Topic Created:</strong> The system successfully created the <code>cmd_vel</code> topic (or other relevant topics) that will be used to receive movement instructions.</li>
+            <li><strong>Publisher/Subscriber Created:</strong> The communication entities on the microcontroller side have been registered in the overall ROS 2 ecosystem.</li>
+          </ol>
+        </section>
+        <section data-tab="PWM Signal">
+          <h3>PWM Control Signal Test</h3>
+          <p>The PWM signal test was carried out to make sure the RP2040 microcontroller can produce a Duty Cycle output that is linear and matches the program instructions. Measurements were taken with an oscilloscope connected to the PWM output pin going to the motor driver. The test was done in steps at Duty Cycles of 20%, 40%, 60%, 80%, and 100%.</p>
+          <p>Based on the visual observations on the oscilloscope screen, it can be concluded that the RP2040 microcontroller generates the PWM control signal with very high precision. The actual Duty Cycle values measured by the oscilloscope are almost identical to the programmed target values (error under 1%).</p>
+          <p>In addition, the measured PWM frequency was very stable at 20.01 kHz across all Duty Cycle variations. The peak-to-peak voltage (Vpp) was also around 3.44 V, which matches the logic level of the RP2040 microcontroller (3.3 V nominal). A stable square waveform without significant noise or distortion shows that the low-level control signal path from the microcontroller to the motor driver is in an ideal condition for controlling BLDC motor speed proportionally.</p>
+        </section>
+        <section data-tab="DIR &amp; Brake">
+          <h3>Direction (DIR) and Brake Test</h3>
+          <h4>A. Direction (DIR)</h4>
+          <p>In the static test, the system could change the direction of rotation according to the given logic without problems. A dynamic test was then carried out by commanding a direction change while the wheels were spinning.</p>
+          <ul>
+            <li><strong>Result:</strong> The system could execute the direction change immediately. However, in the dynamic test, a slight mechanical jolt was found when the wheel changed direction suddenly. This shows that the system responds very quickly to changes in the DIR logic, although the transition places a momentary inertial load on the wheel mechanics.</li>
+          </ul>
+          <h4>B. Braking (Brake)</h4>
+          <p>The brake feature was tested by activating the brake pin while the motor was spinning at constant speed. This test is very important to ensure the robot's operational safety when it meets obstacles.</p>
+          <ul>
+            <li><strong>Result:</strong> The brake feature works perfectly. Based on observation, when the brake pin is active the wheel stops smoothly at once, without any significant mechanical jolt. This smooth braking is very good for the stability of the robot's structure, because it minimises the risk of slip or excessive shock to the electronic components when the robot stops suddenly.</li>
+          </ul>
+        </section>
+        <section data-tab="RPM Speed">
+          <h3>Motor Speed (RPM) Test</h3>
+          <p>The wheel speed was measured with a tachometer. The test was done at PWM variations of 25%, 50%, 75%, and 100% with a uniform direction of rotation. Data was collected in 3 trials for each motor to get a precise average. The measurement was split into two conditions to observe the effect of sharing the power load.</p>
+          <h4>Individual Condition (Only the Tested Motor Is On)</h4>
+          <p class="cap">Average RPM Measurement Results, Individual Condition</p>
+          <div class="tabel angka">
+            <table>
+              <thead>
+                <tr><th rowspan="2">Motor/ Driver</th><th rowspan="2">Trial</th><th colspan="4">RPM</th></tr>
+                <tr><th>PWM 25%</th><th>PWM 50%</th><th>PWM 75%</th><th>PWM 100%</th></tr>
+              </thead>
+              <tbody>
+                <tr><td rowspan="4">Motor 1</td><td>1</td><td>842</td><td>1436</td><td>1968</td><td>2280</td></tr>
+                <tr><td>2</td><td>840</td><td>1437</td><td>1962</td><td>2278</td></tr>
+                <tr><td>3</td><td>837</td><td>1430</td><td>1963</td><td>2282</td></tr>
+                <tr class="rata"><td>Average</td><td>839,67</td><td>1434,33</td><td>1964,33</td><td>2280,00</td></tr>
+                <tr><td rowspan="4">Motor 2</td><td>1</td><td>924</td><td>1593</td><td>2190</td><td>2542</td></tr>
+                <tr><td>2</td><td>926</td><td>1594</td><td>2189</td><td>2537</td></tr>
+                <tr><td>3</td><td>923</td><td>1590</td><td>2192</td><td>2543</td></tr>
+                <tr class="rata"><td>Average</td><td>924,33</td><td>1592,33</td><td>2190,33</td><td>2540,67</td></tr>
+                <tr><td rowspan="4">Motor 3</td><td>1</td><td>940</td><td>1594</td><td>2171</td><td>2519</td></tr>
+                <tr><td>2</td><td>937</td><td>1595</td><td>2172</td><td>2514</td></tr>
+                <tr><td>3</td><td>936</td><td>1591</td><td>2158</td><td>2516</td></tr>
+                <tr class="rata"><td>Average</td><td>937,67</td><td>1593,33</td><td>2167,00</td><td>2516,33</td></tr>
+                <tr><td rowspan="4">Motor 4</td><td>1</td><td>853</td><td>1452</td><td>1990</td><td>2304</td></tr>
+                <tr><td>2</td><td>851</td><td>1450</td><td>1988</td><td>2306</td></tr>
+                <tr><td>3</td><td>854</td><td>1454</td><td>1991</td><td>2312</td></tr>
+                <tr class="rata"><td>Average</td><td>852,67</td><td>1452,00</td><td>1989,67</td><td>2307,33</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>Integrated Condition (All Motors On)</h4>
+          <p>This test represents the actual condition when the robot operates, where all four motors are switched on at the same time, but the tachometer measurement is still taken per wheel.</p>
+          <p class="cap">Integrated Condition Test (All Motors On)</p>
+          <div class="tabel angka">
+            <table>
+              <thead>
+                <tr><th rowspan="2">Motor/ Driver</th><th rowspan="2">Trial</th><th colspan="4">RPM</th></tr>
+                <tr><th>PWM 25%</th><th>PWM 50%</th><th>PWM 75%</th><th>PWM 100%</th></tr>
+              </thead>
+              <tbody>
+                <tr><td rowspan="4">Motor 1</td><td>1</td><td>828</td><td>1410</td><td>1932</td><td>2232</td></tr>
+                <tr><td>2</td><td>829</td><td>1411</td><td>1929</td><td>2238</td></tr>
+                <tr><td>3</td><td>825</td><td>1408</td><td>1930</td><td>2234</td></tr>
+                <tr class="rata"><td>Average</td><td>827,33</td><td>1409,67</td><td>1930,33</td><td>2234,67</td></tr>
+                <tr><td rowspan="4">Motor 2</td><td>1</td><td>893</td><td>1565</td><td>2149</td><td>2483</td></tr>
+                <tr><td>2</td><td>912</td><td>1567</td><td>2147</td><td>2480</td></tr>
+                <tr><td>3</td><td>913</td><td>1553</td><td>2145</td><td>2475</td></tr>
+                <tr class="rata"><td>Average</td><td>906,00</td><td>1561,67</td><td>2147,00</td><td>2479,33</td></tr>
+                <tr><td rowspan="4">Motor 3</td><td>1</td><td>933</td><td>1576</td><td>2133</td><td>2446</td></tr>
+                <tr><td>2</td><td>934</td><td>1578</td><td>2137</td><td>2460</td></tr>
+                <tr><td>3</td><td>925</td><td>1565</td><td>2138</td><td>2463</td></tr>
+                <tr class="rata"><td>Average</td><td>930,67</td><td>1573,00</td><td>2136,00</td><td>2456,33</td></tr>
+                <tr><td rowspan="4">Motor 4</td><td>1</td><td>830</td><td>1425</td><td>1957</td><td>2258</td></tr>
+                <tr><td>2</td><td>841</td><td>1429</td><td>1955</td><td>2261</td></tr>
+                <tr><td>3</td><td>840</td><td>1431</td><td>1956</td><td>2263</td></tr>
+                <tr class="rata"><td>Average</td><td>837,00</td><td>1428,33</td><td>1956,00</td><td>2260,67</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Based on the test data above, increasing the PWM Duty Cycle percentage increases the speed (RPM) linearly on all motors. There are two important findings from these tests:</p>
+          <ul>
+            <li><strong>Effect of current load:</strong> There is a consistent drop in RPM (about 1% to 2%) in the integrated condition (all motors on) compared with the individual condition. This drop is normal and is caused by the current from the main power supply being shared across the four driver loads at the same time. Even so, the drop is very small and shows that the power supply used is robust enough to handle the operational load of all four BLDC motors.</li>
+            <li><strong>Mechanical characteristics of the motors:</strong> A disparity (difference) in inherent performance between the motors was found. At the same PWM value, Motor 2 and Motor 3 produce significantly higher RPM than Motor 1 and Motor 4 (a difference of about 100 to 200 RPM at maximum speed). This difference is generally caused by manufacturing tolerances in the magnets or coils of the used hoverboard motors. This data is crucial, because it indicates that to keep the 4WD robot moving perfectly straight, the high-level control system (such as a navigation node in ROS 2) must implement a speed compensation algorithm or a single PID control (based on encoders/odometry) to equalise the actual rotation of the four wheels.</li>
+          </ul>
+        </section>
+        <section data-tab="RPM Analysis">
+          <h3>RPM Difference Analysis and the Wheel Synchronisation Challenge</h3>
+          <p>The electrical and mechanical characteristics of this 4WD mobile robot drive system were tested using a Lodester 8102 DC power supply with a constant working voltage regulated at 20 V. To get objective parameter data, the test was carried out with no direct mechanical load from the floor (no-load condition), with the robot body supported so that all four wheels were in the air.</p>
+          <p>Based on the current measured on the power supply, the following current consumption data was obtained:</p>
+          <ul>
+            <li><strong>Individual condition:</strong> When only one motor is activated on its own, the average current drawn by one ZS-X11H motor driver unit is around 2 A.</li>
+            <li><strong>Integrated condition:</strong> When all four motors are activated at the same time through ROS 2 commands, the total current drawn from the power supply rises to roughly 2.5 A. This total current increase, which is not four times the single-motor value, is influenced by the no-load (wheels in the air) test condition, where the motor does not need large torque to maintain its speed once it has overcome the initial inertia.</li>
+          </ul>
+          <p>Based on the speed (RPM) tests, an inherent speed disparity between the actuators was found. At identical Duty Cycle values, Motor 2 and Motor 3 consistently spin faster than Motor 1 and Motor 4, with the gap widening at maximum speed (a difference of up to ~200 RPM at 100% PWM).</p>
+          <p>This RPM difference is normal in hardware-level, open-loop testing (without corrective feedback). The data shows that the four wheels are not yet synchronised because the control system at this stage is still open-loop, so there is no mechanism to adjust automatically to the actual motor speed. This disparity is generally caused by mechanical and electrical manufacturing tolerances in the hoverboard BLDC motors, such as slight differences in coil winding thickness (resistance R), permanent magnet flux (Ke), and friction in the shaft bearings.</p>
+          <p>Although normal for the hardware, this RPM difference becomes a critical challenge in the navigation control system of a 4WD mobile robot. The 4WD configuration is very sensitive to wheel rotation mismatch. A small speed difference between wheels on the same side or on opposite sides can cause lateral friction, slip, and deviation of the robot's path from the commanded one.</p>
+          <p>In this system architecture, the RPM difference will later be synchronised by a controller node in ROS 2 (such as a PID controller in the hardware interface) that uses Hall sensor feedback to dynamically correct each wheel's PWM value in real time, so that all four wheels rotate at truly uniform actual speed.</p>
+        </section>
+      </div>
+      <div class="more" lang="id" hidden>
         <section>
           <h3>Pengenalan</h3>
           <p>Saat ini, robot mobile berkonfigurasi empat roda (Four Wheel Drive / 4WD) banyak digunakan karena mampu memberikan kestabilan mekanis dan traksi yang kuat (Delgado-Oleas et al., 2023). Untuk mendukung mobilitas yang tinggi tersebut, aktuator berjenis motor Brushless Direct Current (BLDC) umumnya dipilih sebagai penggerak utama karena memiliki tingkat efisiensi daya yang tinggi serta torsi mekanis yang tangguh. Namun, pengoperasian motor BLDC dalam sistem robotika tidak semudah motor DC konvensional karena memerlukan driver khusus yang mampu melakukan komutasi fasa agar motor dapat berputar dengan stabil.</p>
@@ -828,6 +1116,87 @@
       <h2>Smart Socket Dual Channels IoT</h2>
       <p>Individual project: a dual-channel smart socket prototype combining electrical switching with IoT-based control, with 2 independent outputs.</p>
       <div class="more" hidden>
+        <section data-tab="Overview">
+          <h3>System Overview</h3>
+          <p>Smart Socket is a two-channel smart socket prototype controlled over the internet. An ESP microcontroller (Wemos D1 mini) connects to the Blynk IoT service, and the user turns the sockets on or off from the Blynk app on a smartphone.</p>
+          <p>The socket terminal has two outlets, so the system has two separate controls in the app: one for each outlet. Both can be switched on and off independently. This is an individual project with 2 independent outputs.</p>
+        </section>
+        <section data-tab="Hardware">
+          <h3>Hardware</h3>
+          <ul>
+            <li><strong>Wemos D1 mini (ESP8266):</strong> a microcontroller with Wi-Fi. It connects to Blynk, receives commands from the app, and controls both relays through its two output pins.</li>
+            <li><strong>Two-channel relay:</strong> two electrically operated switches, one for each outlet.</li>
+            <li><strong>5 V charger and USB cable:</strong> powers the D1 mini. The relay gets 5 V from the 5V pin on the D1 mini.</li>
+            <li><strong>Jumper wires:</strong> four wires connect the D1 mini to the relay: 5 V, ground, and the <code>IN1</code> and <code>IN2</code> signals.</li>
+            <li><strong>Plug, COM wire, and power cable:</strong> carry mains voltage from the plug to the relay, then to the socket terminal through a three-core cable (brown, blue, green-yellow).</li>
+            <li><strong>Socket terminal with brass busbars:</strong> two outlets with brass contacts that the device plug pins touch. An indicator LED with its resistor is also fitted here.</li>
+            <li><strong>Black box:</strong> the housing for the D1 mini, relay, and charger, so the mains part is isolated from the outside.</li>
+          </ul>
+        </section>
+        <section data-tab="Components">
+          <h3>Why a Charger and a Two-Channel Relay</h3>
+          <h4>5 V charger</h4>
+          <p>The microcontroller and the relay module run on low-voltage DC at 5 V, while the socket receives AC mains voltage. The two must not be connected directly, so a step-down supply is needed.</p>
+          <ul>
+            <li><strong>Ready-made power supply.</strong> A charger already contains an AC-to-DC converter, so there is no need to design a step-down circuit yourself. Designing one from scratch at mains voltage is more complex and risky.</li>
+            <li><strong>Isolated from the mains.</strong> In general a charger separates the mains side from the 5 V output side, and has basic protection such as current limiting. The electronics side is therefore safer to touch and program.</li>
+            <li><strong>Stable voltage.</strong> Its output is smooth enough for the ESP Wi-Fi, which briefly draws more current when transmitting data.</li>
+            <li><strong>Practical.</strong> The USB cable fits the Wemos D1 mini connector directly, is cheap, and is easy to replace if it breaks.</li>
+            <li><strong>Enough capacity.</strong> The Wemos D1 mini and two relay coils need only a small current, far below what a common 5 V charger can supply. Make sure the charger's maximum current is above the total requirement.</li>
+          </ul>
+          <h4>2-channel relay module</h4>
+          <p>An ESP pin only outputs 3.3 V at a small current, so it cannot switch a mains load directly. The relay bridges the two: its control side receives a small signal, while its contacts switch the mains voltage.</p>
+          <ul>
+            <li><strong>Electrically isolated.</strong> The relay contacts are not connected to the control side. The module used also has a PC817 optocoupler, so the ESP is isolated from the mains.</li>
+            <li><strong>Comes with supporting circuitry.</strong> The module contains a driver transistor, a diode that protects against coil voltage spikes, and an LED that lights when a channel is active. That LED is useful for testing without a computer.</li>
+            <li><strong>Suitable for AC loads.</strong> A mechanical relay can switch AC voltage up to the limit printed on its body (the relay type common on modules like this is usually about 10 A, 250 V AC). Check the rating on the relay used and match it to the load.</li>
+            <li><strong>Two channels, one module.</strong> The terminal has two outlets that must be controllable separately. One two-channel module gives two independent switches with only two signal pins (<code>IN1</code> and <code>IN2</code>) plus power, which is more compact than two single-channel modules.</li>
+          </ul>
+        </section>
+        <section data-tab="Pin &amp; Wiring">
+          <h3>Pins and Wiring</h3>
+          <p>The circuit is split into two parts: the low-voltage (5 V) control side and the mains side switched by the relay.</p>
+          <h4>Control side (5 V)</h4>
+          <div class="tabel">
+            <table>
+              <thead><tr><th>From</th><th>To</th><th>Function</th></tr></thead>
+              <tbody>
+                <tr><td>5 V charger (USB cable)</td><td>D1 mini USB connector</td><td>Power for the D1 mini</td></tr>
+                <tr><td>D1 mini <code>5V</code></td><td>Relay <code>VCC</code></td><td>Relay module power</td></tr>
+                <tr><td>D1 mini <code>G</code></td><td>Relay <code>GND</code></td><td>Common ground</td></tr>
+                <tr><td>D1 mini <code>D1</code></td><td>Relay <code>IN1</code></td><td>Channel 1 control, for outlet 1</td></tr>
+                <tr><td>D1 mini <code>D2</code></td><td>Relay <code>IN2</code></td><td>Channel 2 control, for outlet 2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>Mains side</h4>
+          <div class="tabel">
+            <table>
+              <thead><tr><th>From</th><th>To</th><th>Function</th></tr></thead>
+              <tbody>
+                <tr><td>Plug (phase)</td><td>Relay <code>COM</code> channel 1</td><td>Power input to the relay</td></tr>
+                <tr><td>Relay <code>COM</code> channel 1</td><td>Relay <code>COM</code> channel 2</td><td>Link wire: both channels share the same phase</td></tr>
+                <tr><td>Relay output contact</td><td>Power cable to the terminal</td><td>Switched phase going to the outlet</td></tr>
+                <tr><td>Three-core cable</td><td>Socket terminal</td><td>Brown (L), blue (N), green-yellow (PE)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Only the phase wire (L) is switched by the relay. Neutral (N) and earth (PE) do not pass through the relay. The mains part carries high voltage, so all of it is placed inside the box.</p>
+        </section>
+        <section data-tab="How It Works">
+          <h3>How It Works</h3>
+          <ol>
+            <li>When powered on, the ESP connects to the Wi-Fi network and then to the Blynk server using its device token.</li>
+            <li>In the Blynk app on the smartphone there are two buttons: one for outlet 1 and one for outlet 2.</li>
+            <li>When a button is pressed, the app sends an ON or OFF command through the Blynk server to the ESP.</li>
+            <li>The ESP receives the command and changes the voltage on its output pin: <code>D1</code> for outlet 1 and <code>D2</code> for outlet 2.</li>
+            <li>That signal goes into <code>IN1</code> or <code>IN2</code> on the relay, so the relay closes or opens its contact.</li>
+            <li>When the relay contact closes, mains voltage flows to the matching outlet. When it opens, that outlet turns off.</li>
+            <li>The two channels work independently, so switching on one outlet does not change the other. The indicator LED on the terminal stays lit while voltage is present.</li>
+          </ol>
+        </section>
+      </div>
+      <div class="more" lang="id" hidden>
         <section data-tab="Gambaran">
           <h3>Gambaran Sistem</h3>
           <p>Smart Socket adalah prototipe stop kontak pintar dua kanal yang dikendalikan lewat internet. Mikrokontroler ESP (Wemos D1 mini) terhubung ke layanan IoT Blynk, dan pengguna menyalakan atau mematikan stop kontak dari aplikasi Blynk di smartphone.</p>
@@ -946,7 +1315,8 @@
           deskripsi: a.querySelector('p').textContent.trim(),
           gambar: img ? img.getAttribute('src') : null,
           href: a.dataset.href || '', model: a.dataset.model || '',
-          more: (a.querySelector('.more') || {}).innerHTML || '',
+          more: (a.querySelector('.more:not([lang="id"])') || {}).innerHTML || '',
+          moreId: (a.querySelector('.more[lang="id"]') || {}).innerHTML || '',
           art: Number(a.dataset.art) || (i % 3 + 1),
           warna: a.dataset.warna || '#f28c62',
           fitur: (a.dataset.fitur || '').split(';').filter(Boolean).map(s => s.split('|'))
@@ -1579,11 +1949,20 @@
         $('blankSebelum').disabled = blankAktif === 0;
         $('blankBerikut').disabled = blankAktif === blank.length - 1;
       }
-      function aturLanjut(ya) {
+      let bahasaMore = 'en';
+      try { localStorage.removeItem('bahasaMore'); } catch (e) {} // selalu mulai dari English; pilihan ID hanya berlaku selama halaman terbuka
+      function aturLanjut(ya, simpan) {
         body.classList.toggle('lanjut', ya);
         if (!ya) return;
+        const kini = blankAktif;
         const tmp = document.createElement('div');
-        tmp.innerHTML = data[aktif].more;
+        tmp.innerHTML = (bahasaMore === 'id' && data[aktif].moreId) ? data[aktif].moreId : data[aktif].more;
+        const adaId = !!data[aktif].moreId;
+        $('bhsMore').hidden = !adaId;
+        [...$('bhsMore').children].forEach(s => s.classList.toggle('on', s.dataset.b === bahasaMore));
+        $('tutupMore').innerHTML = bahasaMore === 'id' ? '&times; Tutup' : '&times; Close';
+        $('blankSebelum').innerHTML = bahasaMore === 'id' ? '&larr; Sebelumnya' : '&larr; Previous';
+        $('blankBerikut').innerHTML = bahasaMore === 'id' ? 'Berikutnya &rarr;' : 'Next &rarr;';
         blank = [...tmp.querySelectorAll('section')].map(s => ({ judul: (s.querySelector('h3') || {}).textContent || '', tab: s.dataset.tab || '', html: s.innerHTML }));
         if (!blank.length) blank = [{ judul: '', html: tmp.innerHTML }];
         $('blankTab').innerHTML = '';
@@ -1597,7 +1976,7 @@
           $('blankTab').appendChild(t);
         });
         $('blankNav').hidden = blank.length < 2;
-        tampilBlank(0);
+        tampilBlank(simpan ? kini : 0);
       }
       // Dari mode Detail (robot terpecah) robot menyatu lagi, pindah ke kiri, dan penjelasan muncul di kanan
       function bukaLanjut() {
@@ -1619,6 +1998,10 @@
       $('blankSebelum').addEventListener('click', () => tampilBlank(blankAktif - 1));
       $('blankBerikut').addEventListener('click', () => tampilBlank(blankAktif + 1));
       $('tutupMore').addEventListener('click', tutupDetail);
+      $('bhsMore').addEventListener('click', () => {
+        bahasaMore = bahasaMore === 'id' ? 'en' : 'id';
+        aturLanjut(true, true);
+      });
       document.querySelector('.kembali').addEventListener('click', e => {
         if (!body.classList.contains('fokus') && !body.classList.contains('lanjut')) return;
         e.preventDefault();

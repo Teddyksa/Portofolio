@@ -1005,7 +1005,7 @@
           urut.slice(dari, ke).forEach((t, i) => { const li = buat('li', /^(Moments|Other Moments)/.test(t || '') ? 'sub' : ''); li.append(buat('span', 't', t || 'Page'), buat('i', 'titik'), buat('b', 'n', String(4 + dari + i))); ol.appendChild(li); });
           return sebagian('isi-teks', buat('h4', '', kepala), ol);
         };
-        faces.splice(1, 0, daftar(0, urut.length, 'Daftar isi'), () => sebagian('tengah')); // semua daftar dipadatkan di halaman 2, halaman 3 dibiarkan kosong
+        faces.splice(1, 0, daftar(0, urut.length, 'Table of contents'), () => sebagian('tengah')); // semua daftar dipadatkan di halaman 2, halaman 3 dibiarkan kosong
         if (faces.length % 2) faces.push(() => sebagian('tengah')); // halaman penutup dibiarkan kosong (tanpa logo dan tulisan)
         const S = faces.length / 2, T = S + 1; // T = jumlah lembar termasuk sampul
         let nomorHal = 0;
