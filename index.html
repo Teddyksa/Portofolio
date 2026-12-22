@@ -485,6 +485,74 @@
       .og-name { align-self:start; }
     }
   </style>
+  <style id="ss-css">
+    .ss-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.75rem; margin-top:1.75rem; }
+    .ss-stats > div { border:1px solid rgba(159,214,255,.22); background:rgba(95,212,255,.06); padding:.9rem 1rem; }
+    .ss-stats b { display:block; font:800 clamp(1.6rem,3vw,2.4rem)/1 'Bricolage Grotesque',sans-serif; color:#eaf6ff; }
+    .ss-stats span { display:block; margin-top:.3rem; font:500 .7rem/1.3 'JetBrains Mono',monospace; letter-spacing:.08em; text-transform:uppercase; color:#9fc3e0; }
+    .ss-phases { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; margin-top:1.75rem; }
+    .ss-phase, .ss-why > div { border:1px solid rgba(159,214,255,.18); background:rgba(4,20,40,.35); padding:1.25rem 1.35rem; }
+    .ss-phase h4, .ss-why h4 { font:600 1.05rem/1.3 'Bricolage Grotesque',sans-serif; color:#fff; margin-top:.35rem; }
+    .ss-phase ul { margin-top:.8rem; display:grid; gap:.55rem; list-style:none; padding:0; }
+    .ss-phase li { position:relative; padding-left:1rem; font-size:.85rem; line-height:1.55; color:#b9cfe3; }
+    .ss-phase li::before { content:''; position:absolute; left:0; top:.55em; width:5px; height:5px; border-radius:50%; background:#5fd4ff; box-shadow:0 0 8px rgba(95,212,255,.7); }
+    .ss-why { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; margin-top:1.25rem; }
+    .ss-why p:not(.font-mono) { margin-top:.6rem; font-size:.85rem; line-height:1.65; color:#b9cfe3; }
+    @media (max-width:760px) { .ss-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } .ss-phases, .ss-why { grid-template-columns:1fr; } }
+      .ss-industri { margin-top:1.75rem; border:1px solid rgba(95,212,255,.55); background:linear-gradient(135deg,rgba(95,212,255,.14),rgba(4,20,40,.45)); padding:1.6rem 1.6rem 1.7rem; box-shadow:0 0 0 1px rgba(95,212,255,.12) inset, 0 18px 40px rgba(2,10,22,.35); }
+    .ss-industri > h4 { font:800 clamp(1.4rem,2.6vw,2rem)/1.2 'Bricolage Grotesque',sans-serif; color:#fff; margin-top:.4rem; }
+    .ss-ind-intro { margin-top:.8rem; max-width:60rem; font-size:.95rem; line-height:1.7; color:#cfe3f4; }
+    .ss-ind-grid { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:1.5rem; margin-top:1.4rem; }
+    .ss-rundown { list-style:none; padding:0; margin:0; position:relative; }
+    .ss-rundown::before { content:''; position:absolute; left:5px; top:.5rem; bottom:.5rem; width:2px; background:rgba(95,212,255,.35); }
+    .ss-rundown li { position:relative; padding:0 0 1rem 1.6rem; }
+    .ss-rundown li::before { content:''; position:absolute; left:0; top:.35rem; width:12px; height:12px; border-radius:50%; background:#5fd4ff; box-shadow:0 0 10px rgba(95,212,255,.7); }
+    .ss-rundown span { display:block; font:600 .72rem/1 'JetBrains Mono',monospace; letter-spacing:.1em; color:#5fd4ff; }
+    .ss-rundown p { margin-top:.35rem; font-size:.88rem; line-height:1.55; color:#e3f0fb; }
+    .ss-belajar { display:grid; gap:.85rem; align-content:start; }
+    .ss-belajar > div { border:1px solid rgba(159,214,255,.22); background:rgba(4,20,40,.45); padding:.85rem 1rem; }
+    .ss-belajar h5 { font:600 .98rem/1.3 'Bricolage Grotesque',sans-serif; color:#fff; }
+    .ss-belajar p:not(.font-mono) { margin-top:.35rem; font-size:.82rem; line-height:1.6; color:#b9cfe3; }
+    @media (max-width:760px) { .ss-ind-grid { grid-template-columns:1fr; } .ss-industri { padding:1.2rem; } }
+      .ss-minebea { margin-top:1.25rem; }
+    .ss-tentang ul { list-style:none; padding:0; margin:.8rem 0 0; display:grid; gap:.8rem; }
+    .ss-tentang li { position:relative; padding-left:1rem; font-size:.88rem; line-height:1.65; color:#d3e4f3; }
+    .ss-tentang li::before { content:''; position:absolute; left:0; top:.6em; width:5px; height:5px; border-radius:50%; background:#5fd4ff; box-shadow:0 0 8px rgba(95,212,255,.7); }
+    .ss-catatan { margin-top:1.2rem; font-size:.72rem; color:#7fa3c2; }
+      .ss-fig { margin:0; position:relative; overflow:hidden; border:1px solid rgba(159,214,255,.22); background:#06182e; }
+    .ss-fig img { display:block; width:100%; height:100%; object-fit:cover; aspect-ratio:4 / 3; }
+    .ss-fig figcaption { position:absolute; left:0; right:0; bottom:0; padding:1.6rem .8rem .55rem; font-size:.72rem; line-height:1.4; color:#eaf6ff; background:linear-gradient(transparent,rgba(2,10,22,.88)); }
+    .ss-hero { margin-top:1.5rem; }
+    .ss-hero img { aspect-ratio:21 / 8; object-position:center 35%; }
+    .ss-fotos { display:grid; gap:.8rem; margin-top:1.3rem; }
+    .ss-f2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .ss-f3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .ss-f4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .ss-f4 .ss-fig figcaption { font-size:.68rem; padding:1.4rem .6rem .45rem; }
+    .ss-f2 .ss-fig img { aspect-ratio:16 / 9; }
+    .ss-tall img { object-position:center 25%; }
+    .ss-phase > .ss-fotos { margin-top:1rem; gap:.6rem; }
+    .ss-phase > .ss-fotos .ss-fig img { aspect-ratio:4 / 3; }
+    .ss-phase > .ss-fig { margin-top:1rem; }
+    .ss-phase > .ss-fig img { aspect-ratio:16 / 9; }
+    .ss-momen { margin-top:1.75rem; }
+    @media (max-width:900px) { .ss-f4 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:760px) { .ss-f2, .ss-f3, .ss-f4 { grid-template-columns:1fr; } .ss-hero img { aspect-ratio:4 / 3; } }
+  
+    .ss-stage { position:relative; }
+    body #ssFeature.glass { background:rgba(0,0,0,.14); border-color:rgba(159,214,255,.12); backdrop-filter:none; -webkit-backdrop-filter:none; }
+    #ssFeature { position:relative; z-index:1; }
+    #ssFeature > * { position:relative; z-index:1; }
+    .ss-bgwrap { position:absolute !important; inset:0; z-index:0 !important; pointer-events:none; overflow-x:visible; overflow-y:clip; }
+    .ss-bg3d { position:sticky; top:0; height:100vh; width:100vw; max-width:none; margin-left:calc(50% - 50vw); overflow:hidden; pointer-events:none; opacity:.95; }
+    .ss-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; transition:opacity 1s ease; }
+
+    .ss-stage.ss-short .ss-bg3d { position:absolute; top:0; left:calc(50% - 50vw); margin-left:0; height:100%; }
+    .ss-more-bar { display:flex; justify-content:center; margin-top:1.4rem; }
+    .ss-more { display:none; }
+    .ss-more.buka { display:block; animation:ssMoreIn .6s ease both; }
+    @keyframes ssMoreIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+</style>
 </head>
 
 <body class="antialiased intro-locked">
@@ -961,18 +1029,104 @@
     </section>
 
     <!-- OTHERS -->
-    <section id="others" class="relative py-24">
+    <section id="others" class="relative py-24" style="overflow-x:clip">
       <div class="max-w-6xl mx-auto px-5">
         <div class="reveal">
           <p class="eyebrow"><b>06</b> Others</p>
           <h2 class="font-display font-extrabold text-4xl sm:text-6xl text-white tracking-tight mt-6">More about <span class="accent">me</span></h2>
         </div>
-        <div class="mt-12 grid md:grid-cols-3 gap-5">
-          <div class="reveal glass rounded-2xl p-6">
-            <p class="font-mono text-xs text-red">Aug 2023</p>
-            <h3 class="font-display font-semibold text-lg text-white mt-2">International Summer School — Indonesia–Malaysia</h3>
-            <p class="mt-3 text-sm text-neutral-400 leading-relaxed">Participated in an international academic program with cross-cultural learning and collaboration between Indonesian and Malaysian participants. Developed cross-cultural communication, teamwork, adaptability, and international networking skills.</p>
+        <div class="ss-stage ss-short mt-12">
+          <div class="ss-bgwrap" aria-hidden="true"><div class="ss-bg3d"></div></div>
+          <div class="glass rounded-3xl p-6 sm:p-10" id="ssFeature">
+          <p class="font-mono text-xs text-red">Aug 2023 · International programme</p>
+          <h3 class="font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight mt-3">International Summer School</h3>
+          <p class="accent text-xl sm:text-3xl mt-1">UMY × UNIMAP, Indonesia–Malaysia</p>
+          <p class="mt-4 text-sm sm:text-base text-neutral-300 leading-relaxed max-w-4xl">A two-phase exchange between the Electrical Engineering Department of Universitas Muhammadiyah Yogyakarta (UMY) and Universiti Malaysia Perlis (UNIMAP). Students and lecturers spent a week in Yogyakarta and a week in Perlis, studying, visiting industry and sharing each other's culture. I took part as one of the UMY Electrical Engineering students in the delegation.</p>
+          <figure class="ss-fig ss-hero"><img src="images/Summer%20school/web/culture2.webp" alt="The Malaysian and Indonesian flags together." loading="lazy" decoding="async"><figcaption>The Malaysian and Indonesian flags together.</figcaption></figure>
+          <div class="ss-more-bar"><button type="button" id="ssMoreBtn" class="detail-btn inline-flex items-center gap-2 px-5 py-2 rounded-full border border-cream/60 text-cream text-sm font-semibold hover:bg-cream hover:text-black transition" aria-expanded="false" aria-controls="ssMore"><span class="d-buka">Show details</span><span class="d-tutup">Hide details</span><svg class="w-4 h-4 detail-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></button></div>
+          <div id="ssMore" class="ss-more">
+          <div class="ss-stats"><div><b>2</b><span>phases</span></div><div><b>2</b><span>countries</span></div><div><b>5</b><span>universities</span></div><div><b>3</b><span>industry visits</span></div></div>
+          <div class="ss-industri">
+            <p class="font-mono text-xs text-red">// Industrial visit</p>
+            <h4>Inside Telkom and Telkomsel Yogyakarta</h4>
+            <p class="ss-ind-intro">The industrial visit was the most hands-on part of the programme. On the Telkom Witel Yogyakarta side, a full morning rundown brought together company leaders, a university lecturer and Telkomsel's digital team, and ended with a visit to real network and customer sites. For an Electrical Engineering student it showed where signals, devices and services meet customers.</p>
+            <div class="ss-ind-grid">
+              <ol class="ss-rundown"><li><span>08.30 – 08.50</span><p>Opening, prayer, the national anthem and the Telkom hymn</p></li><li><span>08.50 – 09.15</span><p>Safety (SMK3) video, then welcomes from the General Manager of Telkom Witel Yogyakarta and the Head of UMY Electrical Engineering</p></li><li><span>09.15 – 10.00</span><p>IoT presentation by the Squad Leader of Telkom's Antares Platform and Education, with Q&amp;A</p></li><li><span>10.00 – 10.30</span><p>Sobat Indihome (SOBI) presentation by Telkomsel's Digital FMC team in Yogyakarta, Q&amp;A and closing</p></li><li><span>10.30 – 11.00</span><p>Site visit: a BTS site, a Grapari customer centre and the Telkomsel Tourist Corner</p></li></ol>
+              <div class="ss-belajar">
+                <p class="font-mono text-xs text-red">What it showed me</p><div><h5>IoT in practice</h5><p>Antares is Telkom's own IoT platform. Seeing how devices, data and a platform connect put the IoT I was studying into an industry setting.</p></div><div><h5>Safety as a system</h5><p>The programme opened with a video on SMK3, the occupational health and safety management system. Safety is part of how electrical and telecom work is planned, not an afterthought.</p></div><div><h5>From network to customer</h5><p>A BTS site, a Grapari service centre and a Tourist Corner show one chain: infrastructure that carries the signal, and the services built on top of it.</p></div><div><h5>Two countries, two industries</h5><p>In Phase II the group visited MinebeaMitsumi's motor business in Malaysia and joined an IoT short course at UNIMAP, so Indonesian and Malaysian practice could be compared side by side.</p></div>
+              </div>
+            </div>
+            <div class="ss-fotos ss-f2"><figure class="ss-fig "><img src="images/Summer%20school/web/telkom.webp" alt="Group photo at the Telkom visit in Yogyakarta." loading="lazy" decoding="async"><figcaption>Group photo at the Telkom visit in Yogyakarta.</figcaption></figure><figure class="ss-fig "><img src="images/Summer%20school/web/telkom1.webp" alt="At the site visit, with the Malaysian and Indonesian flags side by side." loading="lazy" decoding="async"><figcaption>At the site visit, with the Malaysian and Indonesian flags side by side.</figcaption></figure></div>
           </div>
+          <div class="ss-industri ss-minebea">
+            <p class="font-mono text-xs text-red">// Industrial visit · Malaysia</p>
+            <h4>MinebeaMitsumi: precision motors in Malaysia</h4>
+            <p class="ss-ind-intro">In Phase II the group visited Minebea Electronics Motor (Malaysia), part of the Japanese MinebeaMitsumi Group. A motor is the component at the heart of most electrical machines, and this visit showed how one is designed, made and shipped at industrial scale.</p>
+            <div class="ss-ind-grid">
+              <div class="ss-tentang">
+                <p class="font-mono text-xs text-red">About the company</p>
+                <ul><li>MinebeaMitsumi is a Japanese manufacturer of mechanical components and electronic devices. It began in 1951 as Nippon Miniature Bearing and joined with Mitsumi Electric in 2017.</li><li>Its products serve mobility, aerospace, telecommunications, industrial equipment, home appliances, robotics and medical devices: from ball bearings and precision assemblies to fan, stepping and spindle motors, sensors and semiconductors.</li><li>The group has well over a hundred subsidiaries and roughly ninety thousand employees worldwide. Its overseas production began in Singapore in the early 1970s and now spans Thailand, China, Malaysia, Cambodia and more.</li><li>The Malaysian plant, Minebea Electronics Motor (Malaysia), makes DC motors and motor parts: small precision motors and electromechanical components.</li></ul>
+              </div>
+              <div class="ss-belajar">
+                <p class="font-mono text-xs text-red">Lessons from the visit</p><div><h5>The motor is the heart</h5><p>Motors turn electrical energy into motion in robots, appliances, cars and machines. Seeing a motor plant linked the BLDC motors I later used in my robot project to the industry that makes them.</p></div><div><h5>Precision at scale</h5><p>A small motor only works if every part is made precisely and the same way every time. Quality control and inspection are as important as the design.</p></div><div><h5>Efficiency by design</h5><p>Compact, energy-efficient motors are the result of design and manufacturing choices together. It connects directly to my interest in energy efficiency.</p></div><div><h5>A global supply chain</h5><p>Parts and finished goods move between plants in several countries. Engineering also means logistics, quality systems and teamwork across cultures: a Japanese group, a Malaysian plant and a group of Indonesian students.</p></div>
+              </div>
+            </div>
+            <div class="ss-fotos ss-f2"><figure class="ss-fig "><img src="images/Summer%20school/web/minebea.webp" alt="Group photo at Minebea Electronics Motor (Malaysia)." loading="lazy" decoding="async"><figcaption>Group photo at Minebea Electronics Motor (Malaysia).</figcaption></figure><figure class="ss-fig "><img src="images/Summer%20school/web/minebea1.webp" alt="Listening to the company briefing at MinebeaMitsumi." loading="lazy" decoding="async"><figcaption>Listening to the company briefing at MinebeaMitsumi.</figcaption></figure></div>
+            <p class="ss-catatan">Company details are from MinebeaMitsumi's public information.</p>
+          </div>
+          <div class="ss-phases">
+            <div class="ss-phase">
+              <p class="font-mono text-xs text-red">Phase I · Yogyakarta</p>
+              <h4>7 – 13 Aug 2023 · hosted by UMY</h4>
+              <ul><li>Opening ceremony and four class sessions taught by lecturers from UMY and UNIMAP.</li><li>ICOSI UMY 2023 international conference with keynote speeches, and a class session from Telkom University's AICOMS centre.</li><li>Company visits to Telkom Yogyakarta, Telkomsel Yogyakarta and the Yogyakarta city government, followed by Museum Sonobudoyo.</li><li>Creative IDEA Project Competition, then community service at a Muhammadiyah orphanage, sharing what we had learned.</li><li>Weekend in Yogyakarta: Merapi lava tour, Museum Ulen Sentalu and Malioboro.</li></ul>
+              <figure class="ss-fig "><img src="images/Summer%20school/web/creative-idea.webp" alt="A class session at UMY under the International Summer School banner." loading="lazy" decoding="async"><figcaption>A class session at UMY under the International Summer School banner.</figcaption></figure>
+            </div>
+            <div class="ss-phase">
+              <p class="font-mono text-xs text-red">Phase II · Perlis &amp; Penang</p>
+              <h4>15 – 19 Aug 2023 · hosted by UNIMAP</h4>
+              <ul><li>Arrival at Penang airport and the journey to the UNIMAP campus in Perlis.</li><li>Explorace at Gua Kelam and visits to Wang Kelian, Kota Kayang Museum and Kuala Perlis.</li><li>Industrial visit to Minebea Electronics Motor (Malaysia), part of MinebeaMitsumi, then Penang Hill.</li><li>Closing ceremony with speeches from both universities and a performance from every group, then a farewell barbecue at Tasik Alumni.</li><li>A short course on the Internet of Things (IoT) on the final morning.</li></ul>
+              <figure class="ss-fig "><img src="images/Summer%20school/web/unimap.webp" alt="An evening gathering at Tasik Alumni, UNIMAP." loading="lazy" decoding="async"><figcaption>An evening gathering at Tasik Alumni, UNIMAP.</figcaption></figure>
+            </div>
+          </div>
+          <div class="ss-momen"><p class="font-mono text-xs text-red">Moments in Malaysia</p><div class="ss-fotos ss-f4"><figure class="ss-fig "><img src="images/Summer%20school/web/culture.webp" alt="A scenic stop in Malaysia, with the Indonesian flag." loading="lazy" decoding="async"><figcaption>A scenic stop in Malaysia, with the Indonesian flag.</figcaption></figure><figure class="ss-fig "><img src="images/Summer%20school/web/culture1.webp" alt="A water activity with life jackets and paddles." loading="lazy" decoding="async"><figcaption>A water activity with life jackets and paddles.</figcaption></figure><figure class="ss-fig "><img src="images/Summer%20school/web/intro.webp" alt="The delegation together at the start of the programme." loading="lazy" decoding="async"><figcaption>The delegation together at the start of the programme.</figcaption></figure><figure class="ss-fig "><img src="images/Summer%20school/web/singp.webp" alt="The delegation with the Indonesian flag and the programme banner." loading="lazy" decoding="async"><figcaption>The delegation with the Indonesian flag and the programme banner.</figcaption></figure><figure class="ss-fig "><img src="images/Summer%20school/web/culture3.webp" alt="A group selfie in front of the UNIMAP bus." loading="lazy" decoding="async"><figcaption>A group selfie in front of the UNIMAP bus.</figcaption></figure><figure class="ss-fig "><img src="images/Summer%20school/web/culture4.webp" alt="The delegation in the terminal with the programme banner and the Indonesian flag." loading="lazy" decoding="async"><figcaption>The delegation in the terminal with the programme banner and the Indonesian flag.</figcaption></figure><figure class="ss-fig "><img src="images/Summer%20school/web/culture5.webp" alt="A group photo with the Indonesian flag among green hills." loading="lazy" decoding="async"><figcaption>A group photo with the Indonesian flag among green hills.</figcaption></figure><figure class="ss-fig ss-tall"><img src="images/Summer%20school/web/unimap1.webp" alt="On the UNIMAP campus." loading="lazy" decoding="async"><figcaption>On the UNIMAP campus.</figcaption></figure></div></div>
+          <div class="ss-why">
+            <div>
+              <p class="font-mono text-xs text-red">// Why it matters</p>
+              <h4>Part of a bigger plan for the department</h4>
+              <p>In 2022 UMY's Electrical Engineering programme earned an Excellent accreditation from BAN-PT and set a goal of international engineering accreditation (IABEE) by 2025. Working with foreign partners such as UNIMAP, through reciprocal student and lecturer exchange, is one of the steps toward that goal. It also gives students an international experience that budget-limited internship and exchange schemes often cannot.</p>
+            </div>
+            <div>
+              <p class="font-mono text-xs text-red">// Electrical Engineering</p>
+              <h4>Learning the field from two countries</h4>
+              <p>Lecturers from UMY, UNIMAP and Telkom University taught intelligent systems and communications, and the programme ended with an IoT short course. Visits to Telkom, Telkomsel and a MinebeaMitsumi motor plant showed how networks, base stations, motors and industrial systems run in practice. A year later I did my internship at PT Telkom Indonesia.</p>
+            </div>
+            <div>
+              <p class="font-mono text-xs text-red">// Culture</p>
+              <h4>Two cultures, one shared region</h4>
+              <p>Indonesian and Malay students sang, ate, prayed and travelled together. In Yogyakarta we visited Sonobudoyo, Ulen Sentalu, Merapi and Malioboro. In Perlis we explored Gua Kelam, Wang Kelian and Penang. Sharing close languages, different customs and the same faith made the differences easy to talk about and the similarities easy to see.</p>
+            </div>
+            <div>
+              <p class="font-mono text-xs text-red">// Knowledge sharing</p>
+              <h4>Learning, then giving back</h4>
+              <p>The exchange is reciprocal: UNIMAP came to UMY first, then UMY went to UNIMAP. Mixed groups from five universities and several majors worked on the Creative IDEA project and the closing performance, and the programme included knowledge-sharing at a Muhammadiyah orphanage. It trained cross-cultural communication, teamwork, adaptability and an international network.</p>
+            </div>
+          </div>
+        </div>
+          <script>
+            (() => {
+              const b = document.getElementById('ssMoreBtn'), p = document.getElementById('ssMore');
+              if (!b || !p) return;
+              b.addEventListener('click', () => {
+                const buka = !p.classList.contains('buka');
+                p.classList.toggle('buka', buka); b.setAttribute('aria-expanded', String(buka));
+                document.querySelector('.ss-stage').classList.toggle('ss-short', !buka);
+                if (!buka) { const c = document.getElementById('ssFeature'); const y = c.getBoundingClientRect().top; if (y < 0) window.scrollBy({ top: y - 90, behavior: 'smooth' }); }
+              });
+            })();
+          </script>
+</div>
+        </div>
+        <div class="mt-5 grid md:grid-cols-2 gap-5">
           <div class="reveal glass rounded-2xl p-6">
             <p class="font-mono text-xs text-red">// Software</p>
             <div class="flex flex-wrap gap-2 mt-4">
@@ -1813,6 +1967,103 @@
       t(`Supported magazine production about 4 times per year through photography and documentation.`, `Mendukung produksi majalah sekitar 4 kali per tahun melalui fotografi dan dokumentasi.`, `撮影と記録を通じて、年4回ほどの雑誌制作を支援。`);
       t(`Assisted in poster distribution and promotion reaching 100+ students.`, `Membantu distribusi dan promosi poster yang menjangkau lebih dari 100 siswa.`, `100人以上の生徒に届くポスターの配布と宣伝を補佐。`);
 
+      // International Summer School
+      t(`Aug 2023 · International programme`, `Agu 2023 · Program internasional`, `2023年8月 · 国際プログラム`);
+      t(`International Summer School`, `Summer School Internasional`, `国際サマースクール`);
+      t(`UMY × UNIMAP, Indonesia–Malaysia`, `UMY × UNIMAP, Indonesia–Malaysia`, `UMY × UNIMAP、インドネシア・マレーシア`);
+      t(`A two-phase exchange between the Electrical Engineering Department of Universitas Muhammadiyah Yogyakarta (UMY) and Universiti Malaysia Perlis (UNIMAP). Students and lecturers spent a week in Yogyakarta and a week in Perlis, studying, visiting industry and sharing each other's culture. I took part as one of the UMY Electrical Engineering students in the delegation.`, `Pertukaran dua tahap antara Program Studi Teknik Elektro Universitas Muhammadiyah Yogyakarta (UMY) dan Universiti Malaysia Perlis (UNIMAP). Mahasiswa dan dosen menghabiskan satu pekan di Yogyakarta dan satu pekan di Perlis untuk belajar, mengunjungi industri, dan saling mengenal budaya. Saya ikut sebagai salah satu mahasiswa Teknik Elektro UMY dalam delegasi.`, `ムハマディヤ・ヨグヤカルタ大学（UMY）電気工学科とマレーシア・ペルリス大学（UNIMAP）による2段階の交流プログラム。学生と教員がヨグヤカルタとペルリスでそれぞれ約1週間、学び、企業を訪問し、互いの文化に触れました。私はUMY電気工学科の学生代表団の一員として参加しました。`);
+      t(`phases`, `tahap`, `段階`);
+      t(`countries`, `negara`, `か国`);
+      t(`universities`, `universitas`, `大学`);
+      t(`programme days`, `hari program`, `日間のプログラム`);
+      t(`Phase I · Yogyakarta`, `Tahap I · Yogyakarta`, `第1段階 · ヨグヤカルタ`);
+      t(`7 – 13 Aug 2023 · hosted by UMY`, `7 – 13 Agu 2023 · tuan rumah UMY`, `2023年8月7日〜13日 · UMY主催`);
+      t(`Opening ceremony and four class sessions taught by lecturers from UMY and UNIMAP.`, `Upacara pembukaan dan empat sesi kelas oleh dosen UMY dan UNIMAP.`, `開会式と、UMYおよびUNIMAPの教員による4つの授業。`);
+      t(`ICOSI UMY 2023 international conference with keynote speeches, and a class session from Telkom University's AICOMS centre.`, `Konferensi internasional ICOSI UMY 2023 dengan pidato kunci, serta sesi kelas dari pusat unggulan AICOMS Telkom University.`, `基調講演を含む国際会議ICOSI UMY 2023と、Telkom大学AICOMSセンターによる授業。`);
+      t(`Company visits to Telkom Yogyakarta, Telkomsel Yogyakarta and the Yogyakarta city government, followed by Museum Sonobudoyo.`, `Kunjungan perusahaan ke Telkom Yogyakarta, Telkomsel Yogyakarta, dan Pemerintah Kota Yogyakarta, dilanjutkan ke Museum Sonobudoyo.`, `Telkomヨグヤカルタ、Telkomselヨグヤカルタ、ヨグヤカルタ市役所への企業・行政訪問と、ソノブドヨ博物館の見学。`);
+      t(`Creative IDEA Project Competition, then community service at a Muhammadiyah orphanage, sharing what we had learned.`, `Kompetisi Creative IDEA Project, lalu pengabdian masyarakat di panti asuhan Muhammadiyah untuk berbagi ilmu yang diperoleh.`, `Creative IDEAプロジェクト・コンペと、学んだことを共有するムハマディヤ孤児院での社会奉仕。`);
+      t(`Weekend in Yogyakarta: Merapi lava tour, Museum Ulen Sentalu and Malioboro.`, `Akhir pekan di Yogyakarta: wisata lava Merapi, Museum Ulen Sentalu, dan Malioboro.`, `週末はヨグヤカルタ観光：ムラピ山の溶岩ツアー、ウレン・センタル博物館、マリオボロ通り。`);
+      t(`Phase II · Perlis & Penang`, `Tahap II · Perlis & Penang`, `第2段階 · ペルリス＆ペナン`);
+      t(`15 – 19 Aug 2023 · hosted by UNIMAP`, `15 – 19 Agu 2023 · tuan rumah UNIMAP`, `2023年8月15日〜19日 · UNIMAP主催`);
+      t(`Arrival at Penang airport and the journey to the UNIMAP campus in Perlis.`, `Tiba di Bandara Penang dan perjalanan menuju kampus UNIMAP di Perlis.`, `ペナン空港に到着し、ペルリスのUNIMAPキャンパスへ移動。`);
+      t(`Explorace at Gua Kelam and visits to Wang Kelian, Kota Kayang Museum and Kuala Perlis.`, `Explorace di Gua Kelam serta kunjungan ke Wang Kelian, Muzium Kota Kayang, dan Kuala Perlis.`, `ガウ・クラムでのエクスプローレース、ワン・クリアン、コタ・カヤン博物館、クアラ・ペルリスの訪問。`);
+      t(`Industrial visit in Penang, then Penang Hill.`, `Kunjungan industri di Pulau Pinang, lalu Bukit Bendera.`, `ペナンでの産業視察と、ペナン・ヒルの訪問。`);
+      t(`Closing ceremony with speeches from both universities and a performance from every group, then a farewell barbecue at Tasik Alumni.`, `Majelis penutup dengan sambutan dari kedua universitas dan penampilan setiap kelompok, lalu makan malam BBQ perpisahan di Tasik Alumni.`, `両大学の挨拶と各グループの発表による閉会式、その後タシク・アルムニでの送別バーベキュー。`);
+      t(`A short course on the Internet of Things (IoT) on the final morning.`, `Kursus singkat Internet of Things (IoT) pada pagi terakhir.`, `最終日の朝にIoT（モノのインターネット）の短期講座。`);
+      t(`// Why it matters`, `// Mengapa penting`, `// なぜ重要か`);
+      t(`Part of a bigger plan for the department`, `Bagian dari rencana besar program studi`, `学科の大きな計画の一部`);
+      t(`In 2022 UMY's Electrical Engineering programme earned an Excellent accreditation from BAN-PT and set a goal of international engineering accreditation (IABEE) by 2025. Working with foreign partners such as UNIMAP, through reciprocal student and lecturer exchange, is one of the steps toward that goal. It also gives students an international experience that budget-limited internship and exchange schemes often cannot.`, `Pada 2022 Program Studi Teknik Elektro UMY meraih akreditasi Unggul dari BAN-PT dan menargetkan akreditasi teknik internasional (IABEE) pada 2025. Bekerja sama dengan mitra luar negeri seperti UNIMAP melalui pertukaran mahasiswa dan dosen secara timbal balik adalah salah satu langkah menuju target itu. Program ini juga memberi mahasiswa pengalaman internasional yang sering tidak terjangkau oleh skema magang dan pertukaran yang terbatas anggaran.`, `2022年にUMY電気工学科はBAN-PTから最高ランクの認定を受け、2025年までに国際的な工学教育認定（IABEE）を取得することを目標にしています。UNIMAPのような海外パートナーとの学生・教員の相互交流は、その目標に向けた一歩です。予算に限りのあるインターンや交換制度では得にくい国際経験も学生に提供します。`);
+      t(`// Electrical Engineering`, `// Teknik Elektro`, `// 電気工学`);
+      t(`Learning the field from two countries`, `Belajar bidang ini dari dua negara`, `2つの国から学ぶ専門分野`);
+      t(`Lecturers from UMY, UNIMAP and Telkom University taught intelligent systems and communications, and the programme ended with an IoT short course. Visits to Telkom, Telkomsel and a Penang factory showed how networks, base stations and industrial systems run in practice. A year later I did my internship at PT Telkom Indonesia.`, `Dosen dari UMY, UNIMAP, dan Telkom University mengajar sistem cerdas dan komunikasi, dan program ditutup dengan kursus singkat IoT. Kunjungan ke Telkom, Telkomsel, dan sebuah industri di Penang memperlihatkan cara kerja jaringan, BTS, dan sistem industri di lapangan. Setahun kemudian saya magang di PT Telkom Indonesia.`, `UMY、UNIMAP、Telkom大学の教員が知能システムや通信を教え、最後はIoTの短期講座で締めくくられました。Telkom、Telkomsel、ペナンの工場の訪問では、ネットワークや基地局、産業システムが実際にどう動いているかを見ました。その1年後、私はPT Telkom Indonesiaでインターンをしました。`);
+      t(`// Culture`, `// Budaya`, `// 文化`);
+      t(`Two cultures, one shared region`, `Dua budaya, satu kawasan`, `2つの文化、ひとつの地域`);
+      t(`Indonesian and Malay students sang, ate, prayed and travelled together. In Yogyakarta we visited Sonobudoyo, Ulen Sentalu, Merapi and Malioboro. In Perlis we explored Gua Kelam, Wang Kelian and Penang. Sharing close languages, different customs and the same faith made the differences easy to talk about and the similarities easy to see.`, `Mahasiswa Indonesia dan Melayu bernyanyi, makan, beribadah, dan bepergian bersama. Di Yogyakarta kami mengunjungi Sonobudoyo, Ulen Sentalu, Merapi, dan Malioboro. Di Perlis kami menjelajahi Gua Kelam, Wang Kelian, dan Penang. Bahasa yang berdekatan, adat yang berbeda, dan keyakinan yang sama membuat perbedaan mudah dibicarakan dan kesamaan mudah dilihat.`, `インドネシアとマレーシアの学生が一緒に歌い、食事をし、礼拝し、旅をしました。ヨグヤカルタではソノブドヨ、ウレン・センタル、ムラピ山、マリオボロを、ペルリスではガウ・クラム、ワン・クリアン、ペナンを巡りました。近い言葉、異なる習慣、同じ信仰のおかげで、違いは話しやすく、共通点は見つけやすくなりました。`);
+      t(`// Knowledge sharing`, `// Berbagi ilmu`, `// 知識の共有`);
+      t(`Learning, then giving back`, `Belajar, lalu berbagi kembali`, `学び、そして還元する`);
+      t(`The exchange is reciprocal: UNIMAP came to UMY first, then UMY went to UNIMAP. Mixed groups from five universities and several majors worked on the Creative IDEA project and the closing performance, and the programme included knowledge-sharing at a Muhammadiyah orphanage. It trained cross-cultural communication, teamwork, adaptability and an international network.`, `Pertukaran ini timbal balik: UNIMAP datang ke UMY lebih dulu, lalu UMY berkunjung ke UNIMAP. Kelompok campuran dari lima universitas dan beberapa jurusan mengerjakan proyek Creative IDEA dan penampilan penutup, dan program juga memuat berbagi ilmu di panti asuhan Muhammadiyah. Hasilnya melatih komunikasi lintas budaya, kerja tim, kemampuan beradaptasi, dan jaringan internasional.`, `この交流は相互的で、まずUNIMAPがUMYを訪れ、次にUMYがUNIMAPを訪れました。5大学・複数の専攻の混成グループがCreative IDEAプロジェクトと閉会式の発表に取り組み、ムハマディヤ孤児院での知識共有も行われました。異文化コミュニケーション、チームワーク、適応力、国際的なネットワークが養われました。`);
+      // Summer School: industri
+      t(`// Industrial visit`, `// Kunjungan industri`, `// 産業視察`);
+      t(`Inside Telkom and Telkomsel Yogyakarta`, `Di dalam Telkom dan Telkomsel Yogyakarta`, `Telkom・Telkomselヨグヤカルタの現場へ`);
+      t(`The industrial visit was the most hands-on part of the programme. On the Telkom Witel Yogyakarta side, a full morning rundown brought together company leaders, a university lecturer and Telkomsel's digital team, and ended with a visit to real network and customer sites. For an Electrical Engineering student it showed where signals, devices and services meet customers.`, `Kunjungan industri adalah bagian paling praktis dari program ini. Di sisi Telkom Witel Yogyakarta, rangkaian acara pagi hari mempertemukan pimpinan perusahaan, dosen, dan tim digital Telkomsel, lalu ditutup dengan kunjungan ke lokasi jaringan dan layanan pelanggan. Bagi mahasiswa Teknik Elektro, ini memperlihatkan di mana sinyal, perangkat, dan layanan bertemu dengan pelanggan.`, `産業視察はプログラムの中で最も実践的な部分でした。Telkom Witelヨグヤカルタでは、会社の責任者、大学の教員、Telkomselのデジタルチームが顔をそろえた午前のプログラムが組まれ、実際のネットワーク拠点と顧客サービス拠点の見学で締めくくられました。電気工学の学生にとって、信号・機器・サービスがお客様に届く現場を知る機会でした。`);
+      t(`Opening, prayer, the national anthem and the Telkom hymn`, `Pembukaan, doa, lagu Indonesia Raya, dan Himne Telkom`, `開会、祈り、国歌、Telkomの社歌`);
+      t(`Safety (SMK3) video, then welcomes from the General Manager of Telkom Witel Yogyakarta and the Head of UMY Electrical Engineering`, `Video keselamatan (SMK3), lalu sambutan GM Telkom Witel Yogyakarta dan Ketua Program Studi Teknik Elektro UMY`, `安全（SMK3）ビデオ、Telkom WitelヨグヤカルタのゼネラルマネージャーとUMY電気工学科長の挨拶`);
+      t(`IoT presentation by the Squad Leader of Telkom's Antares Platform and Education, with Q&A`, `Pemaparan IoT oleh Squad Leader Antares Platform and Education Telkom, dilanjutkan tanya jawab`, `Telkom Antares Platform and EducationのスクワッドリーダーによるIoT発表と質疑応答`);
+      t(`Sobat Indihome (SOBI) presentation by Telkomsel's Digital FMC team in Yogyakarta, Q&A and closing`, `Pemaparan Sobat Indihome (SOBI) oleh tim Digital FMC Telkomsel Yogyakarta, tanya jawab, dan penutupan`, `Telkomselヨグヤカルタ・デジタルFMCチームによるSobat Indihome（SOBI）の発表、質疑応答、閉会`);
+      t(`Site visit: a BTS site, a Grapari customer centre and the Telkomsel Tourist Corner`, `Kunjungan lapangan: lokasi BTS, Grapari, dan Tourist Corner Telkomsel`, `現地見学：BTS基地局、Grapariカスタマーセンター、Telkomselツーリストコーナー`);
+      t(`What it showed me`, `Yang saya pelajari`, `学んだこと`);
+      t(`IoT in practice`, `IoT dalam praktik`, `IoTの実際`);
+      t(`Antares is Telkom's own IoT platform. Seeing how devices, data and a platform connect put the IoT I was studying into an industry setting.`, `Antares adalah platform IoT milik Telkom. Melihat bagaimana perangkat, data, dan platform terhubung menempatkan IoT yang saya pelajari ke dalam konteks industri.`, `AntaresはTelkom独自のIoTプラットフォームです。機器・データ・プラットフォームがどうつながるかを見て、学んでいたIoTを産業の文脈で捉えられました。`);
+      t(`Safety as a system`, `Keselamatan sebagai sistem`, `仕組みとしての安全`);
+      t(`The programme opened with a video on SMK3, the occupational health and safety management system. Safety is part of how electrical and telecom work is planned, not an afterthought.`, `Acara dibuka dengan video SMK3, sistem manajemen keselamatan dan kesehatan kerja. Keselamatan adalah bagian dari perencanaan pekerjaan kelistrikan dan telekomunikasi, bukan tambahan di akhir.`, `プログラムは労働安全衛生マネジメントシステムSMK3のビデオで始まりました。安全は電気・通信の仕事の計画に組み込まれたもので、後付けではありません。`);
+      t(`From network to customer`, `Dari jaringan hingga pelanggan`, `ネットワークからお客様まで`);
+      t(`A BTS site, a Grapari service centre and a Tourist Corner show one chain: infrastructure that carries the signal, and the services built on top of it.`, `Lokasi BTS, pusat layanan Grapari, dan Tourist Corner memperlihatkan satu rantai utuh: infrastruktur yang membawa sinyal, dan layanan yang dibangun di atasnya.`, `BTS基地局、Grapari、ツーリストコーナーは一つの流れを示します。信号を運ぶインフラと、その上に作られるサービスです。`);
+      t(`Two countries, two industries`, `Dua negara, dua industri`, `2つの国、2つの産業`);
+      t(`In Phase II the group visited an industry in Penang and joined an IoT short course at UNIMAP, so Indonesian and Malaysian practice could be compared side by side.`, `Pada Tahap II rombongan mengunjungi industri di Penang dan mengikuti kursus singkat IoT di UNIMAP, sehingga praktik industri Indonesia dan Malaysia bisa dibandingkan.`, `第2段階では、ペナンの企業を訪問し、UNIMAPでIoT短期講座を受講したため、インドネシアとマレーシアの実務を並べて比べることができました。`);
+      t(`industry visits`, `kunjungan industri`, `産業視察`);
+      // Summer School: MinebeaMitsumi
+      t(`Industrial visit to Minebea Electronics Motor (Malaysia), part of MinebeaMitsumi, then Penang Hill.`, `Kunjungan industri ke Minebea Electronics Motor (Malaysia), bagian dari MinebeaMitsumi, lalu Bukit Bendera.`, `MinebeaMitsumiグループのMinebea Electronics Motor (Malaysia)への産業視察と、ペナン・ヒルの訪問。`);
+      t(`In Phase II the group visited MinebeaMitsumi's motor business in Malaysia and joined an IoT short course at UNIMAP, so Indonesian and Malaysian practice could be compared side by side.`, `Pada Tahap II rombongan mengunjungi usaha motor MinebeaMitsumi di Malaysia dan mengikuti kursus singkat IoT di UNIMAP, sehingga praktik industri Indonesia dan Malaysia bisa dibandingkan.`, `第2段階では、マレーシアにあるMinebeaMitsumiのモーター事業を訪問し、UNIMAPでIoT短期講座を受講したため、インドネシアとマレーシアの実務を並べて比べることができました。`);
+      t(`Visits to Telkom, Telkomsel and a MinebeaMitsumi motor plant showed how networks, base stations, motors and industrial systems run in practice. A year later I did my internship at PT Telkom Indonesia.`, `Kunjungan ke Telkom, Telkomsel, dan pabrik motor MinebeaMitsumi memperlihatkan cara kerja jaringan, BTS, motor, dan sistem industri di lapangan. Setahun kemudian saya magang di PT Telkom Indonesia.`, `Telkom、Telkomsel、MinebeaMitsumiのモーター工場の訪問では、ネットワーク、基地局、モーター、産業システムが実際にどう動いているかを見ました。その1年後、私はPT Telkom Indonesiaでインターンをしました。`);
+      t(`// Industrial visit · Malaysia`, `// Kunjungan industri · Malaysia`, `// 産業視察 · マレーシア`);
+      t(`MinebeaMitsumi: precision motors in Malaysia`, `MinebeaMitsumi: motor presisi di Malaysia`, `MinebeaMitsumi：マレーシアの精密モーター`);
+      t(`In Phase II the group visited Minebea Electronics Motor (Malaysia), part of the Japanese MinebeaMitsumi Group. A motor is the component at the heart of most electrical machines, and this visit showed how one is designed, made and shipped at industrial scale.`, `Pada Tahap II rombongan mengunjungi Minebea Electronics Motor (Malaysia), bagian dari grup Jepang MinebeaMitsumi. Motor adalah komponen inti dari sebagian besar mesin listrik, dan kunjungan ini memperlihatkan bagaimana motor dirancang, dibuat, dan dikirim dalam skala industri.`, `第2段階では、日本のMinebeaMitsumiグループに属するMinebea Electronics Motor (Malaysia)を訪問しました。モーターはほとんどの電気機械の中心となる部品であり、この訪問を通じて、設計・製造・出荷が産業規模でどう行われるかを学びました。`);
+      t(`About the company`, `Tentang perusahaan`, `会社について`);
+      t(`MinebeaMitsumi is a Japanese manufacturer of mechanical components and electronic devices. It began in 1951 as Nippon Miniature Bearing and joined with Mitsumi Electric in 2017.`, `MinebeaMitsumi adalah produsen komponen mekanik dan perangkat elektronik asal Jepang. Berawal pada 1951 sebagai Nippon Miniature Bearing, lalu bergabung dengan Mitsumi Electric pada 2017.`, `MinebeaMitsumiは機械部品と電子デバイスを製造する日本のメーカーです。1951年に日本ミニチュアベアリングとして創業し、2017年にミツミ電機と統合しました。`);
+      t(`Its products serve mobility, aerospace, telecommunications, industrial equipment, home appliances, robotics and medical devices: from ball bearings and precision assemblies to fan, stepping and spindle motors, sensors and semiconductors.`, `Produknya melayani otomotif, kedirgantaraan, telekomunikasi, peralatan industri, peralatan rumah tangga, robotika, dan alat kesehatan: dari bantalan bola dan rakitan presisi hingga motor kipas, motor stepper, motor spindel, sensor, dan semikonduktor.`, `製品はモビリティ、航空宇宙、通信、産業機器、家電、ロボット、医療機器など幅広い分野で使われ、ボールベアリングや精密機構部品から、ファンモーター、ステッピングモーター、スピンドルモーター、センサー、半導体まで揃います。`);
+      t(`The group has well over a hundred subsidiaries and roughly ninety thousand employees worldwide. Its overseas production began in Singapore in the early 1970s and now spans Thailand, China, Malaysia, Cambodia and more.`, `Grup ini memiliki lebih dari seratus anak perusahaan dan sekitar sembilan puluh ribu karyawan di seluruh dunia. Produksi di luar negerinya dimulai di Singapura pada awal 1970-an dan kini mencakup Thailand, Tiongkok, Malaysia, Kamboja, dan lainnya.`, `グループは世界で100社を超える子会社・関連会社と約9万人の従業員を擁します。海外生産は1970年代初めのシンガポールで始まり、現在はタイ、中国、マレーシア、カンボジアなどに広がっています。`);
+      t(`The Malaysian plant, Minebea Electronics Motor (Malaysia), makes DC motors and motor parts: small precision motors and electromechanical components.`, `Pabrik di Malaysia, Minebea Electronics Motor (Malaysia), membuat motor DC dan komponen motor: motor presisi kecil dan komponen elektromekanik.`, `マレーシア工場のMinebea Electronics Motor (Malaysia)は、DCモーターとモーター部品、つまり小型の精密モーターと電気機械部品を製造しています。`);
+      t(`Lessons from the visit`, `Pelajaran dari kunjungan`, `訪問からの学び`);
+      t(`The motor is the heart`, `Motor adalah jantungnya`, `モーターは心臓部`);
+      t(`Motors turn electrical energy into motion in robots, appliances, cars and machines. Seeing a motor plant linked the BLDC motors I later used in my robot project to the industry that makes them.`, `Motor mengubah energi listrik menjadi gerak pada robot, peralatan rumah tangga, mobil, dan mesin. Melihat pabrik motor menghubungkan motor BLDC yang kemudian saya pakai di proyek robot dengan industri yang membuatnya.`, `モーターはロボット、家電、自動車、機械の中で電気エネルギーを動きに変えます。モーター工場を見たことで、のちにロボットプロジェクトで使ったBLDCモーターと、それを作る産業が結びつきました。`);
+      t(`Precision at scale`, `Presisi dalam skala besar`, `大規模での精度`);
+      t(`A small motor only works if every part is made precisely and the same way every time. Quality control and inspection are as important as the design.`, `Motor kecil hanya berfungsi jika setiap bagiannya dibuat presisi dan sama setiap kali. Kendali mutu dan inspeksi sama pentingnya dengan desain.`, `小さなモーターは、すべての部品が正確に、毎回同じように作られて初めて機能します。品質管理と検査は設計と同じくらい重要です。`);
+      t(`Efficiency by design`, `Efisiensi sejak desain`, `設計で決まる効率`);
+      t(`Compact, energy-efficient motors are the result of design and manufacturing choices together. It connects directly to my interest in energy efficiency.`, `Motor yang ringkas dan hemat energi adalah hasil gabungan pilihan desain dan manufaktur. Ini terhubung langsung dengan minat saya pada efisiensi energi.`, `小型で省エネなモーターは、設計と製造の選択が一体となった結果です。これはエネルギー効率への私の関心に直結します。`);
+      t(`A global supply chain`, `Rantai pasok global`, `グローバルなサプライチェーン`);
+      t(`Parts and finished goods move between plants in several countries. Engineering also means logistics, quality systems and teamwork across cultures: a Japanese group, a Malaysian plant and a group of Indonesian students.`, `Komponen dan barang jadi berpindah antarpabrik di beberapa negara. Teknik juga berarti logistik, sistem mutu, dan kerja sama lintas budaya: grup Jepang, pabrik Malaysia, dan rombongan mahasiswa Indonesia.`, `部品や完成品は複数の国の工場の間を行き来します。エンジニアリングには物流、品質システム、文化を超えたチームワークも含まれます。日本のグループ、マレーシアの工場、そしてインドネシアの学生たちという組み合わせでした。`);
+      t(`Company details are from MinebeaMitsumi's public information.`, `Keterangan perusahaan bersumber dari informasi publik MinebeaMitsumi.`, `会社の情報はMinebeaMitsumiの公開情報に基づいています。`);
+      // Summer School: foto
+      t(`The delegation together at the start of the programme.`, `Delegasi berkumpul di awal program.`, `プログラム開始時の代表団の集合写真。`);
+      t(`Group photo at the Telkom visit in Yogyakarta.`, `Foto bersama saat kunjungan ke Telkom di Yogyakarta.`, `ヨグヤカルタでのTelkom訪問時の集合写真。`);
+      t(`At the site visit, with the Malaysian and Indonesian flags side by side.`, `Di lokasi kunjungan, bendera Malaysia dan Indonesia berdampingan.`, `見学先で、マレーシアとインドネシアの国旗を並べて。`);
+      t(`Group photo at Minebea Electronics Motor (Malaysia).`, `Foto bersama di Minebea Electronics Motor (Malaysia).`, `Minebea Electronics Motor (Malaysia)での集合写真。`);
+      t(`Listening to the company briefing at MinebeaMitsumi.`, `Mendengarkan pemaparan perusahaan di MinebeaMitsumi.`, `MinebeaMitsumiで会社説明を聞く様子。`);
+      t(`A class session at UMY under the International Summer School banner.`, `Sesi kelas di UMY dengan spanduk International Summer School.`, `International Summer Schoolのバナーの下でのUMYでの授業。`);
+      t(`A scenic stop in Malaysia, with the Indonesian flag.`, `Singgah di tempat wisata di Malaysia, bersama bendera Indonesia.`, `マレーシアの景勝地での一枚。インドネシア国旗とともに。`);
+      t(`A water activity with life jackets and paddles.`, `Kegiatan di air dengan pelampung dan dayung.`, `ライフジャケットとパドルでの水上アクティビティ。`);
+      t(`The Malaysian and Indonesian flags together.`, `Bendera Malaysia dan Indonesia bersama-sama.`, `マレーシアとインドネシアの国旗を並べて。`);
+      t(`An evening gathering at Tasik Alumni, UNIMAP.`, `Kumpul malam hari di Tasik Alumni, UNIMAP.`, `UNIMAPのタシク・アルムニでの夜の集まり。`);
+      t(`The delegation with the Indonesian flag and the programme banner.`, `Delegasi bersama bendera Indonesia dan spanduk program.`, `インドネシア国旗とプログラムのバナーを持つ代表団。`);
+      t(`On the UNIMAP campus.`, `Di kampus UNIMAP.`, `UNIMAPのキャンパスにて。`);
+      t(`Moments in Malaysia`, `Momen di Malaysia`, `マレーシアでのひととき`);
+      // Summer School: paragraf TE penuh
+      t(`Lecturers from UMY, UNIMAP and Telkom University taught intelligent systems and communications, and the programme ended with an IoT short course. Visits to Telkom, Telkomsel and a MinebeaMitsumi motor plant showed how networks, base stations, motors and industrial systems run in practice. A year later I did my internship at PT Telkom Indonesia.`, `Dosen dari UMY, UNIMAP, dan Telkom University mengajar sistem cerdas dan komunikasi, dan program ditutup dengan kursus singkat IoT. Kunjungan ke Telkom, Telkomsel, dan pabrik motor MinebeaMitsumi memperlihatkan cara kerja jaringan, BTS, motor, dan sistem industri di lapangan. Setahun kemudian saya magang di PT Telkom Indonesia.`, `UMY、UNIMAP、Telkom大学の教員が知能システムや通信を教え、最後はIoTの短期講座で締めくくられました。Telkom、Telkomsel、MinebeaMitsumiのモーター工場の訪問では、ネットワーク、基地局、モーター、産業システムが実際にどう動いているかを見ました。その1年後、私はPT Telkom Indonesiaでインターンをしました。`);
+      // Summer School: foto 2
+      t(`A group selfie in front of the UNIMAP bus.`, `Swafoto bersama di depan bus UNIMAP.`, `UNIMAPのバスの前でのグループ自撮り。`);
+      t(`The delegation in the terminal with the programme banner and the Indonesian flag.`, `Delegasi di terminal dengan spanduk program dan bendera Indonesia.`, `ターミナルでプログラムのバナーとインドネシア国旗を持つ代表団。`);
+      // Summer School: foto 3
+      t(`A group photo with the Indonesian flag among green hills.`, `Foto bersama dengan bendera Indonesia di antara perbukitan hijau.`, `緑の丘を背景にインドネシア国旗を持つ集合写真。`);
       // Work experience
       t(`05 Organization`, `<b>05</b> Organisasi`, `<b>05</b> 組織`);
       t(`Where I've served`, `Tempat saya <span class="accent">mengabdi</span>`, `私が<span class="accent">活動した</span>場所`);
@@ -2843,5 +3094,6 @@
   if (document.readyState === 'complete') jadwal(); else addEventListener('load', jadwal);
 })();
 </script>
+<script src="ss3d.js" defer></script>
 </body>
 </html>
