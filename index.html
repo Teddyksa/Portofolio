@@ -552,6 +552,8 @@
     .ss-more { display:none; }
     .ss-more.buka { display:block; animation:ssMoreIn .6s ease both; }
     @keyframes ssMoreIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+    .ss-act-lbl { margin-bottom:.9rem; }
+    .ss-rundown span { font-size:.8rem; letter-spacing:.06em; }
 </style>
 </head>
 
@@ -1049,9 +1051,9 @@
           <div class="ss-industri">
             <p class="font-mono text-xs text-red">// Industrial visit</p>
             <h4>Inside Telkom and Telkomsel Yogyakarta</h4>
-            <p class="ss-ind-intro">The industrial visit was the most hands-on part of the programme. On the Telkom Witel Yogyakarta side, a full morning rundown brought together company leaders, a university lecturer and Telkomsel's digital team, and ended with a visit to real network and customer sites. For an Electrical Engineering student it showed where signals, devices and services meet customers.</p>
+            <p class="ss-ind-intro">The industrial visit was the most hands-on part of the programme. At Telkom Witel Yogyakarta, company leaders, a university lecturer and Telkomsel's digital team shared their work, and the group ended with a visit to real network and customer sites. For an Electrical Engineering student it showed where signals, devices and services meet customers.</p>
             <div class="ss-ind-grid">
-              <ol class="ss-rundown"><li><span>08.30 – 08.50</span><p>Opening, prayer, the national anthem and the Telkom hymn</p></li><li><span>08.50 – 09.15</span><p>Safety (SMK3) video, then welcomes from the General Manager of Telkom Witel Yogyakarta and the Head of UMY Electrical Engineering</p></li><li><span>09.15 – 10.00</span><p>IoT presentation by the Squad Leader of Telkom's Antares Platform and Education, with Q&amp;A</p></li><li><span>10.00 – 10.30</span><p>Sobat Indihome (SOBI) presentation by Telkomsel's Digital FMC team in Yogyakarta, Q&amp;A and closing</p></li><li><span>10.30 – 11.00</span><p>Site visit: a BTS site, a Grapari customer centre and the Telkomsel Tourist Corner</p></li></ol>
+              <div><p class="font-mono text-xs text-red ss-act-lbl">What we did</p><ol class="ss-rundown"><li><span>Opening and welcome</span><p>Prayer, the national anthem and the Telkom hymn, then welcomes from the General Manager of Telkom Witel Yogyakarta and the Head of UMY Electrical Engineering.</p></li><li><span>Safety briefing</span><p>A short SMK3 video showed how occupational health and safety is managed at the company.</p></li><li><span>IoT with Antares</span><p>The Squad Leader of Telkom's Antares Platform and Education presented Telkom's IoT platform, followed by Q&A.</p></li><li><span>Sobat Indihome (SOBI)</span><p>Telkomsel's Digital FMC team in Yogyakarta presented the SOBI service, followed by Q&A and closing.</p></li><li><span>Field visit</span><p>A BTS site, a Grapari customer centre and the Telkomsel Tourist Corner.</p></li></ol></div>
               <div class="ss-belajar">
                 <p class="font-mono text-xs text-red">What it showed me</p><div><h5>IoT in practice</h5><p>Antares is Telkom's own IoT platform. Seeing how devices, data and a platform connect put the IoT I was studying into an industry setting.</p></div><div><h5>Safety as a system</h5><p>The programme opened with a video on SMK3, the occupational health and safety management system. Safety is part of how electrical and telecom work is planned, not an afterthought.</p></div><div><h5>From network to customer</h5><p>A BTS site, a Grapari service centre and a Tourist Corner show one chain: infrastructure that carries the signal, and the services built on top of it.</p></div><div><h5>Two countries, two industries</h5><p>In Phase II the group visited MinebeaMitsumi's motor business in Malaysia and joined an IoT short course at UNIMAP, so Indonesian and Malaysian practice could be compared side by side.</p></div>
               </div>
@@ -2064,6 +2066,18 @@
       t(`The delegation in the terminal with the programme banner and the Indonesian flag.`, `Delegasi di terminal dengan spanduk program dan bendera Indonesia.`, `ターミナルでプログラムのバナーとインドネシア国旗を持つ代表団。`);
       // Summer School: foto 3
       t(`A group photo with the Indonesian flag among green hills.`, `Foto bersama dengan bendera Indonesia di antara perbukitan hijau.`, `緑の丘を背景にインドネシア国旗を持つ集合写真。`);
+    t(`What we did`, `Apa yang kami lakukan`, `私たちの活動`);
+    t(`The industrial visit was the most hands-on part of the programme. At Telkom Witel Yogyakarta, company leaders, a university lecturer and Telkomsel's digital team shared their work, and the group ended with a visit to real network and customer sites. For an Electrical Engineering student it showed where signals, devices and services meet customers.`, `Kunjungan industri adalah bagian paling praktis dari program ini. Di Telkom Witel Yogyakarta, pimpinan perusahaan, dosen, dan tim digital Telkomsel membagikan pekerjaan mereka, lalu rombongan menutupnya dengan kunjungan ke lokasi jaringan dan layanan pelanggan. Bagi mahasiswa Teknik Elektro, ini memperlihatkan di mana sinyal, perangkat, dan layanan bertemu dengan pelanggan.`, `産業視察はプログラムの中で最も実践的な部分でした。テルコム・ウィテル・ヨグヤカルタでは、会社の幹部、大学の講師、テルコムセルのデジタルチームが仕事を紹介し、最後に実際のネットワークと顧客の現場を訪れました。電気工学の学生にとって、信号・機器・サービスが顧客と出会う場所を知る機会でした。`);
+    t(`Opening and welcome`, `Pembukaan dan sambutan`, `開会とあいさつ`);
+    t(`Prayer, the national anthem and the Telkom hymn, then welcomes from the General Manager of Telkom Witel Yogyakarta and the Head of UMY Electrical Engineering.`, `Doa, lagu Indonesia Raya dan Himne Telkom, lalu sambutan dari General Manager Telkom Witel Yogyakarta dan Ketua Program Studi Teknik Elektro UMY.`, `祈り、国歌、テルコムの賛歌に続き、テルコム・ウィテル・ヨグヤカルタのゼネラルマネージャーとUMY電気工学科長があいさつしました。`);
+    t(`Safety briefing`, `Pengarahan keselamatan`, `安全ブリーフィング`);
+    t(`A short SMK3 video showed how occupational health and safety is managed at the company.`, `Video singkat SMK3 menunjukkan bagaimana keselamatan dan kesehatan kerja dikelola di perusahaan.`, `SMK3の短い動画で、会社が労働安全衛生をどのように管理しているかを紹介しました。`);
+    t(`IoT with Antares`, `IoT bersama Antares`, `AntaresによるIoT`);
+    t(`The Squad Leader of Telkom's Antares Platform and Education presented Telkom's IoT platform, followed by Q&A.`, `Squad Leader Antares Platform and Education Telkom memaparkan platform IoT milik Telkom, dilanjutkan tanya jawab.`, `テルコムのAntaresプラットフォーム＆教育のスクワッドリーダーがIoTプラットフォームを紹介し、質疑応答がありました。`);
+    t(`Sobat Indihome (SOBI)`, `Sobat Indihome (SOBI)`, `Sobat Indihome（SOBI）`);
+    t(`Telkomsel's Digital FMC team in Yogyakarta presented the SOBI service, followed by Q&A and closing.`, `Tim Digital FMC Telkomsel Yogyakarta memaparkan layanan SOBI, dilanjutkan tanya jawab dan penutupan.`, `テルコムセル・ヨグヤカルタのデジタルFMCチームがSOBIサービスを紹介し、質疑応答と閉会に続きました。`);
+    t(`Field visit`, `Kunjungan lapangan`, `現地見学`);
+    t(`A BTS site, a Grapari customer centre and the Telkomsel Tourist Corner.`, `Lokasi BTS, pusat layanan pelanggan Grapari, dan Tourist Corner Telkomsel.`, `BTS基地局、Grapariカスタマーセンター、テルコムセルのツーリストコーナーを訪れました。`);
       // Work experience
       t(`05 Organization`, `<b>05</b> Organisasi`, `<b>05</b> 組織`);
       t(`Where I've served`, `Tempat saya <span class="accent">mengabdi</span>`, `私が<span class="accent">活動した</span>場所`);
