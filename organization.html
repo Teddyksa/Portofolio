@@ -227,6 +227,10 @@
     .poster-baris.tiga:hover .pk:nth-child(1), .poster-baris.tiga:focus-visible .pk:nth-child(1) { transform:translate(-4px, -4px) rotate(-9deg); }
     .poster-baris.tiga:hover .pk:nth-child(2), .poster-baris.tiga:focus-visible .pk:nth-child(2) { transform:translateY(-10px) rotate(0deg); }
     .poster-baris.tiga:hover .pk:nth-child(3), .poster-baris.tiga:focus-visible .pk:nth-child(3) { transform:translate(4px, -4px) rotate(9deg); }
+    /* Halaman dengan beberapa baris photocard (mis. sampul majalah): kartu diperkecil agar 3 baris muat satu halaman */
+    .baris-kover .poster-baris.tiga { padding:.35em 0 .25em; }
+    .baris-kover .poster-baris.tiga .pk { width:27%; margin:0 -3%; }
+    .baris-kover + .baris-kover { margin-top:.2em; }
     .isi .pk img { display:block; width:100%; height:100%; max-height:none; margin:0; border-radius:0; box-shadow:none; object-fit:cover; }
     /* Sertifikat (halaman pertama PDF digambar menjadi foto) */
     .isi .sertif { display:block; margin:.6em 0; color:#8a5a1d; font-weight:700; text-align:center; cursor:pointer; }
@@ -358,6 +362,39 @@
           <li>Working with deadlines and a team to publish edition after edition.</li>
           <li>Communicating news through both a lasting print format and a fast digital channel.</li>
         </ul>
+      </section>
+          <section>
+        <h4>Moments: Magazine Covers</h4>
+        <div class="poster-set" data-judul="G-Smart Magazine Covers" data-kartu="3" data-dari="0" data-satuan="covers" data-diam>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.42%20%281%29.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.42%20%282%29.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.42.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.43%20%281%29.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.43%20%282%29.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.43.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.44%20%281%29.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.44.jpeg"></a>
+        </div>
+        <div class="poster-set" data-judul="G-Smart Magazine Covers" data-kartu="3" data-dari="3" data-satuan="covers" data-diam>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.42%20%281%29.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.42%20%282%29.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.42.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.43%20%281%29.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.43%20%282%29.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.43.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.44%20%281%29.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.44.jpeg"></a>
+        </div>
+        <div class="poster-set" data-judul="G-Smart Magazine Covers" data-kartu="3" data-dari="6" data-satuan="covers">
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.42%20%281%29.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.42%20%282%29.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.42.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.43%20%281%29.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.43%20%282%29.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.43.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.44%20%281%29.jpeg"></a>
+          <a href="images/Gsmart%20Magazine/WhatsApp%20Image%202026-12-18%20at%2020.49.44.jpeg"></a>
+        </div>
       </section>
     </article>
     <article data-sampul="images/B%20KMFT.jpeg" data-belakang="images/back%20kmft.jpeg" data-foto="images/BEM%20KMFT.png" data-putih data-singkat="BEM KMFT" data-huruf="FT" data-warna="#b7462f" data-aksen="#1f46c7" data-teks="#fbf3e6">
@@ -1107,12 +1144,14 @@
         const satuan = n.dataset.satuan || 'posters', jumlah = Math.max(1, +n.dataset.kartu || 4); // data-kartu="3": tiga kartu berhimpitan; data-satuan="photos" untuk foto
         if (jumlah === 3) baris.classList.add('tiga');
         baris.tabIndex = 0; baris.setAttribute('role', 'button'); baris.setAttribute('aria-label', 'Open all ' + daftar.length + ' ' + satuan);
-        daftar.slice(0, jumlah).forEach(src => { const k = buat('div', 'pk'); const im = document.createElement('img'); im.src = src; im.alt = ''; im.draggable = false; k.appendChild(im); baris.appendChild(k); });
-        const buka = () => bukaGaleri(daftar, n.dataset.judul || 'Posters', satuan);
+        const dari = Math.max(0, +n.dataset.dari || 0);
+        daftar.slice(dari, dari + jumlah).forEach(src => { const k = buat('div', 'pk'); const im = document.createElement('img'); im.src = src; im.alt = ''; im.draggable = false; k.appendChild(im); baris.appendChild(k); });
+        const buka = () => bukaGaleri(daftar, n.dataset.judul || 'Posters', satuan, dari);
         baris.addEventListener('click', buka);
         baris.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); buka(); } });
         const bungkus = buat('div', '');
-        bungkus.append(baris, buat('p', 'foto', 'Tap the cards to see all ' + daftar.length + ' ' + satuan + '.'));
+        bungkus.append(baris); if (n.dataset.diam === undefined) bungkus.append(buat('p', 'foto', 'Tap the cards to see all ' + daftar.length + ' ' + satuan + '.'));
+        if (n.dataset.dari !== undefined) bungkus.classList.add('baris-kover');
         return bungkus;
       }
       function bukaGaleri(daftar, judul, satuan = 'posters', mulai = 0) {
